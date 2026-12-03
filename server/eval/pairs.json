@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pair_01",
+    "product": "Kenyan spices and blends",
+    "originCountry": "Kenya",
+    "targetMarket": "United Arab Emirates",
+    "businessSize": "small"
+  },
+  {
+    "id": "pair_02",
+    "product": "Kenyan black tea",
+    "originCountry": "Kenya",
+    "targetMarket": "United Kingdom",
+    "businessSize": "small"
+  },
+  {
+    "id": "pair_03",
+    "product": "Kenyan specialty coffee",
+    "originCountry": "Kenya",
+    "targetMarket": "Germany",
+    "businessSize": "small"
+  },
+  {
+    "id": "pair_04",
+    "product": "Kenyan handmade sisal baskets",
+    "originCountry": "Kenya",
+    "targetMarket": "United States",
+    "businessSize": "micro"
+  },
+  {
+    "id": "pair_05",
+    "product": "Kenyan avocado oil",
+    "originCountry": "Kenya",
+    "targetMarket": "France",
+    "businessSize": "small"
+  },
+  {
+    "id": "pair_06",
+    "product": "Kenyan macadamia nuts",
+    "originCountry": "Kenya",
+    "targetMarket": "India",
+    "businessSize": "medium"
+  },
+  {
+    "id": "pair_07",
+    "product": "Kenyan cut flowers",
+    "originCountry": "Kenya",
+    "targetMarket": "Netherlands",
+    "businessSize": "medium"
+  },
+  {
+    "id": "pair_08",
+    "product": "Kenyan shea-based skincare",
+    "originCountry": "Kenya",
+    "targetMarket": "Canada",
+    "businessSize": "micro"
+  },
+  {
+    "id": "pair_09",
+    "product": "Kenyan leather sandals",
+    "originCountry": "Kenya",
+    "targetMarket": "Italy",
+    "businessSize": "micro"
+  },
+  {
+    "id": "pair_10",
+    "product": "Kenyan dried mango",
+    "originCountry": "Kenya",
+    "targetMarket": "Saudi Arabia",
+    "businessSize": "small"
+  }
+]
