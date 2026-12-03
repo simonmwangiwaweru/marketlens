@@ -71,9 +71,9 @@ export function SchemaInspectorView({
   };
 
   return (
-    <section className="ml-surface rounded-xl overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200">
-        <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200/80">
+    <section className="ml-surface overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--line)]">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-[10px] bg-[var(--surface)] border border-[var(--line)]">
           {(
             [
               { id: "output", label: "Live Run JSON" },
@@ -87,25 +87,13 @@ export function SchemaInspectorView({
                 key={item.id}
                 type="button"
                 onClick={() => setMode(item.id)}
-                className={`relative px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative px-3.5 py-1.5 text-xs font-semibold rounded-[7px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? "text-slate-900"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text)]"
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="schema-tab-indicator"
-                    transition={{
-                      type: "spring",
-                      stiffness: 420,
-                      damping: 34,
-                    }}
-                    className="absolute inset-0 rounded-md bg-white shadow-xs border border-slate-200/70"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">{item.label}</span>
+                {item.label}
               </button>
             );
           })}
@@ -119,7 +107,7 @@ export function SchemaInspectorView({
               href={`/api/runs/${encodeURIComponent(report.runId)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium text-[#C9351F] whitespace-nowrap shrink-0"
+              className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[var(--vermilion-deep)] whitespace-nowrap shrink-0"
             >
               <span>Open JSON</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -131,12 +119,13 @@ export function SchemaInspectorView({
             whileHover={prefersReduced ? undefined : { y: -1 }}
             whileTap={prefersReduced ? undefined : { scale: 0.98 }}
             onClick={handleCopy}
-            className="ml-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+            className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
           >
             {copied ? (
               <>
                 <Check
-                  className="w-3.5 h-3.5 text-emerald-600"
+                  className="w-3.5 h-3.5"
+                  style={{ color: "var(--success)" }}
                   aria-hidden="true"
                 />
                 <span>Copied</span>
@@ -151,7 +140,7 @@ export function SchemaInspectorView({
         </div>
       </div>
 
-      <pre className="p-5 overflow-x-auto text-xs leading-relaxed text-slate-800 bg-slate-50/70 max-h-[640px]">
+      <pre className="p-5 overflow-x-auto text-xs leading-relaxed text-[var(--text)] bg-[var(--surface)] max-h-[640px]">
         {jsonText}
       </pre>
     </section>

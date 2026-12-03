@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Clock, FileText } from "lucide-react";
+import { Clock, FileSearch, FileText, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { AgentTracePanel } from "./components/AgentTracePanel";
 import { AnalysisBriefForm } from "./components/AnalysisBriefForm";
+import { DisplayControlsPopover } from "./components/DisplayControlsPopover";
 import { EvalView } from "./components/EvalView";
+import {
+  InspectorDrawer,
+  type InspectorTab,
+} from "./components/InspectorDrawer";
 import {
   ScrollProgressBar,
   ScrollReveal,
   usePrefersReducedMotion,
 } from "./components/MotionPrimitives";
-import { ReportSkeletonView } from "./components/ReportSkeletonView";
-import { ResearchPlanView } from "./components/ResearchPlanView";
 import { ResearchResultsView } from "./components/ResearchResultsView";
-import { SchemaInspectorView } from "./components/SchemaInspectorView";
 import { streamMarketPlan } from "./lib/streamPlan";
 import type {
   AgentError,
@@ -25,60 +26,34 @@ import type {
 } from "./types/marketlens";
 import { DEMO_INPUT } from "./types/marketlens";
 
-type ActiveTab = "findings" | "plan" | "report" | "json";
 type RouteView = "workspace" | "eval";
 
-const HERO_HEADLINE = "Every claim checked against its source";
-
-const WORKSPACE_TABS: { id: ActiveTab; label: string }[] = [
-  { id: "findings", label: "Report & Findings" },
-  { id: "plan", label: "Research Plan" },
-  { id: "report", label: "Report Skeleton" },
-  { id: "json", label: "JSON & Schemas" },
+const HOW_IT_WORKS_STEPS = [
+  {
+    num: "01",
+    title: "Scope the trade corridor",
+    description:
+      "Every brief is broken into specific market, competitor, regulatory, and buyer questions tailored to your company size.",
+  },
+  {
+    num: "02",
+    title: "Search live web sources in parallel",
+    description:
+      "Four specialized research passes query trade portals, government customs sites, and commercial price sheets concurrently.",
+  },
+  {
+    num: "03",
+    title: "Fetch and verify every source page",
+    description:
+      "The server downloads each cited URL, verifies quotes and numbers deterministically, and drops claims the page does not support.",
+  },
+  {
+    num: "04",
+    title: "Assemble a strictly cited brief",
+    description:
+      "The final report cites only verified claim IDs, separates official portals from third-party media, and logs unanswered gaps.",
+  },
 ];
-
-function AnimatedHeadline({ text }: { text: string }) {
-  const prefersReduced = usePrefersReducedMotion();
-  const words = text.split(" ");
-
-  if (prefersReduced) {
-    return (
-      <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mt-2 text-balance">
-        {text}
-      </h1>
-    );
-  }
-
-  return (
-    <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mt-2 text-balance">
-      <span className="sr-only">{text}</span>
-      <span
-        aria-hidden="true"
-        className="inline-flex flex-wrap gap-x-[0.26em] gap-y-0.5"
-      >
-        {words.map((word, idx) => (
-          <span
-            key={`${word}-${idx}`}
-            className="inline-block overflow-hidden align-bottom py-0.5"
-          >
-            <motion.span
-              className="inline-block"
-              initial={{ y: "105%", opacity: 0 }}
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{
-                duration: 0.45,
-                delay: idx * 0.05,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
-              {word}
-            </motion.span>
-          </span>
-        ))}
-      </span>
-    </h1>
-  );
-}
 
 function isRateLimitFailure(error: AgentError | string | null): boolean {
   if (!error) return false;
@@ -103,7 +78,6 @@ export default function App() {
       : "workspace"
   );
   const [input, setInput] = useState<MarketAnalysisInput>(DEMO_INPUT);
-  const [activeTab, setActiveTab] = useState<ActiveTab>("findings");
   const [isRunning, setIsRunning] = useState(false);
   const [traces, setTraces] = useState<AgentTrace[]>([]);
   const [plan, setPlan] = useState<ResearchPlan | null>(null);
@@ -115,6 +89,10 @@ export default function App() {
     null
   );
   const [autoRetriedOnce, setAutoRetriedOnce] = useState(false);
+
+  const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [inspectorTab, setInspectorTab] = useState<InspectorTab>("trace");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -128,11 +106,18 @@ export default function App() {
 
   const navigateTo = (nextRoute: RouteView) => {
     setRoute(nextRoute);
+    setMobileMenuOpen(false);
     const targetPath = nextRoute === "eval" ? "/eval" : "/";
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, "", targetPath);
     }
     window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+  };
+
+  const openInspector = (tab: InspectorTab = "trace") => {
+    setInspectorTab(tab);
+    setInspectorOpen(true);
+    setMobileMenuOpen(false);
   };
 
   const fetchPastRuns = useCallback(async () => {
@@ -178,7 +163,6 @@ export default function App() {
       setPlan(null);
       setReport(null);
       setTraces([]);
-      setActiveTab("findings");
 
       try {
         const result = await streamMarketPlan(input, {
@@ -263,7 +247,6 @@ export default function App() {
       setPlan(record.plan);
       setTraces(record.trace ?? []);
       setReport(hydratedReport);
-      setActiveTab("findings");
       navigateTo("workspace");
     } catch (err) {
       setError(
@@ -274,89 +257,87 @@ export default function App() {
     }
   };
 
-  const handleLoadDemo = () => {
-    setInput(DEMO_INPUT);
-    setError(null);
-    setRateLimitCountdown(null);
-  };
-
-  const scrollToSection = (id: string, tab?: ActiveTab) => {
+  const scrollToSection = (id: string) => {
+    setMobileMenuOpen(false);
     if (route !== "workspace") {
       navigateTo("workspace");
     }
-    if (tab) setActiveTab(tab);
     window.setTimeout(() => {
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+        el.scrollIntoView({
+          behavior: prefersReduced ? "auto" : "smooth",
+          block: "start",
+        });
       }
-    }, 40);
+    }, 60);
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col">
-      {/* Full-bleed sticky top navigation (3-zone contract) */}
-      <header className="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 relative">
-        <div className="max-w-[1360px] mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-8">
+    <div className="min-h-screen bg-[var(--canvas)] text-[var(--text)] flex flex-col">
+      {/* Sticky full-bleed header (h-[72px]) */}
+      <header className="no-print sticky top-0 z-30 h-[72px] bg-[var(--canvas)]/95 backdrop-blur-md border-b border-[var(--line)] relative">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 h-full flex items-center justify-between gap-4 sm:gap-8">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               navigateTo("workspace");
             }}
-            className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
+            className="text-xl font-extrabold tracking-tight text-[var(--text)] whitespace-nowrap shrink-0 flex items-center gap-2"
           >
-            MarketLens
+            <span
+              className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--vermilion)]"
+              aria-hidden="true"
+            />
+            <span>MarketLens</span>
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-7 text-sm font-semibold text-[var(--text-muted)]"
           >
             <button
               type="button"
-              onClick={() => scrollToSection("brief")}
-              className="group relative py-1 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => scrollToSection("workspace-section")}
+              className={`group relative py-1 hover:text-[var(--text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                route === "workspace" ? "text-[var(--text)]" : ""
+              }`}
             >
-              <span>Brief</span>
+              <span>Workspace</span>
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-slate-900 transition-transform duration-200 ease-out group-hover:scale-x-100"
+                className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[var(--vermilion)] transition-transform duration-200 ease-out ${
+                  route === "workspace"
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                }`}
               />
             </button>
+
             <button
               type="button"
-              onClick={() => scrollToSection("workspace", "findings")}
-              className="group relative py-1 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => scrollToSection("how-it-works")}
+              className="group relative py-1 hover:text-[var(--text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Findings</span>
+              <span>How It Works</span>
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-slate-900 transition-transform duration-200 ease-out group-hover:scale-x-100"
+                className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[var(--vermilion)] transition-transform duration-200 ease-out group-hover:scale-x-100"
               />
             </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("workspace", "plan")}
-              className="group relative py-1 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Research Plan</span>
-              <span
-                aria-hidden="true"
-                className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-slate-900 transition-transform duration-200 ease-out group-hover:scale-x-100"
-              />
-            </button>
+
             <button
               type="button"
               onClick={() => navigateTo("eval")}
-              className={`group relative py-1 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                route === "eval" ? "text-slate-900" : ""
+              className={`group relative py-1 hover:text-[var(--text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                route === "eval" ? "text-[var(--text)]" : ""
               }`}
             >
               <span>Evaluation</span>
               <span
                 aria-hidden="true"
-                className={`absolute bottom-0 left-0 h-[1.5px] w-full origin-left bg-[#E5432A] transition-transform duration-200 ease-out ${
+                className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[var(--vermilion)] transition-transform duration-200 ease-out ${
                   route === "eval"
                     ? "scale-x-100"
                     : "scale-x-0 group-hover:scale-x-100"
@@ -365,65 +346,122 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="flex items-center shrink-0">
-            {route === "eval" ? (
-              <motion.button
-                whileHover={prefersReduced ? undefined : { y: -1 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.985 }}
-                type="button"
-                onClick={() => navigateTo("workspace")}
-                className="ml-btn-secondary px-4 py-2 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Back to Workspace
-              </motion.button>
-            ) : (
-              <motion.button
-                whileHover={prefersReduced ? undefined : { y: -1 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.985 }}
-                type="button"
-                onClick={handleLoadDemo}
-                disabled={isRunning}
-                className="ml-btn-secondary px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Load Demo Case
-              </motion.button>
-            )}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => openInspector("trace")}
+              className="hidden sm:inline-flex ml-btn-secondary items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <FileSearch className="w-4 h-4" aria-hidden="true" />
+              <span>Inspect Verification &amp; JSON</span>
+            </button>
+
+            <DisplayControlsPopover />
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label="Toggle navigation menu"
+              className="md:hidden ml-btn-secondary px-3 py-2 inline-flex items-center justify-center cursor-pointer"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" aria-hidden="true" />
+              ) : (
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
         <ScrollProgressBar />
       </header>
 
+      {/* Mobile navigation drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="no-print md:hidden border-b border-[var(--line)] bg-[var(--canvas)] px-4 py-4 space-y-2 z-20"
+          >
+            <button
+              type="button"
+              onClick={() => scrollToSection("workspace-section")}
+              className="w-full text-left px-3 py-3 rounded-[12px] text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface)] cursor-pointer"
+            >
+              Workspace
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("how-it-works")}
+              className="w-full text-left px-3 py-3 rounded-[12px] text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface)] cursor-pointer"
+            >
+              How It Works
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo("eval")}
+              className="w-full text-left px-3 py-3 rounded-[12px] text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface)] cursor-pointer"
+            >
+              Evaluation Suite
+            </button>
+            <button
+              type="button"
+              onClick={() => openInspector("trace")}
+              className="w-full text-left px-3 py-3 rounded-[12px] text-sm font-semibold text-[var(--vermilion-deep)] hover:bg-[var(--surface)] cursor-pointer"
+            >
+              Inspect Verification &amp; JSON
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <main id="top" className="flex-1 w-full print:p-0">
         {route === "eval" ? (
-          <div className="max-w-[1360px] mx-auto px-6 sm:px-8 py-8 sm:py-10">
-            <EvalView onOpenRun={(runId) => void handleOpenSavedRun(runId)} />
+          <div className="band-surface min-h-[70vh]">
+            <div className="max-w-[1360px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
+              <EvalView
+                onOpenRun={(runId) => void handleOpenSavedRun(runId)}
+                onBackToWorkspace={() => navigateTo("workspace")}
+              />
+            </div>
           </div>
         ) : (
           <>
-            {/* Edge-to-edge editorial intro band */}
-            <div className="no-print border-b border-slate-200 bg-white">
-              <div className="max-w-[1360px] mx-auto px-6 sm:px-8 py-8 sm:py-10">
-                <div className="max-w-3xl">
-                  <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-                    <span className="text-[#E5432A] font-semibold">
+            {/* Alternating Editorial Hero Band (band-canvas) */}
+            <section className="no-print band-canvas border-b border-[var(--line)]">
+              <div className="max-w-[1360px] mx-auto px-4 sm:px-8 py-10 sm:py-14">
+                <div className="max-w-3xl space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--text-muted)]">
+                    <span className="text-[var(--vermilion-deep)]">
                       Export Market Intelligence
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span>Multi-Agent Verification</span>
+                    <span>Cited Trade &amp; Compliance Briefs</span>
                   </div>
-                  <AnimatedHeadline text={HERO_HEADLINE} />
-                  <p className="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed max-w-2xl">
-                    Plan export research tasks, run four parallel web-grounded
-                    agents, audit every claim against its fetched source page,
-                    and assemble a cited report.
+
+                  <h1 className="hero-title text-[var(--text)]">
+                    Every export claim <span className="hl">checked</span>{" "}
+                    against its source.
+                  </h1>
+
+                  <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
+                    Get a source-checked export brief in ~60 seconds — demand,
+                    competitors, import rules, and buyers, every claim audited
+                    against the actual source page.
                   </p>
                 </div>
               </div>
-            </div>
+            </section>
 
-            {/* Primary workspace */}
-            <div className="bg-slate-50/50 flex-1 print:bg-white">
-              <div className="max-w-[1360px] mx-auto px-6 sm:px-8 py-8 print:p-0">
+            {/* Primary Exporter Workspace Band (band-surface) */}
+            <section
+              id="workspace-section"
+              className="band-surface py-8 sm:py-12 print:bg-white print:p-0 scroll-mt-20"
+            >
+              <div className="max-w-[1360px] mx-auto px-4 sm:px-8 print:p-0">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start print:block">
                   <aside className="no-print lg:col-span-4 space-y-6">
                     <AnalysisBriefForm
@@ -433,36 +471,36 @@ export default function App() {
                       isRunning={isRunning}
                     />
 
-                    {/* Past runs history panel */}
+                    {/* Compact Saved Runs Panel */}
                     <ScrollReveal>
                       <section
-                        className="ml-surface rounded-xl p-5"
+                        className="ml-surface p-6"
                         aria-labelledby="past-runs-heading"
                       >
-                        <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-slate-200">
+                        <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-[var(--line)]">
                           <div>
                             <h2
                               id="past-runs-heading"
-                              className="text-base font-semibold text-slate-900 tracking-tight"
+                              className="text-base font-extrabold text-[var(--text)] tracking-tight"
                             >
-                              Past Runs
+                              Saved Runs
                             </h2>
-                            <p className="text-xs text-slate-500 mt-0.5">
-                              Open saved reports without re-running agents
+                            <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                              Open completed briefs instantly
                             </p>
                           </div>
-                          <span className="text-xs text-slate-500 tabular-nums whitespace-nowrap shrink-0">
+                          <span className="text-xs font-semibold text-[var(--text-muted)] tabular-nums whitespace-nowrap shrink-0">
                             {pastRuns.length} saved
                           </span>
                         </div>
 
                         {pastRuns.length === 0 ? (
-                          <div className="mt-4 rounded-lg bg-slate-50 border border-slate-200/80 py-6 px-4 text-center text-xs text-slate-500">
-                            Completed analysis runs will appear here
+                          <div className="mt-4 rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] py-6 px-4 text-center text-xs text-[var(--text-muted)]">
+                            Completed export briefs will appear here
                             automatically.
                           </div>
                         ) : (
-                          <ul className="mt-3 space-y-2 max-h-64 overflow-y-auto pr-1">
+                          <ul className="mt-3 space-y-2.5 max-h-72 overflow-y-auto pr-1">
                             {pastRuns.slice(0, 12).map((run) => {
                               const isSelected = report?.runId === run.runId;
                               const isLoadingThis = loadingRunId === run.runId;
@@ -484,36 +522,36 @@ export default function App() {
                                     onClick={() =>
                                       void handleOpenSavedRun(run.runId)
                                     }
-                                    className={`w-full text-left rounded-lg p-3 border transition-colors cursor-pointer disabled:opacity-60 ${
+                                    className={`w-full text-left rounded-[var(--radius-s)] p-3.5 border transition-colors cursor-pointer disabled:opacity-60 ${
                                       isSelected
-                                        ? "bg-slate-50 border-slate-900"
-                                        : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/70"
+                                        ? "bg-[var(--surface)] border-[var(--vermilion)]"
+                                        : "bg-[var(--surface-elevated)] border-[var(--line)] hover:border-[var(--line-strong)]"
                                     }`}
                                   >
                                     <div className="flex items-center justify-between gap-2">
-                                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 truncate">
+                                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--text)] truncate">
                                         <FileText
-                                          className="w-3.5 h-3.5 text-[#E5432A] shrink-0"
+                                          className="w-4 h-4 text-[var(--vermilion)] shrink-0"
                                           aria-hidden="true"
                                         />
                                         <span className="truncate">
                                           {run.input.product}
                                         </span>
                                       </span>
-                                      <span className="text-[11px] text-slate-500 whitespace-nowrap shrink-0 tabular-nums">
+                                      <span className="text-xs font-semibold text-[var(--text-muted)] whitespace-nowrap shrink-0 tabular-nums">
                                         {run.summary
                                           ? `${run.summary.verified}/${run.summary.totalClaims} ver`
                                           : run.status}
                                       </span>
                                     </div>
-                                    <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                                    <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                                       <span className="truncate">
                                         {run.input.originCountry} →{" "}
                                         {run.input.targetMarket}
                                       </span>
                                       <span className="inline-flex items-center gap-1 shrink-0 tabular-nums">
                                         <Clock
-                                          className="w-3 h-3"
+                                          className="w-3.5 h-3.5"
                                           aria-hidden="true"
                                         />
                                         {new Date(
@@ -529,120 +567,142 @@ export default function App() {
                         )}
                       </section>
                     </ScrollReveal>
-
-                    <ScrollReveal delay={0.05}>
-                      <AgentTracePanel traces={traces} isRunning={isRunning} />
-                    </ScrollReveal>
                   </aside>
 
-                  <div
-                    id="workspace"
-                    className="lg:col-span-8 space-y-6 print:w-full"
-                  >
-                    <div className="no-print flex flex-wrap items-center justify-between gap-4">
-                      <div
-                        role="tablist"
-                        aria-label="Analysis workspace views"
-                        className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200/80"
-                      >
-                        {WORKSPACE_TABS.map((tab) => {
-                          const isActive = activeTab === tab.id;
-                          return (
-                            <button
-                              key={tab.id}
-                              type="button"
-                              role="tab"
-                              aria-selected={isActive}
-                              onClick={() => setActiveTab(tab.id)}
-                              className={`relative px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                                isActive
-                                  ? "text-slate-900"
-                                  : "text-slate-600 hover:text-slate-900"
-                              }`}
-                            >
-                              {isActive && (
-                                <motion.span
-                                  layoutId="workspace-tab-indicator"
-                                  transition={{
-                                    type: "spring",
-                                    stiffness: 420,
-                                    damping: 34,
-                                  }}
-                                  className="absolute inset-0 rounded-md bg-white shadow-xs border border-slate-200/70"
-                                  aria-hidden="true"
-                                />
-                              )}
-                              <span className="relative z-10">{tab.label}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {report && (
-                        <div className="text-xs text-slate-500 tabular-nums">
-                          Run {report.runId.slice(0, 12)} · {report.status}
-                        </div>
-                      )}
-                    </div>
-
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={activeTab}
-                        initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-                        transition={{
-                          duration: 0.2,
-                          ease: [0.16, 1, 0.3, 1],
-                        }}
-                      >
-                        {activeTab === "findings" && (
-                          <ResearchResultsView
-                            report={report}
-                            plan={plan}
-                            traces={traces}
-                            input={input}
-                            isRunning={isRunning}
-                            error={error}
-                            rateLimitCountdown={rateLimitCountdown}
-                            autoRetriedOnce={autoRetriedOnce}
-                            onCancelCountdown={() =>
-                              setRateLimitCountdown(null)
-                            }
-                            onRunAnalysis={() => void executeAnalysis(false)}
-                          />
-                        )}
-
-                        {activeTab === "plan" && (
-                          <ResearchPlanView
-                            plan={plan}
-                            input={input}
-                            isRunning={isRunning}
-                            error={error}
-                            onRunPlan={() => void executeAnalysis(false)}
-                          />
-                        )}
-
-                        {activeTab === "report" && (
-                          <ReportSkeletonView report={report} input={input} />
-                        )}
-
-                        {activeTab === "json" && (
-                          <SchemaInspectorView
-                            report={report}
-                            plan={plan}
-                            traces={traces}
-                          />
-                        )}
-                      </motion.div>
-                    </AnimatePresence>
+                  <div id="workspace" className="lg:col-span-8 print:w-full">
+                    <ResearchResultsView
+                      report={report}
+                      plan={plan}
+                      traces={traces}
+                      input={input}
+                      isRunning={isRunning}
+                      error={error}
+                      rateLimitCountdown={rateLimitCountdown}
+                      autoRetriedOnce={autoRetriedOnce}
+                      onCancelCountdown={() => setRateLimitCountdown(null)}
+                      onRunAnalysis={() => void executeAnalysis(false)}
+                      onOpenInspector={openInspector}
+                    />
                   </div>
                 </div>
               </div>
-            </div>
+            </section>
+
+            {/* Dark Editorial Contrast Band: How MarketLens checks every claim */}
+            <section
+              id="how-it-works"
+              className="no-print band-ink py-14 sm:py-20 scroll-mt-20"
+            >
+              <div className="max-w-[1360px] mx-auto px-4 sm:px-8 space-y-10">
+                <ScrollReveal>
+                  <div className="max-w-2xl space-y-3">
+                    <span
+                      className="text-xs sm:text-sm font-bold tracking-wide"
+                      style={{ color: "var(--highlight)" }}
+                    >
+                      How MarketLens checks every claim
+                    </span>
+                    <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight text-balance">
+                      Built to eliminate unverified trade statistics
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#A1A1B0] leading-relaxed">
+                      Small exporters cannot afford customs holds or pricing
+                      errors caused by fabricated AI summaries. Every claim goes
+                      through a deterministic page audit before it enters your
+                      report.
+                    </p>
+                  </div>
+                </ScrollReveal>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {HOW_IT_WORKS_STEPS.map((step, idx) => (
+                    <ScrollReveal key={step.num} delay={idx * 0.05}>
+                      <div className="h-full rounded-[var(--radius-m)] border border-[#2C2C3A] bg-[#1C1C26] p-6 space-y-3">
+                        <span
+                          className="text-xs font-extrabold tabular-nums"
+                          style={{ color: "var(--highlight)" }}
+                        >
+                          Step {step.num}
+                        </span>
+                        <h3 className="text-lg font-extrabold text-white">
+                          {step.title}
+                        </h3>
+                        <p className="text-sm text-[#A1A1B0] leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
+                    </ScrollReveal>
+                  ))}
+                </div>
+              </div>
+            </section>
           </>
         )}
       </main>
+
+      {/* Grounded Editorial Footer */}
+      <footer className="no-print band-canvas border-t border-[var(--line)] py-10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <div className="text-base font-extrabold text-[var(--text)] flex items-center gap-2">
+              <span
+                className="inline-block w-2 h-2 rounded-full bg-[var(--vermilion)]"
+                aria-hidden="true"
+              />
+              <span>MarketLens</span>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+              Import requirements should be confirmed with the official
+              authority before shipping.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-[var(--text-muted)]">
+            <button
+              type="button"
+              onClick={() => scrollToSection("workspace-section")}
+              className="hover:text-[var(--text)] transition-colors cursor-pointer"
+            >
+              Workspace
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("how-it-works")}
+              className="hover:text-[var(--text)] transition-colors cursor-pointer"
+            >
+              How It Works
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo("eval")}
+              className="hover:text-[var(--text)] transition-colors cursor-pointer"
+            >
+              Evaluation
+            </button>
+            <button
+              type="button"
+              onClick={() => openInspector("json")}
+              className="hover:text-[var(--text)] transition-colors cursor-pointer"
+            >
+              Inspect Verification &amp; JSON
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      {/* Secondary Slide-Over Drawer for Pipeline Trace, Plan & Raw JSON */}
+      <InspectorDrawer
+        open={inspectorOpen}
+        initialTab={inspectorTab}
+        onClose={() => setInspectorOpen(false)}
+        traces={traces}
+        isRunning={isRunning}
+        plan={plan}
+        report={report}
+        input={input}
+        error={error}
+        onRunPlan={() => void executeAnalysis(false)}
+      />
     </div>
   );
 }

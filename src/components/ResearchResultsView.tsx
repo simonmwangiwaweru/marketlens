@@ -9,13 +9,12 @@ import {
   Clock,
   Download,
   ExternalLink,
+  FileSearch,
   FileText,
   HelpCircle,
   Loader2,
   Newspaper,
-  Play,
   Printer,
-  Search,
   ShieldCheck,
   XCircle,
 } from "lucide-react";
@@ -42,7 +41,9 @@ import {
   sanitizeDisplayText,
   SECTION_LABELS,
 } from "../types/marketlens";
+import type { InspectorTab } from "./InspectorDrawer";
 import { ScrollReveal, usePrefersReducedMotion } from "./MotionPrimitives";
+import { PreRunSpecimen } from "./PreRunSpecimen";
 
 interface ResearchResultsViewProps {
   report: ReportSkeleton | null;
@@ -55,36 +56,50 @@ interface ResearchResultsViewProps {
   autoRetriedOnce: boolean;
   onCancelCountdown: () => void;
   onRunAnalysis: () => void;
+  onOpenInspector: (tab?: InspectorTab) => void;
 }
 
-function SourceTypeLabel({ sourceType }: { sourceType: SourceType }) {
+function SourceAuthorityBadge({ sourceType }: { sourceType: SourceType }) {
   switch (sourceType) {
     case "official":
       return (
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 whitespace-nowrap shrink-0">
+        <span
+          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap shrink-0"
+          style={{
+            color: "var(--success)",
+            backgroundColor: "var(--success-bg)",
+            border: "1px solid var(--success-border)",
+          }}
+        >
           <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Official</span>
+          <span>Official Government / Customs</span>
         </span>
       );
     case "industry":
       return (
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 whitespace-nowrap shrink-0">
-          <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Industry</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--text)] whitespace-nowrap shrink-0">
+          <Building2
+            className="w-3.5 h-3.5 text-[var(--text-muted)]"
+            aria-hidden="true"
+          />
+          <span>Industry Source</span>
         </span>
       );
     case "news":
       return (
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-sky-700 whitespace-nowrap shrink-0">
-          <Newspaper className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>News</span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--text)] whitespace-nowrap shrink-0">
+          <Newspaper
+            className="w-3.5 h-3.5 text-[var(--text-muted)]"
+            aria-hidden="true"
+          />
+          <span>News Media</span>
         </span>
       );
     default:
       return (
-        <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 whitespace-nowrap shrink-0">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-muted)] whitespace-nowrap shrink-0">
           <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Other</span>
+          <span>Third-Party Source</span>
         </span>
       );
   }
@@ -115,8 +130,11 @@ function VerificationStatusText({ status }: { status: Claim["status"] }) {
 
   if (status === "verified") {
     return (
-      <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 whitespace-nowrap shrink-0">
-        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span
+        className="inline-flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0"
+        style={{ color: "var(--success)" }}
+      >
+        <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span className="sr-only">Verified</span>
         <span
           aria-hidden="true"
@@ -129,7 +147,7 @@ function VerificationStatusText({ status }: { status: Claim["status"] }) {
             className={`absolute inset-0 flex items-center transition-all duration-220 ease-out ${
               rolledIn
                 ? "-translate-y-full opacity-0"
-                : "translate-y-0 opacity-100 text-slate-500"
+                : "translate-y-0 opacity-100 text-[var(--text-muted)]"
             }`}
           >
             Checking
@@ -150,8 +168,11 @@ function VerificationStatusText({ status }: { status: Claim["status"] }) {
 
   if (status === "verified_partial") {
     return (
-      <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 whitespace-nowrap shrink-0">
-        <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span
+        className="inline-flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0"
+        style={{ color: "var(--warning)" }}
+      >
+        <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>Partially supported</span>
       </span>
     );
@@ -159,18 +180,189 @@ function VerificationStatusText({ status }: { status: Claim["status"] }) {
 
   if (status === "rejected") {
     return (
-      <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 whitespace-nowrap shrink-0">
-        <XCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span
+        className="inline-flex items-center gap-1.5 text-xs font-bold whitespace-nowrap shrink-0"
+        style={{ color: "var(--danger)" }}
+      >
+        <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>Removed</span>
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 whitespace-nowrap shrink-0">
-      <HelpCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] whitespace-nowrap shrink-0">
+      <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
       <span>Could not check</span>
     </span>
+  );
+}
+
+function LiveStagesCard({
+  input,
+  plan,
+  traces,
+  onOpenInspector,
+}: {
+  input: MarketAnalysisInput;
+  plan: ResearchPlan | null;
+  traces: AgentTrace[];
+  onOpenInspector: (tab?: InspectorTab) => void;
+}) {
+  const plannerTrace = traces.find((t) => t.agentName === "PlannerAgent");
+  const researchTraces = traces.filter((t) =>
+    ["DemandAgent", "CompetitorAgent", "RequirementsAgent", "BuyerAgent"].includes(
+      t.agentName
+    )
+  );
+  const verifierTrace = traces.find((t) => t.agentName === "VerifierAgent");
+  const writerTrace = traces.find((t) => t.agentName === "ReportWriterAgent");
+
+  const completedResearchCount = researchTraces.filter(
+    (t) => t.status === "completed" || t.status === "failed"
+  ).length;
+
+  let verifiedProgressLabel = "Waiting for research findings";
+  if (verifierTrace?.outputSummary) {
+    verifiedProgressLabel = verifierTrace.outputSummary;
+  } else if (verifierTrace?.status === "running") {
+    verifiedProgressLabel = "Fetching source URLs and auditing quotes...";
+  }
+
+  const stage1Done = Boolean(plan || plannerTrace?.status === "completed");
+  const stage2Done =
+    researchTraces.length >= 4 && completedResearchCount >= 4;
+  const stage2Active =
+    stage1Done && !stage2Done && researchTraces.length > 0;
+  const stage3Done = verifierTrace?.status === "completed";
+  const stage3Active =
+    verifierTrace?.status === "running" ||
+    verifierTrace?.status === "retrying";
+  const stage4Done = writerTrace?.status === "completed";
+  const stage4Active =
+    writerTrace?.status === "running" || writerTrace?.status === "retrying";
+
+  const stages = [
+    {
+      num: "01",
+      title: "Planning research questions",
+      detail: stage1Done
+        ? "4 export pillars scoped"
+        : plannerTrace?.status === "retrying"
+          ? "Retrying scope generation..."
+          : "Defining demand, competitor, rule, and buyer queries...",
+      done: stage1Done,
+      active: !stage1Done,
+    },
+    {
+      num: "02",
+      title: "Searching 4 market areas",
+      detail: stage2Done
+        ? "4 of 4 areas gathered"
+        : stage2Active
+          ? `${completedResearchCount}/4 areas completed`
+          : "Waiting for plan",
+      done: stage2Done,
+      active: stage2Active,
+    },
+    {
+      num: "03",
+      title: "Verifying claims against source pages",
+      detail: verifiedProgressLabel,
+      done: stage3Done,
+      active: stage3Active,
+    },
+    {
+      num: "04",
+      title: "Assembling cited report",
+      detail: stage4Done
+        ? "Executive summary & next steps complete"
+        : stage4Active
+          ? "Writing strictly cited brief..."
+          : "Waiting for verified claims",
+      done: stage4Done,
+      active: stage4Active,
+    },
+  ];
+
+  return (
+    <section
+      className="no-print ml-surface p-6 sm:p-8 space-y-6"
+      aria-live="polite"
+      aria-label="Live market verification progress"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[var(--line)]">
+        <div>
+          <span className="text-xs font-semibold text-[var(--vermilion-deep)]">
+            Live Verification Run
+          </span>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--text)] mt-1">
+            Checking sources for {input.product}
+          </h2>
+          <p className="text-sm text-[var(--text-muted)] mt-1">
+            {input.originCountry} → {input.targetMarket} ·{" "}
+            <span className="capitalize">{input.businessSize}</span> business
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onOpenInspector("trace")}
+          className="ml-btn-secondary inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold cursor-pointer shrink-0"
+        >
+          <FileSearch className="w-4 h-4" aria-hidden="true" />
+          <span>Inspect live pipeline trace</span>
+        </button>
+      </div>
+
+      <ol className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {stages.map((st) => (
+          <li
+            key={st.num}
+            className="rounded-[var(--radius-s)] border p-4 transition-colors"
+            style={{
+              borderColor: st.active
+                ? "var(--vermilion)"
+                : st.done
+                  ? "var(--success-border)"
+                  : "var(--line)",
+              backgroundColor: st.done
+                ? "var(--success-bg)"
+                : "var(--surface)",
+            }}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold tabular-nums text-[var(--text-muted)]">
+                Stage {st.num}
+              </span>
+              {st.done ? (
+                <CheckCircle2
+                  className="w-4 h-4 shrink-0"
+                  style={{ color: "var(--success)" }}
+                  aria-hidden="true"
+                />
+              ) : st.active ? (
+                <Loader2
+                  className="w-4 h-4 shrink-0 animate-spin text-[var(--vermilion)]"
+                  aria-hidden="true"
+                />
+              ) : (
+                <Clock
+                  className="w-4 h-4 shrink-0 text-[var(--text-muted)]"
+                  aria-hidden="true"
+                />
+              )}
+            </div>
+            <h3 className="text-sm font-bold text-[var(--text)] mt-2">
+              {st.title}
+            </h3>
+            <p className="text-xs text-[var(--text-muted)] mt-1 tabular-nums">
+              {st.detail}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -256,27 +448,28 @@ function VerificationSummaryBanner({
   return (
     <ScrollReveal>
       <section
-        className="ml-surface rounded-xl p-6"
+        className="ml-surface p-6 sm:p-8"
         aria-labelledby="verification-summary-heading"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-slate-200">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 pb-4 border-b border-[var(--line)]">
           <div>
             <h3
               id="verification-summary-heading"
-              className="text-base font-semibold text-slate-900"
+              className="text-lg font-extrabold text-[var(--text)]"
             >
-              Source Verification Summary
+              Verification Summary
             </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Deterministic quote and numeric audit across fetched sources
+            <p className="text-sm text-[var(--text-muted)] mt-0.5">
+              Source-page quote and numeric verification across all researched
+              claims
             </p>
           </div>
-          <p className="text-xs text-slate-500 tabular-nums">
+          <p className="text-sm font-semibold text-[var(--text-muted)] tabular-nums">
             {summary.totalClaims} claims audited
           </p>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-4 flex flex-col items-center justify-center py-2">
             <div className="relative w-36 h-36 flex items-center justify-center">
               <svg
@@ -289,7 +482,7 @@ function VerificationSummaryBanner({
                   cy="70"
                   r={radius}
                   fill="none"
-                  stroke="#F1F5F9"
+                  stroke="var(--line)"
                   strokeWidth="10"
                 />
                 <circle
@@ -297,7 +490,7 @@ function VerificationSummaryBanner({
                   cy="70"
                   r={radius}
                   fill="none"
-                  stroke="#E5432A"
+                  stroke="var(--vermilion)"
                   strokeWidth="10"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
@@ -309,31 +502,35 @@ function VerificationSummaryBanner({
                 <span className="sr-only">{targetPct}% verified</span>
                 <span
                   aria-hidden="true"
-                  className="text-3xl font-bold text-slate-900 tabular-nums leading-none"
+                  className="text-3xl font-extrabold text-[var(--text)] tabular-nums leading-none"
                 >
                   {animatedPct}%
                 </span>
-                <span className="text-xs text-slate-500 mt-1 font-medium">
+                <span className="text-xs text-[var(--text-muted)] mt-1 font-semibold">
                   Verified
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="md:col-span-8 grid grid-cols-2 gap-3">
+          <div className="md:col-span-8 grid grid-cols-2 gap-3.5">
             <motion.div
               whileHover={prefersReduced ? undefined : { y: -2 }}
               transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-white hover:border-emerald-200"
+              className="rounded-[var(--radius-s)] p-4 transition-colors"
+              style={{
+                backgroundColor: "var(--success-bg)",
+                border: "1px solid var(--success-border)",
+              }}
             >
-              <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-600">
+              <div
+                className="flex items-center justify-between gap-2 text-xs font-bold"
+                style={{ color: "var(--success)" }}
+              >
                 <span>Verified</span>
-                <CheckCircle2
-                  className="w-4 h-4 text-emerald-600"
-                  aria-hidden="true"
-                />
+                <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
               </div>
-              <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+              <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-[var(--text)] tabular-nums">
                 <span className="sr-only">{summary.verified}</span>
                 <span aria-hidden="true">{counts.verified}</span>
               </div>
@@ -342,16 +539,20 @@ function VerificationSummaryBanner({
             <motion.div
               whileHover={prefersReduced ? undefined : { y: -2 }}
               transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-white hover:border-amber-200"
+              className="rounded-[var(--radius-s)] p-4 transition-colors"
+              style={{
+                backgroundColor: "var(--warning-bg)",
+                border: "1px solid var(--warning-border)",
+              }}
             >
-              <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-600">
+              <div
+                className="flex items-center justify-between gap-2 text-xs font-bold"
+                style={{ color: "var(--warning)" }}
+              >
                 <span>Partially supported</span>
-                <AlertTriangle
-                  className="w-4 h-4 text-amber-600"
-                  aria-hidden="true"
-                />
+                <AlertTriangle className="w-4 h-4" aria-hidden="true" />
               </div>
-              <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+              <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-[var(--text)] tabular-nums">
                 <span className="sr-only">{summary.verifiedPartial}</span>
                 <span aria-hidden="true">{counts.verifiedPartial}</span>
               </div>
@@ -360,13 +561,20 @@ function VerificationSummaryBanner({
             <motion.div
               whileHover={prefersReduced ? undefined : { y: -2 }}
               transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-white hover:border-red-200"
+              className="rounded-[var(--radius-s)] p-4 transition-colors"
+              style={{
+                backgroundColor: "var(--danger-bg)",
+                border: "1px solid var(--danger-border)",
+              }}
             >
-              <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-600">
+              <div
+                className="flex items-center justify-between gap-2 text-xs font-bold"
+                style={{ color: "var(--danger)" }}
+              >
                 <span>Removed</span>
-                <XCircle className="w-4 h-4 text-red-600" aria-hidden="true" />
+                <XCircle className="w-4 h-4" aria-hidden="true" />
               </div>
-              <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+              <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-[var(--text)] tabular-nums">
                 <span className="sr-only">{summary.rejected}</span>
                 <span aria-hidden="true">{counts.rejected}</span>
               </div>
@@ -375,16 +583,13 @@ function VerificationSummaryBanner({
             <motion.div
               whileHover={prefersReduced ? undefined : { y: -2 }}
               transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 transition-colors hover:bg-white hover:border-slate-300"
+              className="rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--surface)] p-4 transition-colors"
             >
-              <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-600">
+              <div className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--text-muted)]">
                 <span>Could not be checked</span>
-                <HelpCircle
-                  className="w-4 h-4 text-slate-400"
-                  aria-hidden="true"
-                />
+                <HelpCircle className="w-4 h-4" aria-hidden="true" />
               </div>
-              <div className="mt-2 text-2xl font-bold text-slate-900 tabular-nums">
+              <div className="mt-2 text-2xl sm:text-3xl font-extrabold text-[var(--text)] tabular-nums">
                 <span className="sr-only">{summary.unchecked}</span>
                 <span aria-hidden="true">{counts.unchecked}</span>
               </div>
@@ -408,7 +613,7 @@ function CitedSentenceList({
   const prefersReduced = usePrefersReducedMotion();
 
   return (
-    <ul className="divide-y divide-slate-100">
+    <ul className="divide-y divide-[var(--line)]">
       {items.map((item, idx) => (
         <motion.li
           key={`${idx}-${item.claimIds.join("-")}`}
@@ -420,18 +625,18 @@ function CitedSentenceList({
             delay: Math.min(idx * 0.04, 0.24),
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="py-3.5 first:pt-1 last:pb-1 text-sm text-slate-800 leading-relaxed"
+          className="py-4 first:pt-1 last:pb-1 text-base text-[var(--text)] leading-relaxed"
         >
           <p>
             {isSuggestions && !/^suggested\b/i.test(item.text) && (
-              <span className="font-semibold text-[#C9351F] mr-1.5">
+              <span className="font-bold text-[var(--vermilion-deep)] mr-1.5">
                 Suggestion:
               </span>
             )}
             {sanitizeDisplayText(item.text)}
           </p>
           {item.claimIds.length > 0 && (
-            <div className="mt-2 flex flex-wrap items-center gap-2">
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
               {item.claimIds.map((claimId) => (
                 <motion.button
                   key={claimId}
@@ -439,7 +644,7 @@ function CitedSentenceList({
                   whileHover={prefersReduced ? undefined : { y: -1 }}
                   whileTap={prefersReduced ? undefined : { scale: 0.96 }}
                   onClick={() => onSelectClaim(claimId)}
-                  className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-[#C9351F] hover:border-[#E5432A]/60 hover:bg-orange-50/70 transition-colors cursor-pointer"
+                  className="inline-flex items-center rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1 text-xs font-bold text-[var(--vermilion-deep)] hover:border-[var(--vermilion)] transition-colors cursor-pointer tabular-nums"
                   title={`Jump to ${claimId}`}
                 >
                   {claimId}
@@ -454,6 +659,7 @@ function CitedSentenceList({
 }
 
 interface SectionBlockProps {
+  id: string;
   indexLabel: string;
   title: string;
   subtitle: string;
@@ -464,6 +670,7 @@ interface SectionBlockProps {
   isRunning: boolean;
   isVerifying: boolean;
   highlightedClaimId: string | null;
+  showOfficialRequirementCallout?: boolean;
 }
 
 function ClaimCard({
@@ -490,22 +697,24 @@ function ClaimCard({
       exit={prefersReduced ? undefined : { opacity: 0, scale: 0.98 }}
       whileHover={prefersReduced ? undefined : { y: -2 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className={`rounded-lg border p-4 transition-colors ${
+      className={`rounded-[var(--radius-s)] border p-5 transition-colors ${
         isHighlighted
-          ? "border-[#E5432A] ring-2 ring-[#E5432A]/25 bg-orange-50/35"
-          : "border-slate-200 bg-white hover:border-slate-300"
+          ? "border-[var(--vermilion)] ring-2 ring-[var(--vermilion)]/30 bg-[var(--surface)]"
+          : "border-[var(--line)] bg-[var(--surface-elevated)] hover:border-[var(--line-strong)]"
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex-1 min-w-[240px] space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span className="font-medium text-slate-400 tabular-nums">
+        <div className="flex-1 min-w-[240px] space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-bold text-[var(--text-muted)] tabular-nums">
               {claim.id}
             </span>
-            <span aria-hidden="true">·</span>
-            <SourceTypeLabel sourceType={claim.sourceType} />
+            <span aria-hidden="true" className="text-[var(--text-muted)]">
+              ·
+            </span>
+            <SourceAuthorityBadge sourceType={claim.sourceType} />
           </div>
-          <p className="text-sm text-slate-900 leading-relaxed pt-0.5">
+          <p className="text-sm sm:text-base text-[var(--text)] leading-relaxed pt-1">
             {sanitizeDisplayText(claim.text)}
           </p>
         </div>
@@ -516,39 +725,49 @@ function ClaimCard({
       </div>
 
       {claim.status === "verified_partial" && claim.verifierReason && (
-        <div className="mt-3 rounded-md border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs text-amber-900">
-          <span className="font-semibold">Verifier note: </span>
+        <div
+          className="mt-3.5 rounded-[var(--radius-s)] px-3.5 py-2.5 text-xs sm:text-sm"
+          style={{
+            color: "var(--warning)",
+            backgroundColor: "var(--warning-bg)",
+            border: "1px solid var(--warning-border)",
+          }}
+        >
+          <span className="font-bold">Verification note: </span>
           {sanitizeDisplayText(claim.verifierReason)}
         </div>
       )}
 
       {claim.section === "requirements" && claim.needsOfficialConfirmation && (
-        <div className="mt-3 rounded-md border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs font-medium text-amber-900 flex items-center gap-2">
-          <AlertTriangle
-            className="w-3.5 h-3.5 text-amber-700 shrink-0"
-            aria-hidden="true"
-          />
+        <div
+          className="mt-3.5 rounded-[var(--radius-s)] px-3.5 py-2.5 text-xs sm:text-sm font-medium flex items-center gap-2"
+          style={{
+            color: "var(--warning)",
+            backgroundColor: "var(--warning-bg)",
+            border: "1px solid var(--warning-border)",
+          }}
+        >
+          <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>
-            Confirm with the official authority — sourced from{" "}
-            {claim.sourceType} documentation rather than an official government
-            or customs portal.
+            Confirm with the official authority — sourced from {claim.sourceType}{" "}
+            documentation rather than an official government or customs portal.
           </span>
         </div>
       )}
 
-      <div className="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
-        <div className="flex flex-wrap items-center gap-3 min-w-0">
+      <div className="mt-4 pt-3 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[var(--text-muted)]">
+        <div className="flex flex-wrap items-center gap-4 min-w-0">
           <a
             href={safeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-medium text-slate-800 hover:text-[#C9351F] hover:underline underline-offset-2 transition-colors min-w-0 max-w-full"
+            className="inline-flex items-center gap-1.5 font-semibold text-[var(--text)] hover:text-[var(--vermilion-deep)] hover:underline underline-offset-2 transition-colors min-w-0 max-w-full"
           >
-            <span className="truncate max-w-[280px] print:max-w-none print:whitespace-normal">
+            <span className="truncate max-w-[300px] print:max-w-none print:whitespace-normal">
               {cleanTitle}
             </span>
             <ExternalLink
-              className="no-print w-3 h-3 shrink-0 text-slate-400"
+              className="no-print w-3.5 h-3.5 shrink-0 text-[var(--text-muted)]"
               aria-hidden="true"
             />
           </a>
@@ -557,24 +776,24 @@ function ClaimCard({
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="no-print inline-flex items-center gap-1 text-slate-500 hover:text-slate-900 font-medium cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+            className="no-print inline-flex items-center gap-1 text-[var(--vermilion-deep)] hover:underline font-semibold cursor-pointer whitespace-nowrap shrink-0"
           >
             {expanded ? (
-              <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+              <ChevronDown className="w-4 h-4" aria-hidden="true" />
             ) : (
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
             )}
             <span>{expanded ? "Hide passage" : "Supporting passage"}</span>
           </button>
         </div>
 
-        <span className="text-[11px] tabular-nums text-slate-500 whitespace-nowrap shrink-0">
+        <span className="text-xs font-semibold tabular-nums text-[var(--text-muted)] whitespace-nowrap shrink-0">
           {Math.round(claim.confidence * 100)}% confidence
         </span>
       </div>
 
       {/* Visible source URL strictly for print / PDF */}
-      <p className="hidden print:block mt-1.5 text-[11px] text-black break-all">
+      <p className="hidden print:block mt-2 text-xs text-black break-all">
         Source URL: {safeUrl}
       </p>
 
@@ -588,13 +807,13 @@ function ClaimCard({
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="no-print overflow-hidden"
           >
-            <div className="mt-3 rounded-lg bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-700 space-y-1.5">
+            <div className="mt-3.5 rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] px-4 py-3 text-sm text-[var(--text)] space-y-1.5">
               <blockquote className="leading-relaxed italic">
                 &ldquo;{passage}&rdquo;
               </blockquote>
               {claim.verifierReason && claim.status === "verified" && (
-                <p className="text-slate-500 not-italic text-[11px]">
-                  Verifier check: {sanitizeDisplayText(claim.verifierReason)}
+                <p className="text-xs text-[var(--text-muted)] not-italic">
+                  Source check: {sanitizeDisplayText(claim.verifierReason)}
                 </p>
               )}
             </div>
@@ -607,8 +826,8 @@ function ClaimCard({
           &ldquo;{passage}&rdquo;
         </blockquote>
         {claim.verifierReason && claim.status === "verified" && (
-          <p className="text-black not-italic text-[11px]">
-            Verifier check: {sanitizeDisplayText(claim.verifierReason)}
+          <p className="text-black not-italic text-xs">
+            Source check: {sanitizeDisplayText(claim.verifierReason)}
           </p>
         )}
       </div>
@@ -617,6 +836,7 @@ function ClaimCard({
 }
 
 function SectionBlock({
+  id,
   indexLabel,
   title,
   subtitle,
@@ -627,6 +847,7 @@ function SectionBlock({
   isRunning,
   isVerifying,
   highlightedClaimId,
+  showOfficialRequirementCallout = false,
 }: SectionBlockProps) {
   const prefersReduced = usePrefersReducedMotion();
   const [statusFilter, setStatusFilter] = useState<
@@ -660,16 +881,16 @@ function SectionBlock({
 
   return (
     <ScrollReveal>
-      <section className="ml-surface rounded-xl p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-200">
+      <section id={id} className="ml-surface p-6 sm:p-8 scroll-mt-36">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--line)]">
           <div>
-            <h3 className="text-base font-semibold text-slate-900 tracking-tight">
-              <span className="text-[#E5432A] tabular-nums mr-2">
+            <h3 className="text-lg font-extrabold text-[var(--text)] tracking-tight">
+              <span className="text-[var(--vermilion)] tabular-nums mr-2">
                 {indexLabel}
               </span>
               {title}
             </h3>
-            <p className="text-xs text-slate-500 mt-1">{subtitle}</p>
+            <p className="text-sm text-[var(--text-muted)] mt-1">{subtitle}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -677,7 +898,7 @@ function SectionBlock({
               <div
                 role="group"
                 aria-label={`Filter ${title} claims`}
-                className="no-print inline-flex items-center gap-1 p-0.5 rounded-lg bg-slate-100 border border-slate-200/80"
+                className="no-print inline-flex items-center gap-1 p-1 rounded-[10px] bg-[var(--surface)] border border-[var(--line)]"
               >
                 {(
                   [
@@ -695,10 +916,10 @@ function SectionBlock({
                       key={opt.id}
                       type="button"
                       onClick={() => setStatusFilter(opt.id)}
-                      className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      className={`px-3 py-1 text-xs font-semibold rounded-[7px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         active
-                          ? "bg-white text-slate-900 shadow-xs"
-                          : "text-slate-600 hover:text-slate-900"
+                          ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]"
+                          : "text-[var(--text-muted)] hover:text-[var(--text)]"
                       }`}
                     >
                       {opt.label}
@@ -708,7 +929,7 @@ function SectionBlock({
               </div>
             )}
 
-            <div className="text-xs text-slate-500 tabular-nums flex items-center gap-2 whitespace-nowrap">
+            <div className="text-xs font-semibold text-[var(--text-muted)] tabular-nums flex items-center gap-2 whitespace-nowrap">
               <span>{keptClaims.length} verified</span>
               <span aria-hidden="true">·</span>
               <span>{gaps.length} gaps</span>
@@ -716,51 +937,71 @@ function SectionBlock({
           </div>
         </div>
 
+        {showOfficialRequirementCallout && (
+          <div
+            className="mt-4 rounded-[var(--radius-s)] px-4 py-3 flex items-center gap-2.5 text-sm font-semibold"
+            style={{
+              color: "var(--warning)",
+              backgroundColor: "var(--warning-bg)",
+              border: "1px solid var(--warning-border)",
+            }}
+          >
+            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>
+              Import requirements should be confirmed with the official
+              authority before shipping.
+            </span>
+          </div>
+        )}
+
         {agentError && (
-          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 flex items-start gap-2.5">
+          <div
+            className="mt-4 rounded-[var(--radius-s)] px-4 py-3 flex items-start gap-2.5"
+            style={{
+              color: "var(--danger)",
+              backgroundColor: "var(--danger-bg)",
+              border: "1px solid var(--danger-border)",
+            }}
+          >
             <AlertCircle
-              className="w-4 h-4 text-red-600 shrink-0 mt-0.5"
+              className="w-4 h-4 shrink-0 mt-0.5"
               aria-hidden="true"
             />
-            <div className="text-xs text-red-900 min-w-0">
-              <p className="font-semibold">
-                {agentError.agentName} failed ({agentError.code})
+            <div className="text-sm min-w-0">
+              <p className="font-bold">
+                Research error in {title} ({agentError.code})
               </p>
-              <p className="mt-0.5 text-red-800">{agentError.message}</p>
+              <p className="mt-0.5">{agentError.message}</p>
             </div>
           </div>
         )}
 
         {isAgentActive && keptClaims.length === 0 && !agentError && (
           <div className="mt-5 space-y-4" aria-busy="true">
-            <div className="flex items-center gap-2 text-xs text-[#C9351F] font-medium">
-              <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-sm text-[var(--vermilion-deep)] font-semibold">
+              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
               <span>
                 {isVerifying
                   ? `Verifying ${title.toLowerCase()} claims against source pages...`
-                  : agentTrace?.status === "queued"
-                    ? `Queued in request pipeline for ${title.toLowerCase()}...`
-                    : agentTrace?.status === "retrying"
-                      ? `Retrying ${agentTrace.agentName} with search grounding...`
-                      : `Searching web sources for ${title.toLowerCase()}...`}
+                  : `Searching web sources for ${title.toLowerCase()}...`}
               </span>
             </div>
             <div className="space-y-3 animate-pulse">
-              <div className="h-4 w-11/12 bg-slate-100 rounded" />
-              <div className="h-14 w-full bg-slate-100 rounded-lg" />
+              <div className="h-4 w-11/12 bg-[var(--line)] rounded" />
+              <div className="h-14 w-full bg-[var(--surface)] rounded-[var(--radius-s)]" />
             </div>
           </div>
         )}
 
         {!isAgentActive && !agentError && keptClaims.length === 0 && (
-          <p className="mt-4 text-sm text-slate-500">
+          <p className="mt-4 text-sm text-[var(--text-muted)]">
             No verified or partially supported claims remained after source-page
             verification.
           </p>
         )}
 
         {filteredClaims.length > 0 && (
-          <motion.ul layout={!prefersReduced} className="space-y-3 mt-4">
+          <motion.ul layout={!prefersReduced} className="space-y-3.5 mt-5">
             <AnimatePresence mode="popLayout">
               {filteredClaims.map((claim) => (
                 <ClaimCard
@@ -773,17 +1014,17 @@ function SectionBlock({
           </motion.ul>
         )}
 
-        <div className="mt-6 pt-4 border-t border-slate-200">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+        <div className="mt-6 pt-4 border-t border-[var(--line)]">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--text)]">
             <HelpCircle
-              className="w-3.5 h-3.5 text-slate-400"
+              className="w-4 h-4 text-[var(--text-muted)]"
               aria-hidden="true"
             />
             <span>Research Gaps ({gaps.length})</span>
           </div>
 
           {gaps.length === 0 ? (
-            <p className="mt-1.5 text-xs text-slate-500">
+            <p className="mt-1.5 text-xs text-[var(--text-muted)]">
               No unanswered questions recorded in this section.
             </p>
           ) : (
@@ -791,10 +1032,14 @@ function SectionBlock({
               {gaps.map((gap) => (
                 <li
                   key={gap.id}
-                  className="rounded-lg bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs"
+                  className="rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] px-4 py-3 text-xs sm:text-sm"
                 >
-                  <p className="font-medium text-slate-800">{gap.question}</p>
-                  <p className="text-slate-600 mt-0.5">{gap.reason}</p>
+                  <p className="font-semibold text-[var(--text)]">
+                    {gap.question}
+                  </p>
+                  <p className="text-[var(--text-muted)] mt-0.5">
+                    {gap.reason}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -823,15 +1068,17 @@ function CleanToggleSwitch({
   return (
     <div className="flex items-center justify-between gap-4">
       <div className="min-w-0">
-        <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+        <div className="flex items-center gap-2 text-base font-bold text-[var(--text)]">
           <label htmlFor={id} className="cursor-pointer">
             {label}
           </label>
-          <span className="text-xs font-medium text-slate-500 tabular-nums">
+          <span className="text-sm font-semibold text-[var(--text-muted)] tabular-nums">
             · {count}
           </span>
         </div>
-        <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
+        <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
+          {subtitle}
+        </p>
       </div>
 
       <button
@@ -840,8 +1087,10 @@ function CleanToggleSwitch({
         role="switch"
         aria-checked={checked}
         onClick={onToggle}
-        className={`no-print relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${
-          checked ? "bg-[#E5432A]" : "bg-slate-200 hover:bg-slate-300"
+        className={`no-print relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-200 cursor-pointer ${
+          checked
+            ? "bg-[var(--vermilion)]"
+            : "bg-[var(--line-strong)] hover:opacity-90"
         }`}
       >
         <span className="sr-only">{label}</span>
@@ -862,7 +1111,7 @@ function RemovedClaimsSection({ claims }: { claims: Claim[] }) {
 
   return (
     <ScrollReveal>
-      <section className="ml-surface rounded-xl p-5 sm:p-6">
+      <section className="ml-surface p-6 sm:p-7">
         <CleanToggleSwitch
           id="toggle-removed-claims"
           checked={open}
@@ -881,9 +1130,9 @@ function RemovedClaimsSection({ claims }: { claims: Claim[] }) {
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="no-print overflow-hidden"
             >
-              <div className="mt-4 pt-4 border-t border-slate-200">
+              <div className="mt-4 pt-4 border-t border-[var(--line)]">
                 {claims.length === 0 ? (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm text-[var(--text-muted)]">
                     No claims were rejected during source verification.
                   </p>
                 ) : (
@@ -893,21 +1142,26 @@ function RemovedClaimsSection({ claims }: { claims: Claim[] }) {
                       return (
                         <li
                           key={claim.id}
-                          className="rounded-lg bg-slate-50 border border-slate-200/80 p-3.5 text-xs space-y-2"
+                          className="rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] p-4 text-xs sm:text-sm space-y-2"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-slate-500 font-medium">
+                            <span className="text-[var(--text-muted)] font-semibold">
                               {SECTION_LABELS[claim.section]} · {claim.id}
                             </span>
                             <div className="flex items-center gap-3">
-                              <SourceTypeLabel sourceType={claim.sourceType} />
+                              <SourceAuthorityBadge
+                                sourceType={claim.sourceType}
+                              />
                               <VerificationStatusText status={claim.status} />
                             </div>
                           </div>
-                          <p className="text-sm text-slate-800">
+                          <p className="text-sm sm:text-base text-[var(--text)]">
                             {sanitizeDisplayText(claim.text)}
                           </p>
-                          <p className="text-red-700 font-medium">
+                          <p
+                            className="font-semibold"
+                            style={{ color: "var(--danger)" }}
+                          >
                             Rejection reason:{" "}
                             {sanitizeDisplayText(
                               claim.rejectionReason ||
@@ -919,11 +1173,11 @@ function RemovedClaimsSection({ claims }: { claims: Claim[] }) {
                             href={url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#C9351F] hover:underline break-all"
+                            className="inline-flex items-center gap-1.5 text-[var(--vermilion-deep)] font-semibold hover:underline break-all"
                           >
                             <span>{sanitizeDisplayText(claim.sourceTitle)}</span>
                             <ExternalLink
-                              className="w-3 h-3"
+                              className="w-3.5 h-3.5"
                               aria-hidden="true"
                             />
                           </a>
@@ -966,9 +1220,7 @@ function RemovedClaimsSection({ claims }: { claims: Claim[] }) {
                           "Did not pass source verification."
                       )}
                     </p>
-                    <p className="text-[11px] text-black break-all">
-                      URL: {url}
-                    </p>
+                    <p className="text-xs text-black break-all">URL: {url}</p>
                   </li>
                 );
               })}
@@ -986,7 +1238,7 @@ function UncheckedClaimsSection({ claims }: { claims: Claim[] }) {
 
   return (
     <ScrollReveal>
-      <section className="ml-surface rounded-xl p-5 sm:p-6">
+      <section className="ml-surface p-6 sm:p-7">
         <CleanToggleSwitch
           id="toggle-unchecked-claims"
           checked={open}
@@ -1005,9 +1257,9 @@ function UncheckedClaimsSection({ claims }: { claims: Claim[] }) {
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className="no-print overflow-hidden"
             >
-              <div className="mt-4 pt-4 border-t border-slate-200">
+              <div className="mt-4 pt-4 border-t border-[var(--line)]">
                 {claims.length === 0 ? (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm text-[var(--text-muted)]">
                     All discovered source pages were reachable and checked.
                   </p>
                 ) : (
@@ -1017,21 +1269,23 @@ function UncheckedClaimsSection({ claims }: { claims: Claim[] }) {
                       return (
                         <li
                           key={claim.id}
-                          className="rounded-lg bg-slate-50 border border-slate-200/80 p-3.5 text-xs space-y-2"
+                          className="rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] p-4 text-xs sm:text-sm space-y-2"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-slate-500 font-medium">
+                            <span className="text-[var(--text-muted)] font-semibold">
                               {SECTION_LABELS[claim.section]} · {claim.id}
                             </span>
                             <div className="flex items-center gap-3">
-                              <SourceTypeLabel sourceType={claim.sourceType} />
+                              <SourceAuthorityBadge
+                                sourceType={claim.sourceType}
+                              />
                               <VerificationStatusText status={claim.status} />
                             </div>
                           </div>
-                          <p className="text-sm text-slate-800">
+                          <p className="text-sm sm:text-base text-[var(--text)]">
                             {sanitizeDisplayText(claim.text)}
                           </p>
-                          <p className="text-slate-600">
+                          <p className="text-[var(--text-muted)]">
                             Reason:{" "}
                             {sanitizeDisplayText(
                               claim.verifierReason ||
@@ -1042,11 +1296,11 @@ function UncheckedClaimsSection({ claims }: { claims: Claim[] }) {
                             href={url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#C9351F] hover:underline break-all"
+                            className="inline-flex items-center gap-1.5 text-[var(--vermilion-deep)] font-semibold hover:underline break-all"
                           >
                             <span>{sanitizeDisplayText(claim.sourceTitle)}</span>
                             <ExternalLink
-                              className="w-3 h-3"
+                              className="w-3.5 h-3.5"
                               aria-hidden="true"
                             />
                           </a>
@@ -1088,9 +1342,7 @@ function UncheckedClaimsSection({ claims }: { claims: Claim[] }) {
                           "Source page could not be verified."
                       )}
                     </p>
-                    <p className="text-[11px] text-black break-all">
-                      URL: {url}
-                    </p>
+                    <p className="text-xs text-black break-all">URL: {url}</p>
                   </li>
                 );
               })}
@@ -1113,6 +1365,7 @@ export function ResearchResultsView({
   autoRetriedOnce,
   onCancelCountdown,
   onRunAnalysis,
+  onOpenInspector,
 }: ResearchResultsViewProps) {
   const prefersReduced = usePrefersReducedMotion();
   const [highlightedClaimId, setHighlightedClaimId] = useState<string | null>(
@@ -1133,7 +1386,16 @@ export function ResearchResultsView({
     }, 2600);
   };
 
-  const plannerTrace = traces.find((t) => t.agentName === "PlannerAgent");
+  const scrollToAnchor = (anchorId: string) => {
+    const el = document.getElementById(anchorId);
+    if (el) {
+      el.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "start",
+      });
+    }
+  };
+
   const demandTrace = traces.find((t) => t.agentName === "DemandAgent");
   const competitorTrace = traces.find((t) => t.agentName === "CompetitorAgent");
   const requirementsTrace = traces.find(
@@ -1141,13 +1403,9 @@ export function ResearchResultsView({
   );
   const buyerTrace = traces.find((t) => t.agentName === "BuyerAgent");
   const verifierTrace = traces.find((t) => t.agentName === "VerifierAgent");
-  const writerTrace = traces.find((t) => t.agentName === "ReportWriterAgent");
 
   const isVerifying =
     isRunning && Boolean(verifierTrace && verifierTrace.status === "running");
-
-  const isWritingReport =
-    isRunning && Boolean(writerTrace && writerTrace.status === "running");
 
   const anyFallbackUsed = traces.some(
     (t) =>
@@ -1167,7 +1425,7 @@ export function ResearchResultsView({
     (e) => e.agentName === "BuyerAgent"
   );
 
-  if (!isRunning && !plan && error) {
+  if (!isRunning && !plan && !report && error) {
     const errorMessage = typeof error === "string" ? error : error.message;
     const errorCode = typeof error === "string" ? null : error.code;
     const isRateLimited =
@@ -1176,36 +1434,49 @@ export function ResearchResultsView({
       errorMessage.toLowerCase().includes("rate limit");
 
     return (
-      <div className="ml-surface rounded-xl p-6 border-red-200">
+      <div
+        className="ml-surface p-6 sm:p-8"
+        style={{ borderColor: "var(--danger-border)" }}
+      >
         <div className="flex items-start gap-3">
           <AlertCircle
-            className="w-5 h-5 text-red-600 shrink-0 mt-0.5"
+            className="w-5 h-5 shrink-0 mt-0.5"
+            style={{ color: "var(--danger)" }}
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
-            <h3 className="text-base font-semibold text-slate-900">
-              {isRateLimited ? "Rate Limit Reached" : "Analysis Pipeline Failed"}
+            <h3 className="text-lg font-bold text-[var(--text)]">
+              {isRateLimited ? "Rate Limit Reached" : "Analysis Failed"}
             </h3>
-            <p className="text-sm text-slate-700 mt-1">{errorMessage}</p>
+            <p className="text-sm text-[var(--text-muted)] mt-1">
+              {errorMessage}
+            </p>
             {errorCode && (
-              <p className="text-xs text-slate-500 mt-2">
+              <p className="text-xs text-[var(--text-muted)] mt-2">
                 Error code: {errorCode}
               </p>
             )}
 
             {rateLimitCountdown !== null && (
-              <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-900">
-                <span className="inline-flex items-center gap-2 font-medium">
-                  <Clock className="w-4 h-4 text-amber-700" aria-hidden="true" />
+              <div
+                className="mt-4 rounded-[var(--radius-s)] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm"
+                style={{
+                  color: "var(--warning)",
+                  backgroundColor: "var(--warning-bg)",
+                  border: "1px solid var(--warning-border)",
+                }}
+              >
+                <span className="inline-flex items-center gap-2 font-semibold">
+                  <Clock className="w-4 h-4" aria-hidden="true" />
                   Rate limit reached — automatic retry in{" "}
-                  <span className="font-bold tabular-nums">
+                  <span className="font-extrabold tabular-nums">
                     {rateLimitCountdown}s
                   </span>
                 </span>
                 <button
                   type="button"
                   onClick={onCancelCountdown}
-                  className="text-amber-800 underline hover:text-amber-950 cursor-pointer"
+                  className="underline font-semibold cursor-pointer"
                 >
                   Cancel auto-retry
                 </button>
@@ -1213,7 +1484,7 @@ export function ResearchResultsView({
             )}
 
             {autoRetriedOnce && rateLimitCountdown === null && isRateLimited && (
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-[var(--text-muted)]">
                 Automatic retry already attempted; please wait a moment and
                 retry manually.
               </p>
@@ -1222,7 +1493,7 @@ export function ResearchResultsView({
             <button
               type="button"
               onClick={onRunAnalysis}
-              className="ml-btn-primary mt-4 inline-flex items-center gap-2 rounded-lg px-5 py-2 text-xs font-semibold cursor-pointer"
+              className="ml-btn-vermilion mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold cursor-pointer"
             >
               Retry Market Analysis
             </button>
@@ -1234,77 +1505,11 @@ export function ResearchResultsView({
 
   if (!isRunning && !report && !plan) {
     return (
-      <div className="ml-surface rounded-xl p-8 md:p-10">
-        <div className="max-w-xl">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#E5432A]">
-            <Search className="w-4 h-4" aria-hidden="true" />
-            <span>Multi-Agent Grounded &amp; Verified Research</span>
-          </div>
-          <h3 className="text-xl font-semibold text-slate-900 tracking-tight mt-2 text-balance">
-            Run 4 parallel research agents + source verification + report
-            assembly
-          </h3>
-          <p className="text-sm text-slate-600 leading-relaxed mt-2">
-            MarketLens generates a 4-task ResearchPlan, runs{" "}
-            <span className="font-medium text-slate-900">DemandAgent</span>,{" "}
-            <span className="font-medium text-slate-900">CompetitorAgent</span>,{" "}
-            <span className="font-medium text-slate-900">
-              RequirementsAgent
-            </span>
-            , and <span className="font-medium text-slate-900">BuyerAgent</span>{" "}
-            in parallel, verifies every claim against the fetched source page
-            via <span className="font-medium text-slate-900">VerifierAgent</span>
-            , and builds a cited export report via{" "}
-            <span className="font-medium text-slate-900">
-              ReportWriterAgent
-            </span>
-            .
-          </p>
-
-          <div className="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-            <div className="text-xs text-slate-500 flex flex-wrap items-center gap-2">
-              <span className="font-medium text-slate-800">{input.product}</span>
-              <span aria-hidden="true">·</span>
-              <span>
-                {input.originCountry} to {input.targetMarket}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="capitalize">{input.businessSize}</span>
-            </div>
-
-            <motion.button
-              type="button"
-              onClick={onRunAnalysis}
-              whileHover={prefersReduced ? undefined : { y: -1 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.985 }}
-              className="ml-btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Play className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Run Demo Analysis</span>
-            </motion.button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (isRunning && !plan) {
-    return (
-      <div className="ml-surface rounded-xl p-6 space-y-4">
-        <div className="flex items-center gap-2 text-sm font-medium text-[#C9351F]">
-          <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-          <span>
-            {plannerTrace?.status === "retrying"
-              ? "Retrying PlannerAgent..."
-              : "PlannerAgent is building the research plan..."}
-          </span>
-        </div>
-        <p className="text-xs text-slate-500">
-          Once the 4 research tasks are validated, all four research agents will
-          run in parallel followed by source-page verification and final report
-          assembly.
-        </p>
-      </div>
+      <PreRunSpecimen
+        input={input}
+        onRunAnalysis={onRunAnalysis}
+        onOpenInspector={() => onOpenInspector("plan")}
+      />
     );
   }
 
@@ -1345,112 +1550,127 @@ export function ResearchResultsView({
     );
   };
 
+  const anchorPills = [
+    { id: "report-summary", label: "Summary" },
+    ...(fr && fr.keyOpportunities.length > 0
+      ? [{ id: "report-opportunities", label: "Opportunities" }]
+      : []),
+    ...(fr && fr.keyRisks.length > 0
+      ? [{ id: "report-risks", label: "Risks" }]
+      : []),
+    { id: "section-demand", label: "01 Demand" },
+    { id: "section-competitors", label: "02 Competitors" },
+    { id: "section-requirements", label: "03 Import Rules" },
+    { id: "section-buyers", label: "04 Buyers" },
+  ];
+
   return (
     <div className="space-y-6">
-      {/* Live status indicators */}
-      {isVerifying && (
-        <div className="no-print ml-surface rounded-xl px-5 py-3.5 flex items-center gap-3">
-          <Loader2
-            className="w-4 h-4 text-[#E5432A] animate-spin shrink-0"
-            aria-hidden="true"
-          />
-          <div className="text-xs text-slate-700">
-            <span className="font-semibold text-[#C9351F]">
-              VerifierAgent running:{" "}
-            </span>
-            <span>
-              {verifierTrace?.outputSummary ||
-                "Fetching source pages and verifying quotes, numbers, and claims..."}
-            </span>
-          </div>
-        </div>
-      )}
-
-      {isWritingReport && (
-        <div className="no-print ml-surface rounded-xl px-5 py-3.5 flex items-center gap-3">
-          <Loader2
-            className="w-4 h-4 text-[#E5432A] animate-spin shrink-0"
-            aria-hidden="true"
-          />
-          <div className="text-xs text-slate-700">
-            <span className="font-semibold text-[#C9351F]">
-              ReportWriterAgent running:{" "}
-            </span>
-            <span>
-              Synthesizing executive summary, opportunities, risks, and next
-              steps strictly from verified claims...
-            </span>
-          </div>
-        </div>
+      {/* Calm 4-stage live progress card while streaming */}
+      {isRunning && (
+        <LiveStagesCard
+          input={input}
+          plan={plan}
+          traces={traces}
+          onOpenInspector={onOpenInspector}
+        />
       )}
 
       {rateLimitCountdown !== null && (
-        <div className="no-print ml-surface rounded-xl border-amber-300 bg-amber-50 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-900">
-          <span className="inline-flex items-center gap-2 font-medium">
-            <Clock className="w-4 h-4 text-amber-700" aria-hidden="true" />
+        <div
+          className="no-print ml-surface px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm"
+          style={{
+            color: "var(--warning)",
+            backgroundColor: "var(--warning-bg)",
+            borderColor: "var(--warning-border)",
+          }}
+        >
+          <span className="inline-flex items-center gap-2 font-semibold">
+            <Clock className="w-4 h-4" aria-hidden="true" />
             Rate limit reached — retrying automatically in{" "}
-            <span className="font-bold tabular-nums">
+            <span className="font-extrabold tabular-nums">
               {rateLimitCountdown}s
             </span>
           </span>
           <button
             type="button"
             onClick={onCancelCountdown}
-            className="underline hover:text-amber-950 cursor-pointer"
+            className="underline font-semibold cursor-pointer"
           >
             Cancel
           </button>
         </div>
       )}
 
-      {/* Report header bar + export buttons + official confirmation note */}
+      {/* Sticky Executive Report Summary & Quick-Jump Anchor Bar */}
       {report && (
-        <div className="ml-surface rounded-xl p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                <span>
+        <div className="ml-surface p-6 sm:p-7 space-y-5 lg:sticky lg:top-[84px] lg:z-20">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[var(--text-muted)]">
+                <span className="font-semibold text-[var(--text)]">
                   {report.input.originCountry} → {report.input.targetMarket}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="capitalize">{report.input.businessSize}</span>
+                <span className="capitalize">
+                  {report.input.businessSize} business
+                </span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums">
                   {new Date(report.createdAt).toLocaleString()}
                 </span>
+                {report.verificationSummary && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-bold text-[var(--vermilion-deep)] tabular-nums">
+                      {report.verificationSummary.verified}/
+                      {report.verificationSummary.totalClaims} claims verified ·{" "}
+                      {report.verificationSummary.rejected} removed
+                    </span>
+                  </>
+                )}
               </div>
-              <h2 className="text-xl font-bold text-slate-900 mt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--text)]">
                 {report.input.product}
               </h2>
             </div>
 
             <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenInspector("trace")}
+                className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <FileSearch className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Inspect Verification &amp; JSON</span>
+              </button>
+
               <motion.button
                 type="button"
                 whileHover={prefersReduced ? undefined : { y: -1 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                 onClick={handleDownloadMarkdown}
-                className="ml-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Markdown (.md)</span>
+                <span>Markdown</span>
               </motion.button>
               <motion.button
                 type="button"
                 whileHover={prefersReduced ? undefined : { y: -1 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                 onClick={handleDownloadJson}
-                className="ml-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>JSON (.json)</span>
+                <span>JSON</span>
               </motion.button>
               <motion.button
                 type="button"
                 whileHover={prefersReduced ? undefined : { y: -1 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.98 }}
                 onClick={() => window.print()}
-                className="ml-btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                className="ml-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Print / Save as PDF</span>
@@ -1458,12 +1678,33 @@ export function ResearchResultsView({
             </div>
           </div>
 
+          {/* Quick-jump anchor pills */}
+          <nav
+            aria-label="Report section jump links"
+            className="no-print flex flex-wrap items-center gap-1.5 pt-3 border-t border-[var(--line)]"
+          >
+            {anchorPills.map((pill) => (
+              <button
+                key={pill.id}
+                type="button"
+                onClick={() => scrollToAnchor(pill.id)}
+                className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--text)] border border-[var(--line)] hover:border-[var(--vermilion)] hover:text-[var(--vermilion-deep)] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {pill.label}
+              </button>
+            ))}
+          </nav>
+
           {/* Visible mandatory official authority confirmation notice */}
-          <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-4 py-2.5 flex items-center gap-2.5 text-xs font-medium text-amber-900">
-            <AlertTriangle
-              className="w-4 h-4 text-amber-700 shrink-0"
-              aria-hidden="true"
-            />
+          <div
+            className="rounded-[var(--radius-s)] px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm font-semibold"
+            style={{
+              color: "var(--warning)",
+              backgroundColor: "var(--warning-bg)",
+              border: "1px solid var(--warning-border)",
+            }}
+          >
+            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>
               Import requirements should be confirmed with the official
               authority before shipping.
@@ -1471,13 +1712,17 @@ export function ResearchResultsView({
           </div>
 
           {report.timedOut && (
-            <div className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5 flex items-start gap-2.5 text-xs text-amber-900">
-              <Clock
-                className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
+            <div
+              className="rounded-[var(--radius-s)] px-4 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm"
+              style={{
+                color: "var(--warning)",
+                backgroundColor: "var(--warning-bg)",
+                border: "1px solid var(--warning-border)",
+              }}
+            >
+              <Clock className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <span className="font-semibold">Partial run: </span>
+                <span className="font-bold">Partial run: </span>
                 <span>
                   {report.partialRunReason ||
                     "Run reached the timeout limit and returned partial verified results."}
@@ -1487,26 +1732,32 @@ export function ResearchResultsView({
           )}
 
           {anyFallbackUsed && (
-            <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-700">
-              <span className="font-semibold text-slate-900">
+            <div className="rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-xs sm:text-sm text-[var(--text-muted)]">
+              <span className="font-bold text-[var(--text)]">
                 Fallback model notice:{" "}
               </span>
-              The primary model encountered repeated errors on one or more steps
-              and automatically switched to the fallback model.
+              One or more research steps automatically switched to the backup
+              model after repeated primary retries.
             </div>
           )}
 
           {report.status === "partial_failure" && !report.timedOut && (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 flex items-start gap-2.5 text-xs text-amber-900">
+            <div
+              className="rounded-[var(--radius-s)] px-4 py-2.5 flex items-start gap-2.5 text-xs sm:text-sm"
+              style={{
+                color: "var(--warning)",
+                backgroundColor: "var(--warning-bg)",
+                border: "1px solid var(--warning-border)",
+              }}
+            >
               <AlertCircle
-                className="w-4 h-4 text-amber-700 shrink-0 mt-0.5"
+                className="w-4 h-4 shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <div>
-                <span className="font-semibold">Partial completion: </span>
-                One or more research agents encountered an error while the
-                remaining agents completed. Surviving verified claims are shown
-                below.
+                <span className="font-bold">Partial completion: </span>
+                One or more market areas encountered an error while the
+                remaining areas completed. Verified findings are shown below.
               </div>
             </div>
           )}
@@ -1524,20 +1775,23 @@ export function ResearchResultsView({
       {/* 2. Executive Summary */}
       {report && (
         <ScrollReveal>
-          <section className="ml-surface rounded-xl p-6 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
-              <h3 className="text-base font-semibold text-slate-900">
+          <section
+            id="report-summary"
+            className="ml-surface p-6 sm:p-8 space-y-3 scroll-mt-36"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--line)]">
+              <h3 className="text-lg font-extrabold text-[var(--text)]">
                 Executive Summary
               </h3>
               {fr?.droppedSentencesCount ? (
-                <span className="text-xs text-slate-500 tabular-nums">
+                <span className="text-xs text-[var(--text-muted)] tabular-nums">
                   {fr.droppedSentencesCount} unreferenced sentence(s) filtered
                 </span>
               ) : null}
             </div>
 
             {fr && fr.insufficientEvidence ? (
-              <p className="rounded-lg bg-slate-50 border border-slate-200/80 px-4 py-3 text-sm text-slate-700 font-medium">
+              <p className="rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] px-4 py-3 text-sm sm:text-base text-[var(--text)] font-medium">
                 {fr.noticeMessage ||
                   "Not enough verified information to summarise"}
               </p>
@@ -1547,7 +1801,7 @@ export function ResearchResultsView({
                 onSelectClaim={handleSelectClaim}
               />
             ) : (
-              <p className="text-sm text-slate-600">
+              <p className="text-sm sm:text-base text-[var(--text-muted)]">
                 {report.executiveSummary ||
                   "Not enough verified information to summarise"}
               </p>
@@ -1559,9 +1813,12 @@ export function ResearchResultsView({
       {/* 3. Key Opportunities */}
       {fr && fr.keyOpportunities.length > 0 && (
         <ScrollReveal>
-          <section className="ml-surface rounded-xl p-6 space-y-3">
-            <div className="pb-3 border-b border-slate-200">
-              <h3 className="text-base font-semibold text-slate-900">
+          <section
+            id="report-opportunities"
+            className="ml-surface p-6 sm:p-8 space-y-3 scroll-mt-36"
+          >
+            <div className="pb-3 border-b border-[var(--line)]">
+              <h3 className="text-lg font-extrabold text-[var(--text)]">
                 Key Opportunities
               </h3>
             </div>
@@ -1576,9 +1833,12 @@ export function ResearchResultsView({
       {/* 4. Key Risks */}
       {fr && fr.keyRisks.length > 0 && (
         <ScrollReveal>
-          <section className="ml-surface rounded-xl p-6 space-y-3">
-            <div className="pb-3 border-b border-slate-200">
-              <h3 className="text-base font-semibold text-slate-900">
+          <section
+            id="report-risks"
+            className="ml-surface p-6 sm:p-8 space-y-3 scroll-mt-36"
+          >
+            <div className="pb-3 border-b border-[var(--line)]">
+              <h3 className="text-lg font-extrabold text-[var(--text)]">
                 Key Risks
               </h3>
             </div>
@@ -1590,68 +1850,77 @@ export function ResearchResultsView({
         </ScrollReveal>
       )}
 
-      {/* 5. The four evidence sections */}
-      <SectionBlock
-        indexLabel="01."
-        title="Demand"
-        subtitle="Market size, import volumes, pricing bands, and growth trends"
-        claims={report?.sections.demand ?? []}
-        gaps={report?.gaps.demand ?? []}
-        agentTrace={demandTrace}
-        agentError={demandError}
-        isRunning={isRunning}
-        isVerifying={isVerifying}
-        highlightedClaimId={highlightedClaimId}
-      />
+      {/* 5. The four evidence sections (rendered when report or plan exists) */}
+      {(report || plan) && (
+        <>
+          <SectionBlock
+            id="section-demand"
+            indexLabel="01."
+            title="Demand"
+            subtitle="Market size, import volumes, pricing bands, and growth trends"
+            claims={report?.sections.demand ?? []}
+            gaps={report?.gaps.demand ?? []}
+            agentTrace={demandTrace}
+            agentError={demandError}
+            isRunning={isRunning}
+            isVerifying={isVerifying}
+            highlightedClaimId={highlightedClaimId}
+          />
 
-      <SectionBlock
-        indexLabel="02."
-        title="Competitors"
-        subtitle="Active suppliers, exporting countries, price points, and sales channels"
-        claims={report?.sections.competitors ?? []}
-        gaps={report?.gaps.competitors ?? []}
-        agentTrace={competitorTrace}
-        agentError={competitorError}
-        isRunning={isRunning}
-        isVerifying={isVerifying}
-        highlightedClaimId={highlightedClaimId}
-      />
+          <SectionBlock
+            id="section-competitors"
+            indexLabel="02."
+            title="Competitors"
+            subtitle="Active suppliers, exporting countries, price points, and sales channels"
+            claims={report?.sections.competitors ?? []}
+            gaps={report?.gaps.competitors ?? []}
+            agentTrace={competitorTrace}
+            agentError={competitorError}
+            isRunning={isRunning}
+            isVerifying={isVerifying}
+            highlightedClaimId={highlightedClaimId}
+          />
 
-      <SectionBlock
-        indexLabel="03."
-        title="Import requirements"
-        subtitle="Import rules, customs duties, labeling, product safety certifications, and restrictions"
-        claims={report?.sections.requirements ?? []}
-        gaps={report?.gaps.requirements ?? []}
-        agentTrace={requirementsTrace}
-        agentError={requirementsError}
-        isRunning={isRunning}
-        isVerifying={isVerifying}
-        highlightedClaimId={highlightedClaimId}
-      />
+          <SectionBlock
+            id="section-requirements"
+            indexLabel="03."
+            title="Import requirements"
+            subtitle="Import rules, customs duties, labeling, product safety certifications, and restrictions"
+            claims={report?.sections.requirements ?? []}
+            gaps={report?.gaps.requirements ?? []}
+            agentTrace={requirementsTrace}
+            agentError={requirementsError}
+            isRunning={isRunning}
+            isVerifying={isVerifying}
+            highlightedClaimId={highlightedClaimId}
+            showOfficialRequirementCallout
+          />
 
-      <SectionBlock
-        indexLabel="04."
-        title="Buyer segments"
-        subtitle="Target B2B/B2C buyer profiles, procurement channels, MOQs, and buying criteria"
-        claims={report?.sections.buyers ?? []}
-        gaps={report?.gaps.buyers ?? []}
-        agentTrace={buyerTrace}
-        agentError={buyerError}
-        isRunning={isRunning}
-        isVerifying={isVerifying}
-        highlightedClaimId={highlightedClaimId}
-      />
+          <SectionBlock
+            id="section-buyers"
+            indexLabel="04."
+            title="Buyer segments"
+            subtitle="Target B2B/B2C buyer profiles, procurement channels, MOQs, and buying criteria"
+            claims={report?.sections.buyers ?? []}
+            gaps={report?.gaps.buyers ?? []}
+            agentTrace={buyerTrace}
+            agentError={buyerError}
+            isRunning={isRunning}
+            isVerifying={isVerifying}
+            highlightedClaimId={highlightedClaimId}
+          />
+        </>
+      )}
 
       {/* 6. Suggested Next Steps */}
       {fr && fr.suggestedNextSteps.length > 0 && (
         <ScrollReveal>
-          <section className="ml-surface rounded-xl p-6 space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-slate-200">
-              <h3 className="text-base font-semibold text-slate-900">
+          <section className="ml-surface p-6 sm:p-8 space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--line)]">
+              <h3 className="text-lg font-extrabold text-[var(--text)]">
                 Suggested Next Steps
               </h3>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-[var(--text-muted)]">
                 Practical recommendations motivated by verified claims
               </span>
             </div>
@@ -1667,17 +1936,17 @@ export function ResearchResultsView({
       {/* 7. What We Could Not Find */}
       {fr && fr.whatWeCouldNotFind.length > 0 && (
         <ScrollReveal>
-          <section className="ml-surface rounded-xl p-6 space-y-3">
-            <div className="pb-3 border-b border-slate-200">
-              <h3 className="text-base font-semibold text-slate-900">
+          <section className="ml-surface p-6 sm:p-8 space-y-3">
+            <div className="pb-3 border-b border-[var(--line)]">
+              <h3 className="text-lg font-extrabold text-[var(--text)]">
                 What We Could Not Find
               </h3>
             </div>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {fr.whatWeCouldNotFind.map((item, idx) => (
                 <li
                   key={`missing-${idx}`}
-                  className="rounded-lg bg-slate-50 border border-slate-200/80 px-4 py-2.5 text-xs text-slate-700 leading-relaxed"
+                  className="rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] px-4 py-3 text-sm text-[var(--text)] leading-relaxed"
                 >
                   {sanitizeDisplayText(item)}
                 </li>

@@ -33,14 +33,17 @@ export function ReportSkeletonView({ report, input }: ReportSkeletonViewProps) {
 
   if (!report) {
     return (
-      <div className="ml-surface rounded-xl p-8">
-        <h3 className="text-base font-semibold text-slate-900">
+      <div className="ml-surface p-8">
+        <h3 className="text-base font-extrabold text-[var(--text)]">
           Report Skeleton Pending
         </h3>
-        <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
+        <p className="text-sm text-[var(--text-muted)] mt-1.5 max-w-2xl">
           Run the analysis for{" "}
-          <span className="font-medium text-slate-900">{input.product}</span> to
-          initialize the Report skeleton and verify all four research sections.
+          <span className="font-semibold text-[var(--text)]">
+            {input.product}
+          </span>{" "}
+          to initialize the Report skeleton and verify all four research
+          sections.
         </p>
       </div>
     );
@@ -51,13 +54,13 @@ export function ReportSkeletonView({ report, input }: ReportSkeletonViewProps) {
   return (
     <div className="space-y-5">
       <ScrollReveal>
-        <section className="ml-surface rounded-xl p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <section className="ml-surface p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--line)]">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
                 <span>{report.reportId}</span>
                 <span aria-hidden="true">·</span>
-                <span className="capitalize font-medium text-[#C9351F]">
+                <span className="capitalize font-semibold text-[var(--vermilion-deep)]">
                   Status: {report.status.replace("_", " ")}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -65,17 +68,17 @@ export function ReportSkeletonView({ report, input }: ReportSkeletonViewProps) {
                   {new Date(report.createdAt).toLocaleString()}
                 </span>
               </div>
-              <h3 className="text-lg font-semibold text-slate-900 mt-2">
+              <h3 className="text-lg font-extrabold text-[var(--text)] mt-2">
                 Export Market Report — {report.input.product}
               </h3>
             </div>
           </div>
 
           <div className="mt-4">
-            <h4 className="text-xs font-semibold text-slate-500">
+            <h4 className="text-xs font-bold text-[var(--text-muted)]">
               Executive Summary
             </h4>
-            <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">
+            <p className="text-sm text-[var(--text)] mt-1.5 leading-relaxed">
               {report.executiveSummary ??
                 (summary
                   ? `Verification complete (${summary.verified} verified, ${summary.verifiedPartial} partial, ${summary.rejected} rejected, ${summary.unchecked} unchecked).`
@@ -86,7 +89,7 @@ export function ReportSkeletonView({ report, input }: ReportSkeletonViewProps) {
       </ScrollReveal>
 
       <ScrollReveal>
-        <div className="ml-surface rounded-xl divide-y divide-slate-200">
+        <div className="ml-surface divide-y divide-[var(--line)]">
           {SECTION_MAPPING.map(({ section, taskCategory }, idx) => {
             const allClaims = report.sections[section];
             const keptClaims = allClaims.filter(
@@ -101,13 +104,13 @@ export function ReportSkeletonView({ report, input }: ReportSkeletonViewProps) {
             return (
               <section key={section} className="p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 className="text-sm font-semibold text-slate-900">
-                    <span className="text-[#E5432A] tabular-nums mr-2">
+                  <h4 className="text-sm font-extrabold text-[var(--text)]">
+                    <span className="text-[var(--vermilion)] tabular-nums mr-2">
                       0{idx + 1}.
                     </span>
                     {SECTION_LABELS[section]}
                   </h4>
-                  <div className="text-xs text-slate-500 tabular-nums">
+                  <div className="text-xs text-[var(--text-muted)] tabular-nums">
                     {secCounts
                       ? `${secCounts.verified} verified · ${secCounts.verifiedPartial} partial · ${secCounts.rejected} rejected · ${secCounts.unchecked} unchecked`
                       : `${keptClaims.length} claims`}{" "}
@@ -117,7 +120,7 @@ export function ReportSkeletonView({ report, input }: ReportSkeletonViewProps) {
                 </div>
 
                 {keptClaims.length === 0 ? (
-                  <p className="text-xs text-slate-500 mt-3">
+                  <p className="text-xs text-[var(--text-muted)] mt-3">
                     No verified or partially supported claims in this section.
                   </p>
                 ) : (
@@ -127,19 +130,19 @@ export function ReportSkeletonView({ report, input }: ReportSkeletonViewProps) {
                         key={claim.id}
                         whileHover={prefersReduced ? undefined : { y: -1 }}
                         transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                        className="rounded-lg border border-slate-200 bg-slate-50/50 p-3.5 text-sm text-slate-800 hover:bg-white hover:border-slate-300 transition-colors"
+                        className="rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--surface)] p-3.5 text-sm text-[var(--text)] hover:border-[var(--line-strong)] transition-colors"
                       >
                         <p>{sanitizeDisplayText(claim.text)}</p>
-                        <div className="mt-2 text-xs text-slate-500 flex flex-wrap items-center gap-2">
+                        <div className="mt-2 text-xs text-[var(--text-muted)] flex flex-wrap items-center gap-2">
                           <a
                             href={safeHttpUrl(claim.sourceUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#C9351F] hover:underline font-medium"
+                            className="inline-flex items-center gap-1 text-[var(--vermilion-deep)] hover:underline font-semibold"
                           >
                             <span>{sanitizeDisplayText(claim.sourceTitle)}</span>
                             <ExternalLink
-                              className="w-3 h-3"
+                              className="w-3.5 h-3.5"
                               aria-hidden="true"
                             />
                           </a>

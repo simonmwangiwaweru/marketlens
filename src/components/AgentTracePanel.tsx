@@ -152,20 +152,21 @@ function AgentStatusText({
   const visibleSlice = basePhrase.slice(0, typedCount);
   const dots = isActive ? ".".repeat(dotCount) : "";
 
-  const toneClass =
+  const colorStyle =
     status === "completed"
-      ? "text-emerald-700"
+      ? { color: "var(--success)" }
       : status === "failed"
-        ? "text-red-700"
+        ? { color: "var(--danger)" }
         : status === "retrying"
-          ? "text-amber-700"
+          ? { color: "var(--warning)" }
           : status === "running"
-            ? "text-[#E5432A]"
-            : "text-slate-500";
+            ? { color: "var(--vermilion-deep)" }
+            : { color: "var(--text-muted)" };
 
   return (
     <span
-      className={`relative inline-flex items-center text-[11px] font-medium leading-4 ${toneClass}`}
+      style={colorStyle}
+      className="relative inline-flex items-center text-xs font-semibold leading-4"
     >
       <span className="sr-only">{fullAccessibilityText}</span>
       <span
@@ -209,35 +210,38 @@ function StatusIcon({ status }: { status: TraceStatus }) {
     case "completed":
       return (
         <CheckCircle2
-          className="w-4 h-4 text-emerald-600 shrink-0"
+          className="w-4 h-4 shrink-0"
+          style={{ color: "var(--success)" }}
           aria-hidden="true"
         />
       );
     case "running":
       return (
         <Loader2
-          className="w-4 h-4 text-[#E5432A] animate-spin shrink-0"
+          className="w-4 h-4 animate-spin shrink-0 text-[var(--vermilion)]"
           aria-hidden="true"
         />
       );
     case "retrying":
       return (
         <RotateCw
-          className="w-4 h-4 text-amber-600 animate-spin shrink-0"
+          className="w-4 h-4 animate-spin shrink-0"
+          style={{ color: "var(--warning)" }}
           aria-hidden="true"
         />
       );
     case "failed":
       return (
         <AlertCircle
-          className="w-4 h-4 text-red-600 shrink-0"
+          className="w-4 h-4 shrink-0"
+          style={{ color: "var(--danger)" }}
           aria-hidden="true"
         />
       );
     default:
       return (
         <Clock
-          className="w-4 h-4 text-slate-400 shrink-0"
+          className="w-4 h-4 shrink-0 text-[var(--text-muted)]"
           aria-hidden="true"
         />
       );
@@ -331,18 +335,18 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
   return (
     <section
       id="trace"
-      className="ml-surface rounded-xl p-5 sm:p-6"
+      className="ml-surface p-6"
       aria-labelledby="trace-heading"
     >
-      <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-slate-200">
+      <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-[var(--line)]">
         <div>
-          <h2
+          <h3
             id="trace-heading"
-            className="text-base font-semibold text-slate-900 tracking-tight"
+            className="text-base font-extrabold text-[var(--text)] tracking-tight"
           >
-            Agent Timeline
-          </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+            Agent Execution Trace
+          </h3>
+          <p className="text-xs text-[var(--text-muted)] mt-0.5">
             Grouped by agent · duration, tokens, and retries
           </p>
         </div>
@@ -353,9 +357,9 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
               onClick={handleExportTrace}
               whileHover={prefersReduced ? undefined : { y: -1 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-              className="ml-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Download className="w-3 h-3" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Export trace (JSON)</span>
             </motion.button>
           )}
@@ -363,16 +367,17 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
       </div>
 
       {groupedAgents.length === 0 ? (
-        <div className="mt-4 rounded-lg bg-slate-50 border border-slate-200/80 py-7 px-4 text-center">
-          <p className="text-sm text-slate-700 font-medium">
+        <div className="mt-4 rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] py-8 px-4 text-center">
+          <p className="text-sm text-[var(--text)] font-semibold">
             No execution trace yet.
           </p>
-          <p className="text-xs text-slate-500 mt-1">
-            Run the export brief above to trace each agent live.
+          <p className="text-xs text-[var(--text-muted)] mt-1">
+            Run an export brief to inspect live agent timings, token usage, and
+            retry steps.
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-slate-100 mt-1">
+        <ul className="divide-y divide-[var(--line)] mt-1">
           {groupedAgents.map((group) => {
             const trace = group.latest;
             const isActive =
@@ -383,19 +388,19 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
 
             const fillColor =
               trace.status === "completed"
-                ? "bg-emerald-600"
+                ? "var(--success)"
                 : trace.status === "failed"
-                  ? "bg-red-600"
+                  ? "var(--danger)"
                   : trace.status === "retrying"
-                    ? "bg-amber-500"
+                    ? "var(--warning)"
                     : trace.status === "running"
-                      ? "bg-[#E5432A]"
-                      : "bg-slate-300";
+                      ? "var(--vermilion)"
+                      : "var(--line-strong)";
 
             return (
               <li
                 key={group.agentName}
-                className="py-3.5 first:pt-3.5 last:pb-1"
+                className="py-4 first:pt-3.5 last:pb-1"
               >
                 <div className="flex items-center justify-between gap-2">
                   <button
@@ -407,50 +412,53 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
                     aria-expanded={isExpanded}
                   >
                     <StatusIcon status={trace.status} />
-                    <span className="text-sm font-medium text-slate-900 group-hover:text-[#E5432A] truncate transition-colors">
+                    <span className="text-sm font-bold text-[var(--text)] group-hover:text-[var(--vermilion-deep)] truncate transition-colors">
                       {group.agentName}
                     </span>
                     {isExpanded ? (
                       <ChevronDown
-                        className="w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform"
+                        className="w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform"
                         aria-hidden="true"
                       />
                     ) : (
                       <ChevronRight
-                        className="w-3.5 h-3.5 text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5"
+                        className="w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     )}
                   </button>
 
-                  <div className="flex items-center gap-2.5 shrink-0">
+                  <div className="flex items-center gap-3 shrink-0">
                     <AgentStatusText
                       agentName={group.agentName}
                       status={trace.status}
                     />
-                    <span className="text-xs text-slate-500 tabular-nums w-14 text-right">
+                    <span className="text-xs font-semibold text-[var(--text-muted)] tabular-nums w-14 text-right">
                       {formatDuration(group.totalDurationMs)}
                     </span>
                   </div>
                 </div>
 
-                {/* Clean hairline progress bar */}
+                {/* Progress bar */}
                 <div className="mt-2.5 pl-6">
                   <div
-                    className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden"
+                    className="h-1.5 w-full rounded-full bg-[var(--surface)] overflow-hidden"
                     aria-hidden="true"
                   >
                     <div
-                      className={`h-full rounded-full transition-all duration-300 ease-out ${fillColor}`}
-                      style={{ width: `${progressPct}%` }}
+                      className="h-full rounded-full transition-all duration-300 ease-out"
+                      style={{
+                        width: `${progressPct}%`,
+                        backgroundColor: fillColor,
+                      }}
                     />
                   </div>
                 </div>
 
-                <div className="mt-2 pl-6 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500">
+                <div className="mt-2 pl-6 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-muted)]">
                   {trace.model && (
                     <>
-                      <span className="text-slate-700 font-medium">
+                      <span className="text-[var(--text)] font-semibold">
                         {trace.model}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -470,7 +478,10 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
                   {group.fallbackUsed && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="text-amber-700 font-medium">
+                      <span
+                        className="font-semibold"
+                        style={{ color: "var(--warning)" }}
+                      >
                         fallback used
                       </span>
                     </>
@@ -478,7 +489,7 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
                 </div>
 
                 {!isExpanded && isActive && trace.outputSummary && (
-                  <p className="mt-1.5 pl-6 text-xs text-slate-600 truncate">
+                  <p className="mt-1.5 pl-6 text-xs text-[var(--text-muted)] truncate">
                     {trace.outputSummary}
                   </p>
                 )}
@@ -496,36 +507,43 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-2.5 ml-6 rounded-lg bg-slate-50 border border-slate-200/80 p-3 space-y-2 text-xs">
+                      <div className="mt-3 ml-6 rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] p-3.5 space-y-2.5 text-xs sm:text-sm">
                         {group.events.map((ev) => (
                           <div key={ev.id} className="space-y-1.5">
                             <div>
-                              <span className="font-medium text-slate-700">
+                              <span className="font-bold text-[var(--text)]">
                                 Input:{" "}
                               </span>
-                              <span className="text-slate-600">
+                              <span className="text-[var(--text-muted)]">
                                 {ev.inputSummary}
                               </span>
                             </div>
                             {ev.outputSummary && (
                               <div>
-                                <span className="font-medium text-slate-700">
+                                <span className="font-bold text-[var(--text)]">
                                   Output:{" "}
                                 </span>
-                                <span className="text-slate-600">
+                                <span className="text-[var(--text-muted)]">
                                   {ev.outputSummary}
                                 </span>
                               </div>
                             )}
                             {ev.tokens && (
-                              <div className="text-slate-500 tabular-nums">
-                                Tokens: {ev.tokens.inputTokens.toLocaleString()}{" "}
-                                in / {ev.tokens.outputTokens.toLocaleString()}{" "}
-                                out
+                              <div className="text-xs text-[var(--text-muted)] tabular-nums">
+                                Tokens:{" "}
+                                {ev.tokens.inputTokens.toLocaleString()} in /{" "}
+                                {ev.tokens.outputTokens.toLocaleString()} out
                               </div>
                             )}
                             {ev.error && (
-                              <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-red-800">
+                              <div
+                                className="rounded-lg px-3 py-2 text-xs font-medium"
+                                style={{
+                                  color: "var(--danger)",
+                                  backgroundColor: "var(--danger-bg)",
+                                  border: "1px solid var(--danger-border)",
+                                }}
+                              >
                                 {ev.error}
                               </div>
                             )}

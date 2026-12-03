@@ -2,17 +2,34 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 
+function computeReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  const mediaReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  const a11yPaused =
+    document.documentElement.getAttribute("data-a11y-motion") === "paused";
+  return mediaReduced || a11yPaused;
+}
+
 export function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  const [reduced, setReduced] = useState(computeReducedMotion);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    const sync = () => setReduced(computeReducedMotion());
+    mq.addEventListener("change", sync);
+
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-a11y-motion"],
+    });
+
+    return () => {
+      mq.removeEventListener("change", sync);
+      observer.disconnect();
+    };
   }, []);
 
   return reduced;
@@ -32,7 +49,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       aria-hidden="true"
-      className="no-print absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#E5432A]"
+      className="no-print absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[var(--vermilion)]"
       style={{ scaleX }}
     />
   );

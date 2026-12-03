@@ -30,20 +30,40 @@ const SIZE_OPTIONS: {
   },
 ];
 
-const CORRIDOR_PRESETS: MarketAnalysisInput[] = [
-  DEMO_INPUT,
+const QUICK_CORRIDORS: {
+  id: string;
+  label: string;
+  input: MarketAnalysisInput;
+}[] = [
   {
-    product: "Fresh Hass avocados",
-    originCountry: "Kenya",
-    targetMarket: "Netherlands",
-    businessSize: "small",
+    id: "spices-uae",
+    label: "Kenyan Spices → UAE",
+    input: DEMO_INPUT,
   },
   {
-    product: "Specialty roasted Arabica coffee",
-    originCountry: "Kenya",
-    targetMarket: "Japan",
-    businessSize: "micro",
+    id: "avocados-nl",
+    label: "Hass Avocados → Netherlands",
+    input: {
+      product: "Fresh Hass avocados",
+      originCountry: "Kenya",
+      targetMarket: "Netherlands",
+      businessSize: "small",
+    },
   },
+  {
+    id: "arabica-jp",
+    label: "Roasted Arabica → Japan",
+    input: {
+      product: "Specialty roasted Arabica coffee",
+      originCountry: "Kenya",
+      targetMarket: "Japan",
+      businessSize: "micro",
+    },
+  },
+];
+
+const SHUFFLE_CORRIDORS: MarketAnalysisInput[] = [
+  ...QUICK_CORRIDORS.map((c) => c.input),
   {
     product: "Shelled macadamia nut kernels",
     originCountry: "Kenya",
@@ -90,9 +110,9 @@ export function AnalysisBriefForm({
 
   const handleShuffleCorridor = () => {
     if (isRunning) return;
-    const nextIdx = (shuffleIndex + 1) % CORRIDOR_PRESETS.length;
+    const nextIdx = (shuffleIndex + 1) % SHUFFLE_CORRIDORS.length;
     setShuffleIndex(nextIdx);
-    onChange(CORRIDOR_PRESETS[nextIdx]);
+    onChange(SHUFFLE_CORRIDORS[nextIdx]);
   };
 
   const activeSizeMeta = SIZE_OPTIONS.find(
@@ -102,19 +122,19 @@ export function AnalysisBriefForm({
   return (
     <section
       id="brief"
-      className="ml-surface rounded-xl p-5 sm:p-6"
+      className="ml-surface p-6 sm:p-7"
       aria-labelledby="brief-heading"
     >
-      <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200">
+      <div className="flex items-start justify-between gap-3 pb-4 border-b border-[var(--line)]">
         <div>
           <h2
             id="brief-heading"
-            className="text-base font-semibold text-slate-900 tracking-tight"
+            className="text-lg font-extrabold text-[var(--text)] tracking-tight"
           >
             Export Market Brief
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Define product and trade corridor parameters
+          <p className="text-xs text-[var(--text-muted)] mt-1">
+            Enter your product, origin, and target destination
           </p>
         </div>
 
@@ -124,12 +144,12 @@ export function AnalysisBriefForm({
             onClick={handleShuffleCorridor}
             disabled={isRunning}
             whileHover={prefersReduced ? undefined : { y: -1 }}
-            whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+            whileTap={prefersReduced ? undefined : { scale: 0.97 }}
             title="Shuffle sample trade corridor"
-            className="group inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            className="group inline-flex items-center gap-1.5 rounded-[12px] border border-[var(--line-strong)] bg-[var(--surface-elevated)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface)] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
             <Shuffle
-              className="w-3.5 h-3.5 text-[#E5432A] transition-transform duration-300 group-hover:rotate-180"
+              className="w-3.5 h-3.5 text-[var(--vermilion)] transition-transform duration-300 group-hover:rotate-180"
               aria-hidden="true"
             />
             <span>Shuffle</span>
@@ -143,7 +163,7 @@ export function AnalysisBriefForm({
                 onChange(DEMO_INPUT);
               }}
               disabled={isRunning}
-              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 px-2 py-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text)] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -152,17 +172,17 @@ export function AnalysisBriefForm({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-5 space-y-5">
         <ShuffleSwap valueKey={shuffleIndex} className="space-y-4">
           <div>
             <div className="flex items-baseline justify-between gap-2 mb-1.5">
               <label
                 htmlFor="product-input"
-                className="block text-xs font-medium text-slate-700"
+                className="block text-sm font-semibold text-[var(--text)]"
               >
                 Product or Category
               </label>
-              <span className="text-[11px] text-slate-400 tabular-nums">
+              <span className="text-xs text-[var(--text-muted)] tabular-nums">
                 {value.product.length}/200
               </span>
             </div>
@@ -176,10 +196,10 @@ export function AnalysisBriefForm({
               disabled={isRunning}
               onChange={(e) => onChange({ ...value, product: e.target.value })}
               placeholder="e.g., Kenyan spices and blends"
-              className="ml-input w-full rounded-lg px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 disabled:opacity-60"
+              className="ml-input w-full px-3.5 py-2.5 text-sm disabled:opacity-60"
             />
             {!productValid && value.product.length > 0 && (
-              <p className="mt-1 text-[11px] text-red-600">
+              <p className="mt-1.5 text-xs text-[var(--danger)]">
                 Enter 2 to 200 characters.
               </p>
             )}
@@ -189,7 +209,7 @@ export function AnalysisBriefForm({
             <div>
               <label
                 htmlFor="origin-input"
-                className="block text-xs font-medium text-slate-700 mb-1.5"
+                className="block text-sm font-semibold text-[var(--text)] mb-1.5"
               >
                 Origin Country
               </label>
@@ -205,14 +225,14 @@ export function AnalysisBriefForm({
                   onChange({ ...value, originCountry: e.target.value })
                 }
                 placeholder="e.g., Kenya"
-                className="ml-input w-full rounded-lg px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 disabled:opacity-60"
+                className="ml-input w-full px-3.5 py-2.5 text-sm disabled:opacity-60"
               />
             </div>
 
             <div>
               <label
                 htmlFor="target-input"
-                className="block text-xs font-medium text-slate-700 mb-1.5"
+                className="block text-sm font-semibold text-[var(--text)] mb-1.5"
               >
                 Target Market
               </label>
@@ -228,20 +248,52 @@ export function AnalysisBriefForm({
                   onChange({ ...value, targetMarket: e.target.value })
                 }
                 placeholder="e.g., United Arab Emirates"
-                className="ml-input w-full rounded-lg px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 disabled:opacity-60"
+                className="ml-input w-full px-3.5 py-2.5 text-sm disabled:opacity-60"
               />
             </div>
           </div>
         </ShuffleSwap>
 
+        {/* 3 one-tap sample corridor chips */}
         <div>
-          <span className="block text-xs font-medium text-slate-700 mb-1.5">
+          <span className="block text-xs font-semibold text-[var(--text-muted)] mb-2">
+            Sample corridors
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_CORRIDORS.map((corridor, idx) => {
+              const isMatch =
+                value.product === corridor.input.product &&
+                value.targetMarket === corridor.input.targetMarket;
+              return (
+                <button
+                  key={corridor.id}
+                  type="button"
+                  disabled={isRunning}
+                  onClick={() => {
+                    setShuffleIndex(idx);
+                    onChange(corridor.input);
+                  }}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-50 ${
+                    isMatch
+                      ? "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] border-[var(--btn-primary-bg)]"
+                      : "bg-[var(--surface)] text-[var(--text)] border-[var(--line)] hover:border-[var(--line-strong)]"
+                  }`}
+                >
+                  {corridor.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <span className="block text-sm font-semibold text-[var(--text)] mb-1.5">
             Business Size
           </span>
           <div
             role="radiogroup"
             aria-label="Business size"
-            className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100 border border-slate-200/80"
+            className="grid grid-cols-3 gap-1 p-1 rounded-[12px] bg-[var(--surface)] border border-[var(--line)]"
           >
             {SIZE_OPTIONS.map((option) => {
               const active = value.businessSize === option.value;
@@ -255,10 +307,10 @@ export function AnalysisBriefForm({
                   onClick={() =>
                     onChange({ ...value, businessSize: option.value })
                   }
-                  className={`relative py-2 px-3 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative min-h-[44px] py-2 px-3 text-xs font-semibold rounded-[9px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? "text-slate-900"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "text-[var(--text)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text)]"
                   } disabled:opacity-60`}
                 >
                   {active && (
@@ -269,7 +321,7 @@ export function AnalysisBriefForm({
                         stiffness: 420,
                         damping: 34,
                       }}
-                      className="absolute inset-0 rounded-md bg-white shadow-xs border border-slate-200/70"
+                      className="absolute inset-0 rounded-[9px] bg-[var(--surface-elevated)] shadow-xs border border-[var(--line)]"
                       aria-hidden="true"
                     />
                   )}
@@ -279,11 +331,13 @@ export function AnalysisBriefForm({
             })}
           </div>
           {activeSizeMeta && (
-            <p className="mt-2 text-xs text-slate-500">{activeSizeMeta.hint}</p>
+            <p className="mt-2 text-xs text-[var(--text-muted)]">
+              {activeSizeMeta.hint}
+            </p>
           )}
         </div>
 
-        <div className="pt-2">
+        <div className="pt-1">
           <motion.button
             type="submit"
             disabled={!isValid || isRunning}
@@ -295,28 +349,28 @@ export function AnalysisBriefForm({
                 ? undefined
                 : { scale: 0.985 }
             }
-            className="group ml-btn-primary w-full inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
+            className="group ml-btn-vermilion w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span className="sr-only">
               {isRunning
-                ? "Running agents..."
-                : "Scout market — Run the agents"}
+                ? "Building source-checked brief..."
+                : "Analyze Export Market — Build cited brief"}
             </span>
             {isRunning ? (
-              <span>Running agents...</span>
+              <span>Checking sources &amp; building brief...</span>
             ) : (
               <span
                 aria-hidden="true"
                 className="relative h-5 overflow-hidden inline-flex flex-col items-center justify-center"
               >
                 <span className="opacity-0 select-none pointer-events-none px-1">
-                  Run the agents
+                  Build source-checked brief
                 </span>
                 <span className="absolute inset-0 flex items-center justify-center transition-all duration-250 ease-out group-hover:-translate-y-full group-hover:opacity-0 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:opacity-100">
-                  Scout market
+                  Analyze Export Market
                 </span>
                 <span className="absolute inset-0 flex items-center justify-center translate-y-full opacity-0 transition-all duration-250 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:hidden">
-                  Run the agents
+                  Build source-checked brief
                 </span>
               </span>
             )}
