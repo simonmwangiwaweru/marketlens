@@ -13,6 +13,7 @@ import {
   ScrollReveal,
   usePrefersReducedMotion,
 } from "./components/MotionPrimitives";
+import { DestinationMarketBand } from "./components/DestinationMarketBand";
 import { InteractiveGlobe3D } from "./components/InteractiveGlobe3D";
 import { ResearchResultsView } from "./components/ResearchResultsView";
 import { streamMarketPlan } from "./lib/streamPlan";
@@ -673,6 +674,13 @@ export default function App() {
                 </div>
               </div>
             </section>
+
+            {/* Full-Bleed Destination Market Entry Band (cerulean horizon + rising city skyline) */}
+            <DestinationMarketBand
+              input={input}
+              onScopeMarket={() => scrollToSection("workspace-section")}
+              onOpenEval={() => navigateTo("eval")}
+            />
           </>
         )}
       </main>

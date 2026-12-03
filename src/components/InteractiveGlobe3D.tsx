@@ -56,7 +56,7 @@ function buildGraticulePositions(radius: number): Float32Array {
 
   // Meridians every 15 deg
   for (let lon = -180; lon < 180; lon += 15) {
-    const latSteps = 64;
+    const latSteps = 44;
     for (let i = 0; i < latSteps; i++) {
       const lat1 = -84 + (i / latSteps) * 168;
       const lat2 = -84 + ((i + 1) / latSteps) * 168;
@@ -68,7 +68,7 @@ function buildGraticulePositions(radius: number): Float32Array {
 
   // Parallels every 15 deg + crisp polar circles at +-82 deg
   const parallels = [-82, -75, -60, -45, -30, -15, 0, 15, 30, 45, 60, 75, 82];
-  const lonSteps = 96;
+  const lonSteps = 72;
   for (const lat of parallels) {
     for (let i = 0; i < lonSteps; i++) {
       const lon1 = -180 + (i / lonSteps) * 360;
@@ -181,6 +181,7 @@ export function InteractiveGlobe3D({
     pulseT: 0.2,
     rebuildCorridor: null as (() => void) | null,
     applyPalette: null as ((dark: boolean) => void) | null,
+    wakeLoop: null as (() => void) | null,
   });
 
   useEffect(() => {
@@ -189,6 +190,9 @@ export function InteractiveGlobe3D({
 
   useEffect(() => {
     stateRef.current.prefersReduced = prefersReduced;
+    if (!prefersReduced) {
+      stateRef.current.wakeLoop?.();
+    }
   }, [prefersReduced]);
 
   useEffect(() => {
@@ -230,10 +234,9 @@ export function InteractiveGlobe3D({
       return;
     }
 
+    const dpr = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setPixelRatio(
-      isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2)
-    );
+    renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, 0);
 
     const canvas = renderer.domElement;
@@ -297,7 +300,7 @@ export function InteractiveGlobe3D({
       `,
     });
 
-    const sphereGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 0.992, 64, 48);
+    const sphereGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 0.992, 48, 36);
     const sphereMesh = new THREE.Mesh(sphereGeo, rimMat);
     spinGroup.add(sphereMesh);
 
@@ -387,7 +390,7 @@ export function InteractiveGlobe3D({
       uFrontAlpha: { value: 0.85 },
       uBackAlpha: { value: 0.1 },
       uPointSize: {
-        value: isSoftwareGl ? 2.4 : Math.min(window.devicePixelRatio || 1, 2) * 2.4,
+        value: dpr * 2.5,
       },
     };
 
@@ -427,7 +430,7 @@ export function InteractiveGlobe3D({
     dotGeo.setAttribute(
       "position",
       new THREE.BufferAttribute(
-        generateLandStipplePoints(GLOBE_RADIUS * 1.002, 1.9),
+        generateLandStipplePoints(GLOBE_RADIUS * 1.002, 2.2),
         3
       )
     );
@@ -650,8 +653,66 @@ export function InteractiveGlobe3D({
 
     // Animation loop following Three.js Software-WebGL afterDraw discipline
     let frameId = 0;
+    let loopRunning = false;
+    let isVisible = true;
     let disposed = false;
     let lastNow = performance.now();
+
+    function stopLoop() {
+      loopRunning = false;
+      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(frameId);
+    }
+
+    function wakeLoop() {
+      if (disposed || !isVisible || document.hidden) return;
+      if (!loopRunning) {
+        lastNow = performance.now();
+        loopRunning = true;
+        frameId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    stateRef.current.rebuildCorridor = () => {
+      rebuildCorridor();
+      renderer.render(scene, camera);
+    };
+    stateRef.current.applyPalette = (dark: boolean) => {
+      applyPalette(dark);
+      renderer.render(scene, camera);
+    };
+    stateRef.current.wakeLoop = wakeLoop;
+
+    // Initial render
+    renderer.render(scene, camera);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible) {
+          wakeLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(container);
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        wakeLoop();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    // Override pointer down/move to wake loop when dragging under reduced motion
+    const onPointerDownWake = () => wakeLoop();
+    const onPointerMoveWake = () => wakeLoop();
+    canvas.addEventListener("pointerdown", onPointerDownWake);
+    canvas.addEventListener("pointermove", onPointerMoveWake);
 
     function afterDraw(cb: () => void) {
       try {
@@ -660,7 +721,7 @@ export function InteractiveGlobe3D({
           const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
           gl.flush();
           const poll = () => {
-            if (disposed) {
+            if (disposed || !loopRunning) {
               if (sync) gl.deleteSync(sync);
               return;
             }
@@ -682,7 +743,11 @@ export function InteractiveGlobe3D({
     }
 
     function tick() {
-      if (disposed) return;
+      if (disposed || !isVisible || document.hidden) {
+        loopRunning = false;
+        return;
+      }
+
       const now = performance.now();
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
       lastNow = now;
@@ -694,7 +759,6 @@ export function InteractiveGlobe3D({
           const spinRate = s.isRunning ? 0.22 : 0.075;
           s.targetYaw += spinRate * dt;
         }
-        // Apply residual drag inertia + smooth exponential damping
         s.currentYaw += s.velY;
         s.targetYaw += s.velY;
         s.velY *= Math.exp(-5.5 * dt);
@@ -705,7 +769,6 @@ export function InteractiveGlobe3D({
       spinGroup.rotation.y = s.currentYaw;
       tiltGroup.rotation.x = s.tiltX;
 
-      // Update traveling pulse along corridor arc
       if (pulsePoint && arcCurvePoints.length > 1) {
         if (!s.prefersReduced) {
           const pulseRate = s.isRunning ? 0.52 : 0.24;
@@ -732,6 +795,16 @@ export function InteractiveGlobe3D({
 
       renderer.render(scene, camera);
 
+      const stillSettling =
+        s.dragging ||
+        Math.abs(s.velY) > 0.0003 ||
+        Math.abs(s.currentYaw - s.targetYaw) > 0.001;
+
+      if (s.prefersReduced && !stillSettling) {
+        loopRunning = false;
+        return;
+      }
+
       if (isSoftwareGl) {
         afterDraw(tick);
       } else {
@@ -739,19 +812,23 @@ export function InteractiveGlobe3D({
       }
     }
 
-    frameId = window.requestAnimationFrame(tick);
+    wakeLoop();
 
     return () => {
       disposed = true;
-      window.cancelAnimationFrame(frameId);
-      window.clearTimeout(frameId);
+      stopLoop();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       ro.disconnect();
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerdown", onPointerDownWake);
+      canvas.removeEventListener("pointermove", onPointerMoveWake);
       canvas.removeEventListener("pointerup", onPointerUp);
       canvas.removeEventListener("pointercancel", onPointerUp);
       stateRef.current.rebuildCorridor = null;
       stateRef.current.applyPalette = null;
+      stateRef.current.wakeLoop = null;
       disposeObjectTree(scene);
       renderer.dispose();
       if (canvas.parentNode === container) {
