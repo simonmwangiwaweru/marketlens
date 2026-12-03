@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#121218" stroke="#2C2C3A" stroke-width="2" />
+
+  <!-- Subtle celestial stars matching site starfield -->
+  <circle cx="14" cy="14" r="1.5" fill="#FFFFFF" opacity="0.85" />
+  <circle cx="51" cy="49" r="1.4" fill="#DCE8FF" opacity="0.8" />
+  <circle cx="13" cy="48" r="1.1" fill="#DCE8FF" opacity="0.6" />
+  <path d="M50 10 Q50 14.5 54.5 14.5 Q50 14.5 50 19 Q50 14.5 45.5 14.5 Q50 14.5 50 10 Z" fill="#C8F23A" />
+
+  <!-- Minimalist wireframe globe -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <circle cx="31" cy="33" r="18" stroke-width="2.6" opacity="0.92" />
+    <ellipse cx="31" cy="33" rx="9" ry="18" stroke-width="2" opacity="0.52" />
+    <path d="M13.5 33 H48.5" stroke-width="2" opacity="0.52" />
+    <path d="M16.5 23.5 Q31 27.5 45.5 23.5" stroke-width="1.6" opacity="0.38" />
+    <path d="M16.5 42.5 Q31 38.5 45.5 42.5" stroke-width="1.6" opacity="0.38" />
+  </g>
+
+  <!-- Active trade-corridor arc & verified destination beacon -->
+  <path
+    d="M21 38 Q31 19 42 26"
+    fill="none"
+    stroke="#E5432A"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <circle cx="21" cy="38" r="2.6" fill="#FFFFFF" />
+  <circle cx="42" cy="26" r="3.2" fill="#C8F23A" />
+</svg>

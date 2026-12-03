@@ -90,7 +90,7 @@ export function InspectorDrawer({
             animate={{ x: 0 }}
             exit={prefersReduced ? undefined : { x: "100%" }}
             transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-3xl h-full bg-[var(--canvas)] text-[var(--text)] border-l border-[var(--line)] shadow-2xl flex flex-col"
+            className="band-canvas relative z-10 w-full max-w-3xl h-full border-l border-[var(--line)] shadow-2xl flex flex-col"
           >
             <div className="px-6 py-4 border-b border-[var(--line)] flex items-center justify-between gap-4">
               <div>
@@ -116,7 +116,7 @@ export function InspectorDrawer({
               </button>
             </div>
 
-            <div className="px-6 py-3 border-b border-[var(--line)] bg-[var(--surface)]">
+            <div className="band-surface px-6 py-3 border-b border-[var(--line)]">
               <div
                 role="tablist"
                 aria-label="Inspector views"
@@ -144,7 +144,7 @@ export function InspectorDrawer({
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+            <div className="band-surface flex-1 overflow-y-auto p-6 space-y-6">
               {activeTab === "trace" && (
                 <AgentTracePanel traces={traces} isRunning={isRunning} />
               )}
