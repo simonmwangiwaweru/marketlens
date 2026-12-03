@@ -13,6 +13,7 @@ import {
   ScrollReveal,
   usePrefersReducedMotion,
 } from "./components/MotionPrimitives";
+import { InteractiveGlobe3D } from "./components/InteractiveGlobe3D";
 import { ResearchResultsView } from "./components/ResearchResultsView";
 import { streamMarketPlan } from "./lib/streamPlan";
 import type {
@@ -431,9 +432,25 @@ export default function App() {
         ) : (
           <>
             {/* Alternating Editorial Hero Band (band-canvas) */}
-            <section className="no-print band-canvas border-b border-[var(--line)]">
-              <div className="max-w-[1360px] mx-auto px-4 sm:px-8 py-10 sm:py-14">
-                <div className="max-w-3xl space-y-4">
+            <section className="no-print band-canvas border-b border-[var(--line)] relative overflow-hidden">
+              <div className="pointer-events-auto absolute inset-y-0 right-0 w-full md:w-[62%] lg:w-[54%] opacity-25 md:opacity-95">
+                <InteractiveGlobe3D
+                  originCountry={input.originCountry}
+                  targetMarket={input.targetMarket}
+                  isRunning={isRunning}
+                  surface="canvas"
+                  cropOffsetX={-0.15}
+                  cropOffsetY={0.42}
+                  className="w-full h-full"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-28 sm:w-44 bg-gradient-to-r from-[var(--canvas)] to-transparent"
+                />
+              </div>
+
+              <div className="relative z-10 pointer-events-none max-w-[1360px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
+                <div className="max-w-2xl space-y-4 pointer-events-auto">
                   <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--text-muted)]">
                     <span className="text-[var(--vermilion-deep)]">
                       Export Market Intelligence
@@ -447,7 +464,7 @@ export default function App() {
                     against its source.
                   </h1>
 
-                  <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
+                  <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-xl">
                     Get a source-checked export brief in ~60 seconds — demand,
                     competitors, import rules, and buyers, every claim audited
                     against the actual source page.
@@ -591,11 +608,31 @@ export default function App() {
             {/* Dark Editorial Contrast Band: How MarketLens checks every claim */}
             <section
               id="how-it-works"
-              className="no-print band-ink py-14 sm:py-20 scroll-mt-20"
+              className="no-print band-ink py-16 sm:py-24 scroll-mt-20 relative overflow-hidden"
             >
-              <div className="max-w-[1360px] mx-auto px-4 sm:px-8 space-y-10">
+              <div className="pointer-events-auto absolute top-0 right-0 w-full md:w-[66%] lg:w-[58%] h-[420px] sm:h-[520px] opacity-30 md:opacity-95">
+                <InteractiveGlobe3D
+                  originCountry={input.originCountry}
+                  targetMarket={input.targetMarket}
+                  isRunning={isRunning}
+                  surface="ink"
+                  cropOffsetX={-0.18}
+                  cropOffsetY={0.36}
+                  className="w-full h-full"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-28 sm:w-48 bg-gradient-to-r from-[#121218] to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#121218] to-transparent"
+                />
+              </div>
+
+              <div className="relative z-10 pointer-events-none max-w-[1360px] mx-auto px-4 sm:px-8 space-y-12">
                 <ScrollReveal>
-                  <div className="max-w-2xl space-y-3">
+                  <div className="max-w-xl space-y-3 pointer-events-auto">
                     <span
                       className="text-xs sm:text-sm font-bold tracking-wide"
                       style={{ color: "var(--highlight)" }}
@@ -614,10 +651,10 @@ export default function App() {
                   </div>
                 </ScrollReveal>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div className="pointer-events-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                   {HOW_IT_WORKS_STEPS.map((step, idx) => (
                     <ScrollReveal key={step.num} delay={idx * 0.05}>
-                      <div className="h-full rounded-[var(--radius-m)] border border-[#2C2C3A] bg-[#1C1C26] p-6 space-y-3">
+                      <div className="h-full rounded-[var(--radius-m)] border border-[#2C2C3A] bg-[#1C1C26]/92 p-6 space-y-3">
                         <span
                           className="text-xs font-extrabold tabular-nums"
                           style={{ color: "var(--highlight)" }}
