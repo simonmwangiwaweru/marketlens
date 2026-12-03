@@ -73,10 +73,10 @@ export function PreRunSpecimen({
           ref={cardRef}
           className="relative overflow-hidden rounded-[var(--radius-m)] border border-[#24283A] bg-[#080B13] text-white p-6 sm:p-8 space-y-6 print:bg-white print:text-black print:border-slate-300"
         >
-          {/* Seamless unframed rotating globe & starfield backdrop */}
+          {/* Full-bleed cosmic starfield & Earth horizon backdrop filling entire card */}
           <div
             aria-hidden="true"
-            className="no-print pointer-events-none absolute inset-y-0 right-0 w-full md:w-[82%] lg:w-[78%]"
+            className="no-print pointer-events-none absolute inset-0 w-full h-full"
           >
             <video
               ref={videoRef}
@@ -93,10 +93,10 @@ export function PreRunSpecimen({
                   vid.pause();
                 }
               }}
-              className="w-full h-full object-cover object-[50%_72%] opacity-100"
+              className="w-full h-full object-cover object-[50%_62%] opacity-100"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#080B13]/85 via-[#080B13]/25 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080B13]/45 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#060912]/65 via-[#060912]/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#060912]/45 via-transparent to-[#060912]/20" />
           </div>
 
           <div className="relative z-10 space-y-3 max-w-2xl">
@@ -216,7 +216,7 @@ export function PreRunSpecimen({
             </span>
           </div>
 
-          <div className="rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--surface-elevated)] p-5 space-y-3.5">
+          <div className="ml-surface-soft p-5 space-y-3.5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1 flex-1 min-w-[220px]">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -301,7 +301,7 @@ export function PreRunSpecimen({
             Why MarketLens outperforms generic AI search
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--surface)] p-5 space-y-3">
+            <div className="ml-surface-soft p-5 space-y-3">
               <div className="flex items-center gap-2 text-sm font-bold text-[var(--danger)]">
                 <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Generic AI Search</span>

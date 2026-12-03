@@ -3,6 +3,7 @@ import { ArrowRight, BarChart3 } from "lucide-react";
 import { motion } from "motion/react";
 import type { MarketAnalysisInput } from "../types/marketlens";
 import { ScrollReveal, usePrefersReducedMotion } from "./MotionPrimitives";
+import { StarfieldOverlay } from "./StarfieldOverlay";
 
 const NIGHT_SKYLINE_VIDEO_SRC =
   "/assets/aistudio/marketlens_night_skyline.mp4";
@@ -63,6 +64,13 @@ export function DestinationMarketBand({
       aria-labelledby="destination-market-heading"
       className="no-print relative overflow-hidden bg-[#121218] text-white border-t border-[#2C2C3A]"
     >
+      {/* Left-margin star continuity matching the #121218 night skyline sky */}
+      <StarfieldOverlay
+        tone="dark"
+        density="minimal"
+        seed={89}
+        className="w-full md:w-[45%] right-auto"
+      />
       {/* Seamless unframed starry night sky, rising moon & city skyline backdrop */}
       <div
         aria-hidden="true"

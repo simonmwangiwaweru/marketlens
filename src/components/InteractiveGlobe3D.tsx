@@ -96,6 +96,27 @@ function buildCoastlinePositions(radius: number): Float32Array {
   return new Float32Array(pts);
 }
 
+function buildOrbitalStarData(count: number, minR: number, maxR: number) {
+  const pts = new Float32Array(count * 3);
+  const scales = new Float32Array(count);
+  let s = 91373;
+  const rnd = () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+  for (let i = 0; i < count; i++) {
+    const theta = rnd() * Math.PI * 2;
+    const phi = Math.acos(2 * rnd() - 1);
+    const r = minR + rnd() * (maxR - minR);
+    pts[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    pts[i * 3 + 1] = r * Math.cos(phi);
+    pts[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    const tier = rnd();
+    scales[i] = tier > 0.85 ? 2.2 : tier > 0.45 ? 1.4 : 0.9;
+  }
+  return { pts, scales };
+}
+
 function disposeObjectTree(root: THREE.Object3D) {
   root.traverse((obj) => {
     const meshLike = obj as THREE.Mesh & THREE.Points & THREE.Line;
@@ -437,6 +458,57 @@ export function InteractiveGlobe3D({
     const continentPoints = new THREE.Points(dotGeo, dotMat);
     spinGroup.add(continentPoints);
 
+    // 4b. Ambient Orbital Stars around & behind the Globe
+    const starUniforms = {
+      uColor: { value: new THREE.Color(0xf0f5ff) },
+      uOpacity: { value: 0.9 },
+      uSize: { value: dpr * 3.1 },
+    };
+    const starMat = new THREE.ShaderMaterial({
+      uniforms: starUniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        attribute float aScale;
+        uniform float uSize;
+        varying float vScale;
+        void main() {
+          vScale = aScale;
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = uSize * aScale * (5.2 / max(1.6, -mvPos.z));
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        varying float vScale;
+        void main() {
+          vec2 uv = gl_PointCoord - vec2(0.5);
+          float dist = length(uv);
+          if (dist > 0.5) discard;
+          float core = smoothstep(0.46, 0.08, dist);
+          float crossGlow = max(
+            smoothstep(0.5, 0.0, abs(uv.x)) * smoothstep(0.14, 0.0, abs(uv.y)),
+            smoothstep(0.5, 0.0, abs(uv.y)) * smoothstep(0.14, 0.0, abs(uv.x))
+          );
+          float shape = vScale > 1.8 ? max(core, crossGlow * 0.85) : core;
+          gl_FragColor = vec4(uColor, shape * uOpacity);
+        }
+      `,
+    });
+    const { pts: starPts, scales: starScales } = buildOrbitalStarData(
+      135,
+      GLOBE_RADIUS * 1.12,
+      GLOBE_RADIUS * 2.25
+    );
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPts, 3));
+    starGeo.setAttribute("aScale", new THREE.BufferAttribute(starScales, 1));
+    const orbitalStars = new THREE.Points(starGeo, starMat);
+    orbitalStars.renderOrder = -1;
+    spinGroup.add(orbitalStars);
+
     // 5. MarketLens Active Trade Corridor Group
     const corridorGroup = new THREE.Group();
     spinGroup.add(corridorGroup);
@@ -556,6 +628,9 @@ export function InteractiveGlobe3D({
         dotUniforms.uColor.value.setHex(0xffffff);
         dotUniforms.uFrontAlpha.value = 0.86;
         dotUniforms.uBackAlpha.value = 0.09;
+
+        starUniforms.uColor.value.setHex(0xf0f5ff);
+        starUniforms.uOpacity.value = 0.9;
       } else {
         rimUniforms.uCoreColor.value.setHex(0xf6f5f3);
         rimUniforms.uRimColor.value.setHex(0x9898aa);
@@ -573,6 +648,9 @@ export function InteractiveGlobe3D({
         dotUniforms.uColor.value.setHex(0x252532);
         dotUniforms.uFrontAlpha.value = 0.66;
         dotUniforms.uBackAlpha.value = 0.08;
+
+        starUniforms.uColor.value.setHex(0x1e2338);
+        starUniforms.uOpacity.value = 0.56;
       }
 
       if (originMat) originMat.color.setHex(dark ? 0xffffff : 0x121218);

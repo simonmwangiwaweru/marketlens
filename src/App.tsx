@@ -16,6 +16,7 @@ import {
 import { DestinationMarketBand } from "./components/DestinationMarketBand";
 import { InteractiveGlobe3D } from "./components/InteractiveGlobe3D";
 import { ResearchResultsView } from "./components/ResearchResultsView";
+import { StarfieldOverlay } from "./components/StarfieldOverlay";
 import { streamMarketPlan } from "./lib/streamPlan";
 import type {
   AgentError,
@@ -422,8 +423,9 @@ export default function App() {
 
       <main id="top" className="flex-1 w-full print:p-0">
         {route === "eval" ? (
-          <div className="band-surface min-h-[70vh]">
-            <div className="max-w-[1360px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
+          <div className="band-surface min-h-[70vh] relative overflow-hidden">
+            <StarfieldOverlay density="sparse" seed={53} />
+            <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
               <EvalView
                 onOpenRun={(runId) => void handleOpenSavedRun(runId)}
                 onBackToWorkspace={() => navigateTo("workspace")}
@@ -434,7 +436,8 @@ export default function App() {
           <>
             {/* Alternating Editorial Hero Band (band-canvas) */}
             <section className="no-print band-canvas border-b border-[var(--line)] relative overflow-hidden">
-              <div className="pointer-events-auto absolute inset-y-0 right-0 w-full md:w-[62%] lg:w-[54%] opacity-25 md:opacity-95">
+              <StarfieldOverlay density="hero" seed={11} className="z-[4]" />
+              <div className="pointer-events-auto absolute inset-y-0 right-0 w-full md:w-[62%] lg:w-[54%] opacity-35 md:opacity-100 z-[2]">
                 <InteractiveGlobe3D
                   originCountry={input.originCountry}
                   targetMarket={input.targetMarket}
@@ -477,9 +480,10 @@ export default function App() {
             {/* Primary Exporter Workspace Band (band-surface) */}
             <section
               id="workspace-section"
-              className="band-surface py-8 sm:py-12 print:bg-white print:p-0 scroll-mt-20"
+              className="band-surface py-8 sm:py-12 print:bg-white print:p-0 scroll-mt-20 relative overflow-hidden"
             >
-              <div className="max-w-[1360px] mx-auto px-4 sm:px-8 print:p-0">
+              <StarfieldOverlay density="sparse" seed={23} />
+              <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 print:p-0">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start print:block">
                   <aside className="no-print lg:col-span-4 space-y-6">
                     <AnalysisBriefForm
@@ -611,7 +615,13 @@ export default function App() {
               id="how-it-works"
               className="no-print band-ink py-16 sm:py-24 scroll-mt-20 relative overflow-hidden"
             >
-              <div className="pointer-events-auto absolute top-0 right-0 w-full md:w-[66%] lg:w-[58%] h-[420px] sm:h-[520px] opacity-30 md:opacity-95">
+              <StarfieldOverlay
+                tone="dark"
+                density="editorial"
+                seed={37}
+                className="z-[4]"
+              />
+              <div className="pointer-events-auto absolute top-0 right-0 w-full md:w-[66%] lg:w-[58%] h-[420px] sm:h-[520px] opacity-30 md:opacity-95 z-[2]">
                 <InteractiveGlobe3D
                   originCountry={input.originCountry}
                   targetMarket={input.targetMarket}
@@ -655,7 +665,7 @@ export default function App() {
                 <div className="pointer-events-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                   {HOW_IT_WORKS_STEPS.map((step, idx) => (
                     <ScrollReveal key={step.num} delay={idx * 0.05}>
-                      <div className="h-full rounded-[var(--radius-m)] border border-[#2C2C3A] bg-[#1C1C26]/92 p-6 space-y-3">
+                      <div className="ml-ink-card h-full rounded-[var(--radius-m)] border border-[#2C2C3A] p-6 space-y-3">
                         <span
                           className="text-xs font-extrabold tabular-nums"
                           style={{ color: "var(--highlight)" }}
@@ -686,8 +696,9 @@ export default function App() {
       </main>
 
       {/* Grounded Editorial Footer */}
-      <footer className="no-print band-canvas border-t border-[var(--line)] py-10">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <footer className="no-print band-canvas border-t border-[var(--line)] py-10 relative overflow-hidden">
+        <StarfieldOverlay density="minimal" seed={71} />
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <div className="text-base font-extrabold text-[var(--text)] flex items-center gap-2">
               <span

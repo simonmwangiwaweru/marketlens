@@ -43,6 +43,9 @@
   --radius-s: 12px;
   --radius-m: 20px;
   --radius-l: 28px;
+  --star-accent-color: #20253a;
+  --star-tile-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%2320253a'%3E%3Ccircle cx='28' cy='34' r='1.3' opacity='0.34'/%3E%3Ccircle cx='112' cy='22' r='0.9' opacity='0.26'/%3E%3Ccircle cx='188' cy='58' r='1.4' opacity='0.32'/%3E%3Ccircle cx='274' cy='28' r='1.1' opacity='0.28'/%3E%3Ccircle cx='64' cy='118' r='1.0' opacity='0.24'/%3E%3Ccircle cx='152' cy='142' r='1.3' opacity='0.3'/%3E%3Ccircle cx='242' cy='112' r='0.9' opacity='0.25'/%3E%3Ccircle cx='302' cy='156' r='1.3' opacity='0.34'/%3E%3Ccircle cx='38' cy='214' r='1.2' opacity='0.3'/%3E%3Ccircle cx='126' cy='238' r='1.0' opacity='0.24'/%3E%3Ccircle cx='216' cy='204' r='1.4' opacity='0.34'/%3E%3Ccircle cx='286' cy='248' r='1.0' opacity='0.26'/%3E%3Ccircle cx='88' cy='292' r='1.3' opacity='0.32'/%3E%3Ccircle cx='178' cy='284' r='0.9' opacity='0.24'/%3E%3Ccircle cx='262' cy='302' r='1.2' opacity='0.3'/%3E%3Cpath d='M84 68 Q84 73 89 73 Q84 73 84 78 Q84 73 79 73 Q84 73 84 68 Z' opacity='0.38'/%3E%3Cpath d='M254 168 Q254 172.5 258.5 172.5 Q254 172.5 254 177 Q254 172.5 249.5 172.5 Q254 172.5 254 168 Z' opacity='0.36'/%3E%3Cpath d='M148 258 Q148 262 152 262 Q148 262 148 266 Q148 262 144 262 Q148 262 148 258 Z' opacity='0.32'/%3E%3C/g%3E%3C/svg%3E");
+  --star-tile-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='%2320253a'%3E%3Ccircle cx='24' cy='28' r='1.15' opacity='0.26'/%3E%3Ccircle cx='96' cy='18' r='0.9' opacity='0.2'/%3E%3Ccircle cx='176' cy='46' r='1.2' opacity='0.24'/%3E%3Ccircle cx='248' cy='26' r='1.0' opacity='0.22'/%3E%3Ccircle cx='58' cy='102' r='0.95' opacity='0.2'/%3E%3Ccircle cx='144' cy='124' r='1.25' opacity='0.24'/%3E%3Ccircle cx='226' cy='96' r='0.9' opacity='0.2'/%3E%3Ccircle cx='34' cy='188' r='1.15' opacity='0.24'/%3E%3Ccircle cx='116' cy='214' r='0.95' opacity='0.2'/%3E%3Ccircle cx='198' cy='182' r='1.2' opacity='0.26'/%3E%3Ccircle cx='258' cy='228' r='1.0' opacity='0.22'/%3E%3Ccircle cx='82' cy='256' r='1.15' opacity='0.24'/%3E%3Ccircle cx='164' cy='252' r='0.85' opacity='0.18'/%3E%3Cpath d='M218 46 Q218 50 222 50 Q218 50 218 54 Q218 50 214 50 Q218 50 218 46 Z' opacity='0.32'/%3E%3Cpath d='M72 152 Q72 156 76 156 Q72 156 72 160 Q72 156 68 156 Q72 156 72 152 Z' opacity='0.3'/%3E%3Cpath d='M188 232 Q188 235.5 191.5 235.5 Q188 235.5 188 239 Q188 235.5 184.5 235.5 Q188 235.5 188 232 Z' opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -74,6 +77,9 @@
     --danger: #ff6b6b;
     --danger-bg: rgba(255, 107, 107, 0.14);
     --danger-border: rgba(255, 107, 107, 0.34);
+    --star-accent-color: #e8eefc;
+    --star-tile-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='28' cy='34' r='1.3' opacity='0.48'/%3E%3Ccircle cx='112' cy='22' r='0.95' opacity='0.36'/%3E%3Ccircle cx='188' cy='58' r='1.4' opacity='0.44'/%3E%3Ccircle cx='274' cy='28' r='1.1' opacity='0.4'/%3E%3Ccircle cx='64' cy='118' r='1.0' opacity='0.34'/%3E%3Ccircle cx='152' cy='142' r='1.35' opacity='0.46'/%3E%3Ccircle cx='242' cy='112' r='0.9' opacity='0.35'/%3E%3Ccircle cx='302' cy='156' r='1.3' opacity='0.48'/%3E%3Ccircle cx='38' cy='214' r='1.2' opacity='0.42'/%3E%3Ccircle cx='126' cy='238' r='1.0' opacity='0.34'/%3E%3Ccircle cx='216' cy='204' r='1.4' opacity='0.48'/%3E%3Ccircle cx='286' cy='248' r='1.0' opacity='0.38'/%3E%3Ccircle cx='88' cy='292' r='1.3' opacity='0.44'/%3E%3Ccircle cx='178' cy='284' r='0.95' opacity='0.34'/%3E%3Ccircle cx='262' cy='302' r='1.2' opacity='0.42'/%3E%3Cpath d='M84 68 Q84 73 89 73 Q84 73 84 78 Q84 73 79 73 Q84 73 84 68 Z' fill='%23dce8ff' opacity='0.58'/%3E%3Cpath d='M254 168 Q254 172.5 258.5 172.5 Q254 172.5 254 177 Q254 172.5 249.5 172.5 Q254 172.5 254 168 Z' fill='%23ffffff' opacity='0.54'/%3E%3Cpath d='M148 258 Q148 262 152 262 Q148 262 148 266 Q148 262 144 262 Q148 262 148 258 Z' fill='%23f2fad4' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+    --star-tile-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='28' r='1.15' opacity='0.34'/%3E%3Ccircle cx='96' cy='18' r='0.9' opacity='0.26'/%3E%3Ccircle cx='176' cy='46' r='1.2' opacity='0.32'/%3E%3Ccircle cx='248' cy='26' r='1.0' opacity='0.28'/%3E%3Ccircle cx='58' cy='102' r='0.95' opacity='0.26'/%3E%3Ccircle cx='144' cy='124' r='1.25' opacity='0.32'/%3E%3Ccircle cx='226' cy='96' r='0.9' opacity='0.26'/%3E%3Ccircle cx='34' cy='188' r='1.15' opacity='0.32'/%3E%3Ccircle cx='116' cy='214' r='0.95' opacity='0.26'/%3E%3Ccircle cx='198' cy='182' r='1.2' opacity='0.34'/%3E%3Ccircle cx='258' cy='228' r='1.0' opacity='0.28'/%3E%3Ccircle cx='82' cy='256' r='1.15' opacity='0.32'/%3E%3Ccircle cx='164' cy='252' r='0.85' opacity='0.24'/%3E%3Cpath d='M218 46 Q218 50 222 50 Q218 50 218 54 Q218 50 214 50 Q218 50 218 46 Z' fill='%23dce8ff' opacity='0.44'/%3E%3Cpath d='M72 152 Q72 156 76 156 Q72 156 72 160 Q72 156 68 156 Q72 156 72 152 Z' fill='%23ffffff' opacity='0.42'/%3E%3Cpath d='M188 232 Q188 235.5 191.5 235.5 Q188 235.5 188 239 Q188 235.5 184.5 235.5 Q188 235.5 188 232 Z' fill='%23f2fad4' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
     color-scheme: dark;
   }
 }
@@ -105,6 +111,9 @@
   --danger: #ff6b6b;
   --danger-bg: rgba(255, 107, 107, 0.14);
   --danger-border: rgba(255, 107, 107, 0.34);
+  --star-accent-color: #e8eefc;
+  --star-tile-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='28' cy='34' r='1.3' opacity='0.48'/%3E%3Ccircle cx='112' cy='22' r='0.95' opacity='0.36'/%3E%3Ccircle cx='188' cy='58' r='1.4' opacity='0.44'/%3E%3Ccircle cx='274' cy='28' r='1.1' opacity='0.4'/%3E%3Ccircle cx='64' cy='118' r='1.0' opacity='0.34'/%3E%3Ccircle cx='152' cy='142' r='1.35' opacity='0.46'/%3E%3Ccircle cx='242' cy='112' r='0.9' opacity='0.35'/%3E%3Ccircle cx='302' cy='156' r='1.3' opacity='0.48'/%3E%3Ccircle cx='38' cy='214' r='1.2' opacity='0.42'/%3E%3Ccircle cx='126' cy='238' r='1.0' opacity='0.34'/%3E%3Ccircle cx='216' cy='204' r='1.4' opacity='0.48'/%3E%3Ccircle cx='286' cy='248' r='1.0' opacity='0.38'/%3E%3Ccircle cx='88' cy='292' r='1.3' opacity='0.44'/%3E%3Ccircle cx='178' cy='284' r='0.95' opacity='0.34'/%3E%3Ccircle cx='262' cy='302' r='1.2' opacity='0.42'/%3E%3Cpath d='M84 68 Q84 73 89 73 Q84 73 84 78 Q84 73 79 73 Q84 73 84 68 Z' fill='%23dce8ff' opacity='0.58'/%3E%3Cpath d='M254 168 Q254 172.5 258.5 172.5 Q254 172.5 254 177 Q254 172.5 249.5 172.5 Q254 172.5 254 168 Z' fill='%23ffffff' opacity='0.54'/%3E%3Cpath d='M148 258 Q148 262 152 262 Q148 262 148 266 Q148 262 144 262 Q148 262 148 258 Z' fill='%23f2fad4' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+  --star-tile-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='28' r='1.15' opacity='0.34'/%3E%3Ccircle cx='96' cy='18' r='0.9' opacity='0.26'/%3E%3Ccircle cx='176' cy='46' r='1.2' opacity='0.32'/%3E%3Ccircle cx='248' cy='26' r='1.0' opacity='0.28'/%3E%3Ccircle cx='58' cy='102' r='0.95' opacity='0.26'/%3E%3Ccircle cx='144' cy='124' r='1.25' opacity='0.32'/%3E%3Ccircle cx='226' cy='96' r='0.9' opacity='0.26'/%3E%3Ccircle cx='34' cy='188' r='1.15' opacity='0.32'/%3E%3Ccircle cx='116' cy='214' r='0.95' opacity='0.26'/%3E%3Ccircle cx='198' cy='182' r='1.2' opacity='0.34'/%3E%3Ccircle cx='258' cy='228' r='1.0' opacity='0.28'/%3E%3Ccircle cx='82' cy='256' r='1.15' opacity='0.32'/%3E%3Ccircle cx='164' cy='252' r='0.85' opacity='0.24'/%3E%3Cpath d='M218 46 Q218 50 222 50 Q218 50 218 54 Q218 50 214 50 Q218 50 218 46 Z' fill='%23dce8ff' opacity='0.44'/%3E%3Cpath d='M72 152 Q72 156 76 156 Q72 156 72 160 Q72 156 68 156 Q72 156 72 152 Z' fill='%23ffffff' opacity='0.42'/%3E%3Cpath d='M188 232 Q188 235.5 191.5 235.5 Q188 235.5 188 239 Q188 235.5 184.5 235.5 Q188 235.5 188 232 Z' fill='%23f2fad4' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -208,21 +217,29 @@ html[data-a11y-contrast="high"][data-theme="dark"] {
 
   .band-canvas {
     background-color: var(--canvas);
+    background-image: var(--star-tile-band);
+    background-repeat: repeat;
     color: var(--text);
   }
 
   .band-surface {
     background-color: var(--surface);
+    background-image: var(--star-tile-band);
+    background-repeat: repeat;
     color: var(--text);
   }
 
   .band-ink {
     background-color: var(--ink);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='28' cy='34' r='1.3' opacity='0.48'/%3E%3Ccircle cx='112' cy='22' r='0.95' opacity='0.36'/%3E%3Ccircle cx='188' cy='58' r='1.4' opacity='0.44'/%3E%3Ccircle cx='274' cy='28' r='1.1' opacity='0.4'/%3E%3Ccircle cx='64' cy='118' r='1.0' opacity='0.34'/%3E%3Ccircle cx='152' cy='142' r='1.35' opacity='0.46'/%3E%3Ccircle cx='242' cy='112' r='0.9' opacity='0.35'/%3E%3Ccircle cx='302' cy='156' r='1.3' opacity='0.48'/%3E%3Ccircle cx='38' cy='214' r='1.2' opacity='0.42'/%3E%3Ccircle cx='126' cy='238' r='1.0' opacity='0.34'/%3E%3Ccircle cx='216' cy='204' r='1.4' opacity='0.48'/%3E%3Ccircle cx='286' cy='248' r='1.0' opacity='0.38'/%3E%3Ccircle cx='88' cy='292' r='1.3' opacity='0.44'/%3E%3Ccircle cx='178' cy='284' r='0.95' opacity='0.34'/%3E%3Ccircle cx='262' cy='302' r='1.2' opacity='0.42'/%3E%3Cpath d='M84 68 Q84 73 89 73 Q84 73 84 78 Q84 73 79 73 Q84 73 84 68 Z' fill='%23dce8ff' opacity='0.58'/%3E%3Cpath d='M254 168 Q254 172.5 258.5 172.5 Q254 172.5 254 177 Q254 172.5 249.5 172.5 Q254 172.5 254 168 Z' fill='%23ffffff' opacity='0.54'/%3E%3Cpath d='M148 258 Q148 262 152 262 Q148 262 148 266 Q148 262 144 262 Q148 262 148 258 Z' fill='%23f2fad4' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
     color: #ffffff;
   }
 
   .ml-surface {
     background-color: var(--surface-elevated);
+    background-image: var(--star-tile-card);
+    background-repeat: repeat;
     border: 1px solid var(--line);
     color: var(--text);
     border-radius: var(--radius-m);
@@ -230,9 +247,17 @@ html[data-a11y-contrast="high"][data-theme="dark"] {
 
   .ml-surface-soft {
     background-color: var(--surface);
+    background-image: var(--star-tile-card);
+    background-repeat: repeat;
     border: 1px solid var(--line);
     color: var(--text);
     border-radius: var(--radius-s);
+  }
+
+  .ml-ink-card {
+    background-color: rgba(28, 28, 38, 0.92);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='28' r='1.15' opacity='0.36'/%3E%3Ccircle cx='96' cy='18' r='0.9' opacity='0.28'/%3E%3Ccircle cx='176' cy='46' r='1.2' opacity='0.34'/%3E%3Ccircle cx='236' cy='30' r='1.0' opacity='0.3'/%3E%3Ccircle cx='58' cy='102' r='0.95' opacity='0.28'/%3E%3Ccircle cx='144' cy='124' r='1.25' opacity='0.36'/%3E%3Ccircle cx='216' cy='96' r='0.9' opacity='0.28'/%3E%3Ccircle cx='34' cy='188' r='1.15' opacity='0.34'/%3E%3Ccircle cx='116' cy='214' r='0.95' opacity='0.28'/%3E%3Ccircle cx='198' cy='182' r='1.2' opacity='0.36'/%3E%3Cpath d='M206 46 Q206 50 210 50 Q206 50 206 54 Q206 50 202 50 Q206 50 206 46 Z' fill='%23dce8ff' opacity='0.5'/%3E%3Cpath d='M72 152 Q72 156 76 156 Q72 156 72 160 Q72 156 68 156 Q72 156 72 152 Z' fill='%23f2fad4' opacity='0.44'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
   }
 
   .ml-input {
@@ -326,6 +351,16 @@ html[data-a11y-contrast="high"][data-theme="dark"] {
   }
 }
 
+@keyframes ml-star-twinkle {
+  0%,
+  100% {
+    opacity: var(--star-min, 0.35);
+  }
+  50% {
+    opacity: var(--star-max, 0.9);
+  }
+}
+
 html[data-a11y-motion="paused"] *,
 html[data-a11y-motion="paused"] *::before,
 html[data-a11y-motion="paused"] *::after {
@@ -368,8 +403,10 @@ html[data-a11y-motion="paused"] *::after {
   .band-surface,
   .band-ink,
   .ml-surface,
-  .ml-surface-soft {
+  .ml-surface-soft,
+  .ml-ink-card {
     background: #ffffff !important;
+    background-image: none !important;
     color: #000000 !important;
     border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
