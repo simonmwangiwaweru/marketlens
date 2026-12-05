@@ -29,7 +29,7 @@ function writeSseEvent(res: Response, event: string, data: unknown) {
   res.write(`data: ${JSON.stringify(data)}\n\n`);
 }
 
-export async function createApp() {
+export async function createApp(options: { skipStatic?: boolean } = {}) {
   const app = express();
   app.use(express.json({ limit: "1mb" }));
 
@@ -211,20 +211,22 @@ export async function createApp() {
   app.post("/api/plan/stream", handlePlanStream);
   app.post("/api/analyze/stream", handlePlanStream);
 
-  if (process.env.NODE_ENV !== "production") {
-    const { createServer: createViteServer } = await import("vite");
-    const vite = await createViteServer({
-      root: ROOT_DIR,
-      server: { middlewareMode: true },
-      appType: "spa",
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distDir = path.join(ROOT_DIR, "dist");
-    app.use(express.static(distDir));
-    app.get("*", (_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, "index.html"));
-    });
+  if (!options.skipStatic && !process.env.VERCEL) {
+    if (process.env.NODE_ENV !== "production") {
+      const { createServer: createViteServer } = await import("vite");
+      const vite = await createViteServer({
+        root: ROOT_DIR,
+        server: { middlewareMode: true },
+        appType: "spa",
+      });
+      app.use(vite.middlewares);
+    } else {
+      const distDir = path.join(ROOT_DIR, "dist");
+      app.use(express.static(distDir));
+      app.get("*", (_req: Request, res: Response) => {
+        res.sendFile(path.join(distDir, "index.html"));
+      });
+    }
   }
 
   // Global Express error handler

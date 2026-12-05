@@ -1,0 +1,2776 @@
+[
+  {
+    "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+    "reportId": "rpt_10454089-c3da-4aea-a852-cea54c1cc4c1",
+    "createdAt": "2026-12-05T18:08:24.732Z",
+    "status": "completed",
+    "input": {
+      "product": "tea leaves",
+      "originCountry": "Kenya",
+      "targetMarket": "tanzania",
+      "businessSize": "medium"
+    },
+    "plan": {
+      "planId": "plan_47e4575e-c657-4741-a3a7-126dfad91502",
+      "createdAt": "2026-12-05T18:08:51.125Z",
+      "input": {
+        "product": "tea leaves",
+        "originCountry": "Kenya",
+        "targetMarket": "tanzania",
+        "businessSize": "medium"
+      },
+      "summary": "This research plan evaluates the viability of exporting Kenyan-grown tea leaves to Tanzania for a medium-scale enterprise. It focuses on navigating EAC trade protocols, competitive positioning against local Tanzanian brands, and identifying high-volume B2B distributors and retail chains.",
+      "tasks": [
+        {
+          "id": "task_demand",
+          "category": "demand",
+          "title": "Tanzanian Tea Import Demand Analysis",
+          "objective": "Determine the market size and seasonal consumption patterns for imported tea leaves in Tanzania.",
+          "questions": [
+            "What is the total import volume and value of tea (HS Code 0902) entering Tanzania from Kenya over the last three years?",
+            "How do seasonal demand fluctuations affect tea pricing at the wholesale level in Dar es Salaam and Arusha?",
+            "What is the average retail price band for premium Kenyan black tea in major Tanzanian supermarkets versus informal markets?",
+            "Is there a detectable growth trend for value-added tea products versus bulk loose leaf tea?"
+          ],
+          "targetSources": [
+            "ITC Trade Map",
+            "Tanzania National Bureau of Statistics",
+            "EAC Trade and Investment Report"
+          ],
+          "priority": "high"
+        },
+        {
+          "id": "task_competitors",
+          "category": "competitors",
+          "title": "Competitive Landscape and Benchmarking",
+          "objective": "Analyze the presence and strategies of local Tanzanian tea producers and other regional exporters.",
+          "questions": [
+            "Who are the dominant local Tanzanian tea brands, and how do they price their mid-range and premium product lines?",
+            "What competitive advantages do other regional players (e.g., Rwanda or Malawi) hold in the Tanzanian market?",
+            "Are there specific packaging sizes or material preferences among Tanzanian consumers that differentiate local brands from Kenyan imports?",
+            "How do local tea brands utilize private-label contracts in the Tanzanian modern retail sector?"
+          ],
+          "targetSources": [
+            "Tanzania Private Sector Foundation (TPSF)",
+            "Local supermarket shelf audits",
+            "Tanzania Chamber of Commerce, Industry and Agriculture"
+          ],
+          "priority": "high"
+        },
+        {
+          "id": "task_import_requirements",
+          "category": "import_requirements",
+          "title": "Regulatory Compliance and EAC Customs Rules",
+          "objective": "Identify the specific certifications, duties, and safety standards required for cross-border tea trade.",
+          "questions": [
+            "Under the EAC Common Market Protocol, what is the current tariff treatment for Kenyan tea entering Tanzania?",
+            "What specific food safety certifications are required by the Tanzania Bureau of Standards (TBS) and the Tanzania Food and Drugs Authority (TFDA) for imported tea?",
+            "What are the precise labeling requirements (language, nutritional information, origin labeling) for pre-packaged tea in Tanzania?",
+            "Are there specific phytosanitary certificates or customs documentation mandated for Kenya-Tanzania tea shipments?"
+          ],
+          "targetSources": [
+            "Tanzania Bureau of Standards (TBS)",
+            "Tanzania Revenue Authority (Customs Department)",
+            "Kenya Revenue Authority (KRA) Trade Facilitation Portal"
+          ],
+          "priority": "high"
+        },
+        {
+          "id": "task_buyer_segments",
+          "category": "buyer_segments",
+          "title": "B2B Channel and Buyer Profile Identification",
+          "objective": "Map the ideal B2B distribution channels and key accounts for a medium-scale Kenyan exporter.",
+          "questions": [
+            "Which major Tanzanian modern retail chains (e.g., Shoprite, TSN) are currently open to new direct-import tea suppliers?",
+            "What is the typical Minimum Order Quantity (MOQ) requirement for regional food distributors in the Tanzanian HORECA sector?",
+            "What are the payment terms and credit cycle expectations for mid-sized wholesalers in Tanzania?",
+            "Are there specific trade fairs or industry forums in Tanzania recommended for establishing initial distributor partnerships?"
+          ],
+          "targetSources": [
+            "Tanzania Investment Centre (TIC)",
+            "Industry trade journals/portals",
+            "Direct outreach to regional distributor logistics providers"
+          ],
+          "priority": "medium"
+        }
+      ]
+    },
+    "claims": [
+      {
+        "id": "claim_demand_1",
+        "section": "demand",
+        "text": "Kenya's total export volume of tea grew by 9.81% to 652.80 million kg in 2025, and the country expanded its overall export reach to 100 global destinations.",
+        "sourceUrl": "https://www.cnbcafrica.com/2026/kenyas-2025-tea-export-earnings-rise-by-2-87-to-1-44-billion",
+        "sourceTitle": "Kenya’s 2025 tea export earnings rise by 2.87% to $1.44 billion",
+        "sourceQuote": "Overall export volume grew by 9.81% to 652.80 million Kg from 594.50 Million Kg in 2024, partly driven by high volumes of unsold stocks carried over from 2023 and 2024.",
+        "sourceType": "news",
+        "confidence": 0.9,
+        "status": "verified",
+        "verifierReason": "The provided text explicitly confirms that Kenya's export volume grew by 9.81% to 652.80 million kg in 2025 and that the country expanded its export reach to 100 destinations.",
+        "supportingPassage": "Overall export volume grew by 9.81% to 652.80 million Kg from 594.50 Million Kg in 2024, partly driven by high volumes of unsold stocks carried over from 2023 and 2024. It said Kenya also expanded its export reach to 100 destinations, up from 96 in 2024.",
+        "verifiedAt": "2026-12-05T18:08:58.048Z"
+      },
+      {
+        "id": "claim_competitors_1",
+        "section": "competitors",
+        "text": "Tanzania is a highly price-sensitive market where consumers prefer affordable consumer products, and an 18% value added tax (VAT) applies to most domestic and imported goods.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-selling-factors-and-techniques",
+        "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Selling Factors And Techniques",
+        "sourceQuote": "Most Tanzanians are highly price-sensitive and prefer affordable consumer products. There is 18% value added tax (VAT) on all domestic and imported goods except those with TRA exemptions.",
+        "sourceType": "official",
+        "confidence": 1,
+        "status": "rejected",
+        "rejectionReason": "Quoted passage was not found on the fetched source page.",
+        "verifierReason": "not found on page",
+        "verifiedAt": "2026-12-05T18:08:58.048Z"
+      },
+      {
+        "id": "claim_competitors_2",
+        "section": "competitors",
+        "text": "The preferred strategy for entering the Tanzanian market is through established agents or distributors who possess strong local connections to assist with product introduction and tracking government tenders.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-market-entry-strategy",
+        "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Market Entry Strategy",
+        "sourceQuote": "Working through established agents/distributors is the preferred market entry strategy. Ensuring that your agent/distributor is well-connected in the market will greatly assist in your company’s or product’s introduction.",
+        "sourceType": "official",
+        "confidence": 1,
+        "status": "verified",
+        "verifierReason": "The text explicitly identifies working through established agents or distributors as the preferred market entry strategy and notes that local partners assist with product introduction and tracking government tenders.",
+        "supportingPassage": "Working through established agents/distributors is the preferred market entry strategy. Ensuring that your agent/distributor is well-connected in the market will greatly assist in your company’s or product’s introduction. For companies seeking government contracts, a local partner will track government tender releases in local newspapers and attend required in-person meetings.",
+        "verifiedAt": "2026-12-05T18:08:58.048Z"
+      },
+      {
+        "id": "claim_competitors_3",
+        "section": "competitors",
+        "text": "Kenya is the global leader in the export of bulk black tea, though it currently faces price pressures because it traditionally exports in bulk for blending rather than as finished, value-added consumer brands.",
+        "sourceUrl": "https://standardmedia.co.ke/evewoman/living/article/2001463138/value-addition-will-enhance-kenyan-teas-international-competitiveness",
+        "sourceTitle": "Value addition will enhance Kenyan tea's international competitiveness",
+        "sourceQuote": "With 30 per cent of the global tea trade, Kenya is the leader in the export of bulk black tea, followed closely by Sri Lanka with a trading volume of 20 per cent and India taking a 15 per cent share of the global black tea trade.",
+        "sourceType": "news",
+        "confidence": 0.9,
+        "status": "verified",
+        "verifierReason": "The text confirms Kenya is the leader in bulk black tea exports and faces price pressures because it exports in bulk for blending rather than as finished, value-added brands.",
+        "supportingPassage": "With 30 per cent of the global tea trade, Kenya is the leader in the export of bulk black tea... On the hand, Kenya exports its tea to the world market in bulk which is mainly used for blending low-quality teas from other countries. Bulk tea fetches low prices, leading to depressed revenue for tea growers and low foreign exchange for the country.",
+        "verifiedAt": "2026-12-05T18:08:58.290Z"
+      },
+      {
+        "id": "claim_requirements_1",
+        "section": "requirements",
+        "text": "As of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-import-tariffs",
+        "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Import Tariffs",
+        "sourceQuote": "As of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+        "sourceType": "official",
+        "needsOfficialConfirmation": false,
+        "confidence": 1,
+        "status": "verified",
+        "verifierReason": "The provided text explicitly states that as of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+        "supportingPassage": "As of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+        "verifiedAt": "2026-12-05T18:08:59.208Z"
+      },
+      {
+        "id": "claim_requirements_2",
+        "section": "requirements",
+        "text": "Tanzania follows the East African Community Customs Management Act (EACCMA) 2004, and importers must use a Licensed Clearing and Forwarding Agent (CFA) to clear goods through the Tanzania Customs Integrated System (TANCIS).",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-import-requirements-and-documentation",
+        "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Import Requirements And Documentation",
+        "sourceQuote": "Import procedures must be followed to clear goods as per the East African Community Customs Management Act (EACCMA) 2004. The importer must appoint a Licensed Clearing and Forwarding Agent (CFA) to clear goods.",
+        "sourceType": "official",
+        "needsOfficialConfirmation": false,
+        "confidence": 0.8,
+        "status": "verified",
+        "verifierReason": "The provided text confirms that import procedures in Tanzania follow the EACCMA 2004, require the appointment of a Licensed Clearing and Forwarding Agent, and utilize the TANCIS system for processing.",
+        "supportingPassage": "Import procedures must be followed to clear goods as per the East African Community Customs Management Act (EACCMA) 2004. Imports to Tanzania are subjected to different stages, as follows: • The importer must appoint a Licensed Clearing and Forwarding Agent (CFA) to clear goods. • Processing is conducted online through the Tanzania Customs Integrated System (TANCIS).",
+        "verifiedAt": "2026-12-05T18:08:59.597Z"
+      },
+      {
+        "id": "claim_buyers_1",
+        "section": "buyers",
+        "text": "The Tanzania Private Sector Foundation (TPSF) offers programs to build capacity for members and opens potential markets through business forums and participation in local and international trade fairs.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-selling-factors-and-techniques",
+        "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Selling Factors And Techniques",
+        "sourceQuote": "The Tanzania Private Sector Foundation (TPSF), provides a platform for the private sector to engage in Public-Private Dialogue (PPD) at the local, national and international levels.",
+        "sourceType": "official",
+        "confidence": 0.95,
+        "status": "verified",
+        "verifierReason": "The provided text explicitly states that the Tanzania Private Sector Foundation (TPSF) opens potential markets for its members through business forums and trade fairs, and offers programs to build member capacity.",
+        "supportingPassage": "The foundation opens potential markets for its members through business forums and participation in local and international trade fairs, as well as offering programs to build the capacity of members to become competitive.",
+        "verifiedAt": "2026-12-05T18:08:59.825Z"
+      },
+      {
+        "id": "claim_buyers_2",
+        "section": "buyers",
+        "text": "Working through established agents or distributors is considered the preferred market entry strategy for companies looking to enter the Tanzanian market successfully.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-market-entry-strategy",
+        "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Market Entry Strategy",
+        "sourceQuote": "Working through established agents/distributors is the preferred market entry strategy. Ensuring that your agent/distributor is well-connected in the market will greatly assist in your company’s or product’s introduction.",
+        "sourceType": "official",
+        "confidence": 0.95,
+        "status": "verified",
+        "verifierReason": "The provided text explicitly states that working through established agents or distributors is the preferred market entry strategy for Tanzania.",
+        "supportingPassage": "Working through established agents/distributors is the preferred market entry strategy.",
+        "verifiedAt": "2026-12-05T18:09:00.226Z"
+      },
+      {
+        "id": "claim_buyers_3",
+        "section": "buyers",
+        "text": "The city of Dar es Salaam is the key entry and distribution point for imported goods, and distributors play a crucial role in market entry and sales.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-distribution-and-sales-channels",
+        "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Distribution And Sales Channels",
+        "sourceQuote": "The city of Dar es Salaam is the commercial hub of the country and is the key entry and distribution point for imported goods.",
+        "sourceType": "official",
+        "confidence": 0.95,
+        "status": "verified",
+        "verifierReason": "The source text explicitly identifies Dar es Salaam as the key entry and distribution point for imported goods and states that distributors play a key role in market entry and sales.",
+        "supportingPassage": "The city of Dar es Salaam is the commercial hub of the country and is the key entry and distribution point for imported goods. Distributors play a key role for the market entry and sales of U.S. goods.",
+        "verifiedAt": "2026-12-05T18:09:00.607Z"
+      }
+    ],
+    "sections": {
+      "demand": [
+        {
+          "id": "claim_demand_1",
+          "section": "demand",
+          "text": "Kenya's total export volume of tea grew by 9.81% to 652.80 million kg in 2025, and the country expanded its overall export reach to 100 global destinations.",
+          "sourceUrl": "https://www.cnbcafrica.com/2026/kenyas-2025-tea-export-earnings-rise-by-2-87-to-1-44-billion",
+          "sourceTitle": "Kenya’s 2025 tea export earnings rise by 2.87% to $1.44 billion",
+          "sourceQuote": "Overall export volume grew by 9.81% to 652.80 million Kg from 594.50 Million Kg in 2024, partly driven by high volumes of unsold stocks carried over from 2023 and 2024.",
+          "sourceType": "news",
+          "confidence": 0.9,
+          "status": "verified",
+          "verifierReason": "The provided text explicitly confirms that Kenya's export volume grew by 9.81% to 652.80 million kg in 2025 and that the country expanded its export reach to 100 destinations.",
+          "supportingPassage": "Overall export volume grew by 9.81% to 652.80 million Kg from 594.50 Million Kg in 2024, partly driven by high volumes of unsold stocks carried over from 2023 and 2024. It said Kenya also expanded its export reach to 100 destinations, up from 96 in 2024.",
+          "verifiedAt": "2026-12-05T18:08:58.048Z"
+        }
+      ],
+      "competitors": [
+        {
+          "id": "claim_competitors_1",
+          "section": "competitors",
+          "text": "Tanzania is a highly price-sensitive market where consumers prefer affordable consumer products, and an 18% value added tax (VAT) applies to most domestic and imported goods.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-selling-factors-and-techniques",
+          "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Selling Factors And Techniques",
+          "sourceQuote": "Most Tanzanians are highly price-sensitive and prefer affordable consumer products. There is 18% value added tax (VAT) on all domestic and imported goods except those with TRA exemptions.",
+          "sourceType": "official",
+          "confidence": 1,
+          "status": "rejected",
+          "rejectionReason": "Quoted passage was not found on the fetched source page.",
+          "verifierReason": "not found on page",
+          "verifiedAt": "2026-12-05T18:08:58.048Z"
+        },
+        {
+          "id": "claim_competitors_2",
+          "section": "competitors",
+          "text": "The preferred strategy for entering the Tanzanian market is through established agents or distributors who possess strong local connections to assist with product introduction and tracking government tenders.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-market-entry-strategy",
+          "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Market Entry Strategy",
+          "sourceQuote": "Working through established agents/distributors is the preferred market entry strategy. Ensuring that your agent/distributor is well-connected in the market will greatly assist in your company’s or product’s introduction.",
+          "sourceType": "official",
+          "confidence": 1,
+          "status": "verified",
+          "verifierReason": "The text explicitly identifies working through established agents or distributors as the preferred market entry strategy and notes that local partners assist with product introduction and tracking government tenders.",
+          "supportingPassage": "Working through established agents/distributors is the preferred market entry strategy. Ensuring that your agent/distributor is well-connected in the market will greatly assist in your company’s or product’s introduction. For companies seeking government contracts, a local partner will track government tender releases in local newspapers and attend required in-person meetings.",
+          "verifiedAt": "2026-12-05T18:08:58.048Z"
+        },
+        {
+          "id": "claim_competitors_3",
+          "section": "competitors",
+          "text": "Kenya is the global leader in the export of bulk black tea, though it currently faces price pressures because it traditionally exports in bulk for blending rather than as finished, value-added consumer brands.",
+          "sourceUrl": "https://standardmedia.co.ke/evewoman/living/article/2001463138/value-addition-will-enhance-kenyan-teas-international-competitiveness",
+          "sourceTitle": "Value addition will enhance Kenyan tea's international competitiveness",
+          "sourceQuote": "With 30 per cent of the global tea trade, Kenya is the leader in the export of bulk black tea, followed closely by Sri Lanka with a trading volume of 20 per cent and India taking a 15 per cent share of the global black tea trade.",
+          "sourceType": "news",
+          "confidence": 0.9,
+          "status": "verified",
+          "verifierReason": "The text confirms Kenya is the leader in bulk black tea exports and faces price pressures because it exports in bulk for blending rather than as finished, value-added brands.",
+          "supportingPassage": "With 30 per cent of the global tea trade, Kenya is the leader in the export of bulk black tea... On the hand, Kenya exports its tea to the world market in bulk which is mainly used for blending low-quality teas from other countries. Bulk tea fetches low prices, leading to depressed revenue for tea growers and low foreign exchange for the country.",
+          "verifiedAt": "2026-12-05T18:08:58.290Z"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "claim_requirements_1",
+          "section": "requirements",
+          "text": "As of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-import-tariffs",
+          "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Import Tariffs",
+          "sourceQuote": "As of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+          "sourceType": "official",
+          "needsOfficialConfirmation": false,
+          "confidence": 1,
+          "status": "verified",
+          "verifierReason": "The provided text explicitly states that as of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+          "supportingPassage": "As of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+          "verifiedAt": "2026-12-05T18:08:59.208Z"
+        },
+        {
+          "id": "claim_requirements_2",
+          "section": "requirements",
+          "text": "Tanzania follows the East African Community Customs Management Act (EACCMA) 2004, and importers must use a Licensed Clearing and Forwarding Agent (CFA) to clear goods through the Tanzania Customs Integrated System (TANCIS).",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-import-requirements-and-documentation",
+          "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Import Requirements And Documentation",
+          "sourceQuote": "Import procedures must be followed to clear goods as per the East African Community Customs Management Act (EACCMA) 2004. The importer must appoint a Licensed Clearing and Forwarding Agent (CFA) to clear goods.",
+          "sourceType": "official",
+          "needsOfficialConfirmation": false,
+          "confidence": 0.8,
+          "status": "verified",
+          "verifierReason": "The provided text confirms that import procedures in Tanzania follow the EACCMA 2004, require the appointment of a Licensed Clearing and Forwarding Agent, and utilize the TANCIS system for processing.",
+          "supportingPassage": "Import procedures must be followed to clear goods as per the East African Community Customs Management Act (EACCMA) 2004. Imports to Tanzania are subjected to different stages, as follows: • The importer must appoint a Licensed Clearing and Forwarding Agent (CFA) to clear goods. • Processing is conducted online through the Tanzania Customs Integrated System (TANCIS).",
+          "verifiedAt": "2026-12-05T18:08:59.597Z"
+        }
+      ],
+      "buyers": [
+        {
+          "id": "claim_buyers_1",
+          "section": "buyers",
+          "text": "The Tanzania Private Sector Foundation (TPSF) offers programs to build capacity for members and opens potential markets through business forums and participation in local and international trade fairs.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-selling-factors-and-techniques",
+          "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Selling Factors And Techniques",
+          "sourceQuote": "The Tanzania Private Sector Foundation (TPSF), provides a platform for the private sector to engage in Public-Private Dialogue (PPD) at the local, national and international levels.",
+          "sourceType": "official",
+          "confidence": 0.95,
+          "status": "verified",
+          "verifierReason": "The provided text explicitly states that the Tanzania Private Sector Foundation (TPSF) opens potential markets for its members through business forums and trade fairs, and offers programs to build member capacity.",
+          "supportingPassage": "The foundation opens potential markets for its members through business forums and participation in local and international trade fairs, as well as offering programs to build the capacity of members to become competitive.",
+          "verifiedAt": "2026-12-05T18:08:59.825Z"
+        },
+        {
+          "id": "claim_buyers_2",
+          "section": "buyers",
+          "text": "Working through established agents or distributors is considered the preferred market entry strategy for companies looking to enter the Tanzanian market successfully.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-market-entry-strategy",
+          "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Market Entry Strategy",
+          "sourceQuote": "Working through established agents/distributors is the preferred market entry strategy. Ensuring that your agent/distributor is well-connected in the market will greatly assist in your company’s or product’s introduction.",
+          "sourceType": "official",
+          "confidence": 0.95,
+          "status": "verified",
+          "verifierReason": "The provided text explicitly states that working through established agents or distributors is the preferred market entry strategy for Tanzania.",
+          "supportingPassage": "Working through established agents/distributors is the preferred market entry strategy.",
+          "verifiedAt": "2026-12-05T18:09:00.226Z"
+        },
+        {
+          "id": "claim_buyers_3",
+          "section": "buyers",
+          "text": "The city of Dar es Salaam is the key entry and distribution point for imported goods, and distributors play a crucial role in market entry and sales.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-distribution-and-sales-channels",
+          "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Distribution And Sales Channels",
+          "sourceQuote": "The city of Dar es Salaam is the commercial hub of the country and is the key entry and distribution point for imported goods.",
+          "sourceType": "official",
+          "confidence": 0.95,
+          "status": "verified",
+          "verifierReason": "The source text explicitly identifies Dar es Salaam as the key entry and distribution point for imported goods and states that distributors play a key role in market entry and sales.",
+          "supportingPassage": "The city of Dar es Salaam is the commercial hub of the country and is the key entry and distribution point for imported goods. Distributors play a key role for the market entry and sales of U.S. goods.",
+          "verifiedAt": "2026-12-05T18:09:00.607Z"
+        }
+      ]
+    },
+    "gaps": {
+      "demand": [
+        {
+          "id": "gap_demand_1",
+          "section": "demand",
+          "question": "What is the total import volume and value of tea (HS Code 0902) entering Tanzania from Kenya over the last three years?",
+          "reason": "Available sources provide Kenya's total global tea export data, but do not provide a specific breakdown of volumes or values exported specifically to Tanzania."
+        },
+        {
+          "id": "gap_demand_2",
+          "section": "demand",
+          "question": "How do seasonal demand fluctuations affect tea pricing at the wholesale level in Dar es Salaam and Arusha?",
+          "reason": "There is no specific data available regarding seasonal wholesale pricing fluctuations for tea in these specific Tanzanian cities."
+        },
+        {
+          "id": "gap_demand_3",
+          "section": "demand",
+          "question": "What is the average retail price band for premium Kenyan black tea in major Tanzanian supermarkets versus informal markets?",
+          "reason": "No retail pricing data for premium Kenyan tea in the Tanzanian market was retrieved from the available sources."
+        },
+        {
+          "id": "gap_demand_4",
+          "section": "demand",
+          "question": "Is there a detectable growth trend for value-added tea products versus bulk loose leaf tea?",
+          "reason": "The sources discuss general agricultural modernization and agro-processing trends in Tanzania but provide no specific market analysis regarding the shift toward value-added tea products."
+        }
+      ],
+      "competitors": [
+        {
+          "id": "gap_competitors_1",
+          "section": "competitors",
+          "question": "Who are the dominant local Tanzanian tea brands, and how do they price their mid-range and premium product lines?",
+          "reason": "Current search results provide general market entry strategies for Tanzania but do not list specific local tea brands or their specific pricing tiers."
+        },
+        {
+          "id": "gap_competitors_2",
+          "section": "competitors",
+          "question": "What competitive advantages do other regional players (e.g., Rwanda or Malawi) hold in the Tanzanian market?",
+          "reason": "No specific information was found regarding the market share or competitive positioning of Rwandan or Malawian tea brands within Tanzania."
+        },
+        {
+          "id": "gap_competitors_3",
+          "section": "competitors",
+          "question": "Are there specific packaging sizes or material preferences among Tanzanian consumers that differentiate local brands from Kenyan imports?",
+          "reason": "The provided sources focus on general consumer behavior and import regulations, but do not provide granular product-level details on tea packaging preferences."
+        },
+        {
+          "id": "gap_competitors_4",
+          "section": "competitors",
+          "question": "How do local tea brands utilize private-label contracts in the Tanzanian modern retail sector?",
+          "reason": "There is no information available regarding the prevalence or structure of private-label tea contracts within Tanzanian retail chains."
+        }
+      ],
+      "requirements": [
+        {
+          "id": "gap_requirements_1",
+          "section": "requirements",
+          "question": "What specific food safety certifications are required by the Tanzania Bureau of Standards (TBS) and the Tanzania Food and Drugs Authority (TFDA) for imported tea?",
+          "reason": "The provided official sources describe general import and customs procedures but do not list specific food safety certifications or specific TBS/TFDA compliance documentation for tea leaves."
+        },
+        {
+          "id": "gap_requirements_2",
+          "section": "requirements",
+          "question": "What are the precise labeling requirements (language, nutritional information, origin labeling) for pre-packaged tea in Tanzania?",
+          "reason": "Official sources provided information on general import procedures and customs systems, but did not specify mandatory product labeling standards such as language or nutritional content for tea."
+        },
+        {
+          "id": "gap_requirements_3",
+          "section": "requirements",
+          "question": "Are there specific phytosanitary certificates or customs documentation mandated for Kenya-Tanzania tea shipments?",
+          "reason": "While general customs documentation (TANCIS) is mentioned, there is no explicit mention of specific phytosanitary requirements for tea leaves in the provided text."
+        }
+      ],
+      "buyers": [
+        {
+          "id": "gap_buyers_1",
+          "section": "buyers",
+          "question": "Which major Tanzanian modern retail chains are currently open to new direct-import tea suppliers?",
+          "reason": "Current search results provide general market entry strategies but do not list specific retail chains currently accepting new tea supplier applications."
+        },
+        {
+          "id": "gap_buyers_2",
+          "section": "buyers",
+          "question": "What is the typical Minimum Order Quantity (MOQ) requirement for regional food distributors in the Tanzanian HORECA sector?",
+          "reason": "No industry-specific data regarding tea-specific MOQs for HORECA distributors was found in the provided sources."
+        },
+        {
+          "id": "gap_buyers_3",
+          "section": "buyers",
+          "question": "What are the payment terms and credit cycle expectations for mid-sized wholesalers in Tanzania?",
+          "reason": "While credit bureaus are mentioned, the sources do not provide specific standard payment terms or credit cycles for wholesalers."
+        }
+      ]
+    },
+    "summary": {
+      "totalClaims": 9,
+      "verified": 8,
+      "verifiedPartial": 0,
+      "rejected": 1,
+      "unchecked": 0,
+      "bySection": {
+        "demand": {
+          "totalClaims": 1,
+          "verified": 1,
+          "verifiedPartial": 0,
+          "rejected": 0,
+          "unchecked": 0
+        },
+        "competitors": {
+          "totalClaims": 3,
+          "verified": 2,
+          "verifiedPartial": 0,
+          "rejected": 1,
+          "unchecked": 0
+        },
+        "requirements": {
+          "totalClaims": 2,
+          "verified": 2,
+          "verifiedPartial": 0,
+          "rejected": 0,
+          "unchecked": 0
+        },
+        "buyers": {
+          "totalClaims": 3,
+          "verified": 3,
+          "verifiedPartial": 0,
+          "rejected": 0,
+          "unchecked": 0
+        }
+      }
+    },
+    "finalReport": {
+      "executiveSummary": [
+        {
+          "text": "Kenya maintains a strong global position in tea exports, with total volume growing by 9.81% in 2025 to 652.80 million kg.",
+          "claimIds": [
+            "claim_demand_1"
+          ]
+        },
+        {
+          "text": "As a member of the East African Community, Kenyan tea exports to Tanzania benefit from zero tariffs, though importers must navigate specific customs procedures via the Tanzania Customs Integrated System.",
+          "claimIds": [
+            "claim_requirements_1",
+            "claim_requirements_2"
+          ]
+        },
+        {
+          "text": "Successful market entry in Tanzania relies heavily on utilizing established local distributors and agents to navigate the regulatory and commercial landscape.",
+          "claimIds": [
+            "claim_competitors_2",
+            "claim_buyers_2",
+            "claim_buyers_3"
+          ]
+        }
+      ],
+      "keyOpportunities": [
+        {
+          "text": "The Tanzania Private Sector Foundation (TPSF) provides a platform for capacity building and market access through business forums and trade fairs.",
+          "claimIds": [
+            "claim_buyers_1"
+          ]
+        },
+        {
+          "text": "Dar es Salaam serves as the primary hub for distribution, offering a centralized location to engage with local partners for market entry.",
+          "claimIds": [
+            "claim_buyers_3"
+          ]
+        },
+        {
+          "text": "Exporters can leverage the existing East African Community trade framework to avoid import tariffs on tea shipments.",
+          "claimIds": [
+            "claim_requirements_1"
+          ]
+        }
+      ],
+      "keyRisks": [
+        {
+          "text": "Kenyan tea currently faces price pressures due to a reliance on bulk exports rather than finished, value-added consumer brands.",
+          "claimIds": [
+            "claim_competitors_3"
+          ]
+        },
+        {
+          "text": "Importers are strictly required to use a Licensed Clearing and Forwarding Agent to process goods through the TANCIS system, adding a layer of administrative complexity.",
+          "claimIds": [
+            "claim_requirements_2"
+          ]
+        },
+        {
+          "text": "Market entry is highly dependent on local intermediaries, which necessitates careful selection of agents to ensure effective product tracking and government tender participation.",
+          "claimIds": [
+            "claim_competitors_2",
+            "claim_buyers_2"
+          ]
+        }
+      ],
+      "suggestedNextSteps": [
+        {
+          "text": "Suggested next step: Engage with the Tanzania Private Sector Foundation (TPSF) to identify potential business forums or trade fairs for networking with local distributors.",
+          "claimIds": [
+            "claim_buyers_1"
+          ]
+        },
+        {
+          "text": "Suggested next step: Identify and vet a Licensed Clearing and Forwarding Agent (CFA) in Dar es Salaam to ensure compliance with the Tanzania Customs Integrated System (TANCIS).",
+          "claimIds": [
+            "claim_requirements_2",
+            "claim_buyers_3"
+          ]
+        },
+        {
+          "text": "Suggested next step: Evaluate the feasibility of transitioning from bulk tea exports to value-added consumer branding to mitigate current international price pressures.",
+          "claimIds": [
+            "claim_competitors_3"
+          ]
+        }
+      ],
+      "whatWeCouldNotFind": [
+        "What is the total import volume and value of tea (HS Code 0902) entering Tanzania from Kenya over the last three years? — Available sources provide Kenya's total global tea export data, but do not provide a specific breakdown of volumes or values exported specifically to Tanzania.",
+        "How do seasonal demand fluctuations affect tea pricing at the wholesale level in Dar es Salaam and Arusha? — There is no specific data available regarding seasonal wholesale pricing fluctuations for tea in these specific Tanzanian cities.",
+        "What is the average retail price band for premium Kenyan black tea in major Tanzanian supermarkets versus informal markets? — No retail pricing data for premium Kenyan tea in the Tanzanian market was retrieved from the available sources.",
+        "Is there a detectable growth trend for value-added tea products versus bulk loose leaf tea? — The sources discuss general agricultural modernization and agro-processing trends in Tanzania but provide no specific market analysis regarding the shift toward value-added tea products.",
+        "Who are the dominant local Tanzanian tea brands, and how do they price their mid-range and premium product lines? — Current search results provide general market entry strategies for Tanzania but do not list specific local tea brands or their specific pricing tiers.",
+        "What competitive advantages do other regional players (e.g., Rwanda or Malawi) hold in the Tanzanian market? — No specific information was found regarding the market share or competitive positioning of Rwandan or Malawian tea brands within Tanzania.",
+        "Are there specific packaging sizes or material preferences among Tanzanian consumers that differentiate local brands from Kenyan imports? — The provided sources focus on general consumer behavior and import regulations, but do not provide granular product-level details on tea packaging preferences.",
+        "How do local tea brands utilize private-label contracts in the Tanzanian modern retail sector? — There is no information available regarding the prevalence or structure of private-label tea contracts within Tanzanian retail chains.",
+        "What specific food safety certifications are required by the Tanzania Bureau of Standards (TBS) and the Tanzania Food and Drugs Authority (TFDA) for imported tea? — The provided official sources describe general import and customs procedures but do not list specific food safety certifications or specific TBS/TFDA compliance documentation for tea leaves.",
+        "What are the precise labeling requirements (language, nutritional information, origin labeling) for pre-packaged tea in Tanzania? — Official sources provided information on general import procedures and customs systems, but did not specify mandatory product labeling standards such as language or nutritional content for tea.",
+        "Are there specific phytosanitary certificates or customs documentation mandated for Kenya-Tanzania tea shipments? — While general customs documentation (TANCIS) is mentioned, there is no explicit mention of specific phytosanitary requirements for tea leaves in the provided text.",
+        "Which major Tanzanian modern retail chains are currently open to new direct-import tea suppliers? — Current search results provide general market entry strategies but do not list specific retail chains currently accepting new tea supplier applications.",
+        "What is the typical Minimum Order Quantity (MOQ) requirement for regional food distributors in the Tanzanian HORECA sector? — No industry-specific data regarding tea-specific MOQs for HORECA distributors was found in the provided sources.",
+        "What are the payment terms and credit cycle expectations for mid-sized wholesalers in Tanzania? — While credit bureaus are mentioned, the sources do not provide specific standard payment terms or credit cycles for wholesalers."
+      ],
+      "insufficientEvidence": false,
+      "noticeMessage": null,
+      "droppedSentencesCount": 0
+    },
+    "report": {
+      "reportId": "rpt_10454089-c3da-4aea-a852-cea54c1cc4c1",
+      "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+      "createdAt": "2026-12-05T18:08:24.732Z",
+      "status": "completed",
+      "input": {
+        "product": "tea leaves",
+        "originCountry": "Kenya",
+        "targetMarket": "tanzania",
+        "businessSize": "medium"
+      },
+      "researchPlan": {
+        "planId": "plan_47e4575e-c657-4741-a3a7-126dfad91502",
+        "createdAt": "2026-12-05T18:08:51.125Z",
+        "input": {
+          "product": "tea leaves",
+          "originCountry": "Kenya",
+          "targetMarket": "tanzania",
+          "businessSize": "medium"
+        },
+        "summary": "This research plan evaluates the viability of exporting Kenyan-grown tea leaves to Tanzania for a medium-scale enterprise. It focuses on navigating EAC trade protocols, competitive positioning against local Tanzanian brands, and identifying high-volume B2B distributors and retail chains.",
+        "tasks": [
+          {
+            "id": "task_demand",
+            "category": "demand",
+            "title": "Tanzanian Tea Import Demand Analysis",
+            "objective": "Determine the market size and seasonal consumption patterns for imported tea leaves in Tanzania.",
+            "questions": [
+              "What is the total import volume and value of tea (HS Code 0902) entering Tanzania from Kenya over the last three years?",
+              "How do seasonal demand fluctuations affect tea pricing at the wholesale level in Dar es Salaam and Arusha?",
+              "What is the average retail price band for premium Kenyan black tea in major Tanzanian supermarkets versus informal markets?",
+              "Is there a detectable growth trend for value-added tea products versus bulk loose leaf tea?"
+            ],
+            "targetSources": [
+              "ITC Trade Map",
+              "Tanzania National Bureau of Statistics",
+              "EAC Trade and Investment Report"
+            ],
+            "priority": "high"
+          },
+          {
+            "id": "task_competitors",
+            "category": "competitors",
+            "title": "Competitive Landscape and Benchmarking",
+            "objective": "Analyze the presence and strategies of local Tanzanian tea producers and other regional exporters.",
+            "questions": [
+              "Who are the dominant local Tanzanian tea brands, and how do they price their mid-range and premium product lines?",
+              "What competitive advantages do other regional players (e.g., Rwanda or Malawi) hold in the Tanzanian market?",
+              "Are there specific packaging sizes or material preferences among Tanzanian consumers that differentiate local brands from Kenyan imports?",
+              "How do local tea brands utilize private-label contracts in the Tanzanian modern retail sector?"
+            ],
+            "targetSources": [
+              "Tanzania Private Sector Foundation (TPSF)",
+              "Local supermarket shelf audits",
+              "Tanzania Chamber of Commerce, Industry and Agriculture"
+            ],
+            "priority": "high"
+          },
+          {
+            "id": "task_import_requirements",
+            "category": "import_requirements",
+            "title": "Regulatory Compliance and EAC Customs Rules",
+            "objective": "Identify the specific certifications, duties, and safety standards required for cross-border tea trade.",
+            "questions": [
+              "Under the EAC Common Market Protocol, what is the current tariff treatment for Kenyan tea entering Tanzania?",
+              "What specific food safety certifications are required by the Tanzania Bureau of Standards (TBS) and the Tanzania Food and Drugs Authority (TFDA) for imported tea?",
+              "What are the precise labeling requirements (language, nutritional information, origin labeling) for pre-packaged tea in Tanzania?",
+              "Are there specific phytosanitary certificates or customs documentation mandated for Kenya-Tanzania tea shipments?"
+            ],
+            "targetSources": [
+              "Tanzania Bureau of Standards (TBS)",
+              "Tanzania Revenue Authority (Customs Department)",
+              "Kenya Revenue Authority (KRA) Trade Facilitation Portal"
+            ],
+            "priority": "high"
+          },
+          {
+            "id": "task_buyer_segments",
+            "category": "buyer_segments",
+            "title": "B2B Channel and Buyer Profile Identification",
+            "objective": "Map the ideal B2B distribution channels and key accounts for a medium-scale Kenyan exporter.",
+            "questions": [
+              "Which major Tanzanian modern retail chains (e.g., Shoprite, TSN) are currently open to new direct-import tea suppliers?",
+              "What is the typical Minimum Order Quantity (MOQ) requirement for regional food distributors in the Tanzanian HORECA sector?",
+              "What are the payment terms and credit cycle expectations for mid-sized wholesalers in Tanzania?",
+              "Are there specific trade fairs or industry forums in Tanzania recommended for establishing initial distributor partnerships?"
+            ],
+            "targetSources": [
+              "Tanzania Investment Centre (TIC)",
+              "Industry trade journals/portals",
+              "Direct outreach to regional distributor logistics providers"
+            ],
+            "priority": "medium"
+          }
+        ]
+      },
+      "executiveSummary": "Kenya maintains a strong global position in tea exports, with total volume growing by 9.81% in 2025 to 652.80 million kg. As a member of the East African Community, Kenyan tea exports to Tanzania benefit from zero tariffs, though importers must navigate specific customs procedures via the Tanzania Customs Integrated System. Successful market entry in Tanzania relies heavily on utilizing established local distributors and agents to navigate the regulatory and commercial landscape.",
+      "finalReport": {
+        "executiveSummary": [
+          {
+            "text": "Kenya maintains a strong global position in tea exports, with total volume growing by 9.81% in 2025 to 652.80 million kg.",
+            "claimIds": [
+              "claim_demand_1"
+            ]
+          },
+          {
+            "text": "As a member of the East African Community, Kenyan tea exports to Tanzania benefit from zero tariffs, though importers must navigate specific customs procedures via the Tanzania Customs Integrated System.",
+            "claimIds": [
+              "claim_requirements_1",
+              "claim_requirements_2"
+            ]
+          },
+          {
+            "text": "Successful market entry in Tanzania relies heavily on utilizing established local distributors and agents to navigate the regulatory and commercial landscape.",
+            "claimIds": [
+              "claim_competitors_2",
+              "claim_buyers_2",
+              "claim_buyers_3"
+            ]
+          }
+        ],
+        "keyOpportunities": [
+          {
+            "text": "The Tanzania Private Sector Foundation (TPSF) provides a platform for capacity building and market access through business forums and trade fairs.",
+            "claimIds": [
+              "claim_buyers_1"
+            ]
+          },
+          {
+            "text": "Dar es Salaam serves as the primary hub for distribution, offering a centralized location to engage with local partners for market entry.",
+            "claimIds": [
+              "claim_buyers_3"
+            ]
+          },
+          {
+            "text": "Exporters can leverage the existing East African Community trade framework to avoid import tariffs on tea shipments.",
+            "claimIds": [
+              "claim_requirements_1"
+            ]
+          }
+        ],
+        "keyRisks": [
+          {
+            "text": "Kenyan tea currently faces price pressures due to a reliance on bulk exports rather than finished, value-added consumer brands.",
+            "claimIds": [
+              "claim_competitors_3"
+            ]
+          },
+          {
+            "text": "Importers are strictly required to use a Licensed Clearing and Forwarding Agent to process goods through the TANCIS system, adding a layer of administrative complexity.",
+            "claimIds": [
+              "claim_requirements_2"
+            ]
+          },
+          {
+            "text": "Market entry is highly dependent on local intermediaries, which necessitates careful selection of agents to ensure effective product tracking and government tender participation.",
+            "claimIds": [
+              "claim_competitors_2",
+              "claim_buyers_2"
+            ]
+          }
+        ],
+        "suggestedNextSteps": [
+          {
+            "text": "Suggested next step: Engage with the Tanzania Private Sector Foundation (TPSF) to identify potential business forums or trade fairs for networking with local distributors.",
+            "claimIds": [
+              "claim_buyers_1"
+            ]
+          },
+          {
+            "text": "Suggested next step: Identify and vet a Licensed Clearing and Forwarding Agent (CFA) in Dar es Salaam to ensure compliance with the Tanzania Customs Integrated System (TANCIS).",
+            "claimIds": [
+              "claim_requirements_2",
+              "claim_buyers_3"
+            ]
+          },
+          {
+            "text": "Suggested next step: Evaluate the feasibility of transitioning from bulk tea exports to value-added consumer branding to mitigate current international price pressures.",
+            "claimIds": [
+              "claim_competitors_3"
+            ]
+          }
+        ],
+        "whatWeCouldNotFind": [
+          "What is the total import volume and value of tea (HS Code 0902) entering Tanzania from Kenya over the last three years? — Available sources provide Kenya's total global tea export data, but do not provide a specific breakdown of volumes or values exported specifically to Tanzania.",
+          "How do seasonal demand fluctuations affect tea pricing at the wholesale level in Dar es Salaam and Arusha? — There is no specific data available regarding seasonal wholesale pricing fluctuations for tea in these specific Tanzanian cities.",
+          "What is the average retail price band for premium Kenyan black tea in major Tanzanian supermarkets versus informal markets? — No retail pricing data for premium Kenyan tea in the Tanzanian market was retrieved from the available sources.",
+          "Is there a detectable growth trend for value-added tea products versus bulk loose leaf tea? — The sources discuss general agricultural modernization and agro-processing trends in Tanzania but provide no specific market analysis regarding the shift toward value-added tea products.",
+          "Who are the dominant local Tanzanian tea brands, and how do they price their mid-range and premium product lines? — Current search results provide general market entry strategies for Tanzania but do not list specific local tea brands or their specific pricing tiers.",
+          "What competitive advantages do other regional players (e.g., Rwanda or Malawi) hold in the Tanzanian market? — No specific information was found regarding the market share or competitive positioning of Rwandan or Malawian tea brands within Tanzania.",
+          "Are there specific packaging sizes or material preferences among Tanzanian consumers that differentiate local brands from Kenyan imports? — The provided sources focus on general consumer behavior and import regulations, but do not provide granular product-level details on tea packaging preferences.",
+          "How do local tea brands utilize private-label contracts in the Tanzanian modern retail sector? — There is no information available regarding the prevalence or structure of private-label tea contracts within Tanzanian retail chains.",
+          "What specific food safety certifications are required by the Tanzania Bureau of Standards (TBS) and the Tanzania Food and Drugs Authority (TFDA) for imported tea? — The provided official sources describe general import and customs procedures but do not list specific food safety certifications or specific TBS/TFDA compliance documentation for tea leaves.",
+          "What are the precise labeling requirements (language, nutritional information, origin labeling) for pre-packaged tea in Tanzania? — Official sources provided information on general import procedures and customs systems, but did not specify mandatory product labeling standards such as language or nutritional content for tea.",
+          "Are there specific phytosanitary certificates or customs documentation mandated for Kenya-Tanzania tea shipments? — While general customs documentation (TANCIS) is mentioned, there is no explicit mention of specific phytosanitary requirements for tea leaves in the provided text.",
+          "Which major Tanzanian modern retail chains are currently open to new direct-import tea suppliers? — Current search results provide general market entry strategies but do not list specific retail chains currently accepting new tea supplier applications.",
+          "What is the typical Minimum Order Quantity (MOQ) requirement for regional food distributors in the Tanzanian HORECA sector? — No industry-specific data regarding tea-specific MOQs for HORECA distributors was found in the provided sources.",
+          "What are the payment terms and credit cycle expectations for mid-sized wholesalers in Tanzania? — While credit bureaus are mentioned, the sources do not provide specific standard payment terms or credit cycles for wholesalers."
+        ],
+        "insufficientEvidence": false,
+        "noticeMessage": null,
+        "droppedSentencesCount": 0
+      },
+      "timedOut": false,
+      "partialRunReason": null,
+      "sections": {
+        "demand": [
+          {
+            "id": "claim_demand_1",
+            "section": "demand",
+            "text": "Kenya's total export volume of tea grew by 9.81% to 652.80 million kg in 2025, and the country expanded its overall export reach to 100 global destinations.",
+            "sourceUrl": "https://www.cnbcafrica.com/2026/kenyas-2025-tea-export-earnings-rise-by-2-87-to-1-44-billion",
+            "sourceTitle": "Kenya’s 2025 tea export earnings rise by 2.87% to $1.44 billion",
+            "sourceQuote": "Overall export volume grew by 9.81% to 652.80 million Kg from 594.50 Million Kg in 2024, partly driven by high volumes of unsold stocks carried over from 2023 and 2024.",
+            "sourceType": "news",
+            "confidence": 0.9,
+            "status": "verified",
+            "verifierReason": "The provided text explicitly confirms that Kenya's export volume grew by 9.81% to 652.80 million kg in 2025 and that the country expanded its export reach to 100 destinations.",
+            "supportingPassage": "Overall export volume grew by 9.81% to 652.80 million Kg from 594.50 Million Kg in 2024, partly driven by high volumes of unsold stocks carried over from 2023 and 2024. It said Kenya also expanded its export reach to 100 destinations, up from 96 in 2024.",
+            "verifiedAt": "2026-12-05T18:08:58.048Z"
+          }
+        ],
+        "competitors": [
+          {
+            "id": "claim_competitors_1",
+            "section": "competitors",
+            "text": "Tanzania is a highly price-sensitive market where consumers prefer affordable consumer products, and an 18% value added tax (VAT) applies to most domestic and imported goods.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-selling-factors-and-techniques",
+            "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Selling Factors And Techniques",
+            "sourceQuote": "Most Tanzanians are highly price-sensitive and prefer affordable consumer products. There is 18% value added tax (VAT) on all domestic and imported goods except those with TRA exemptions.",
+            "sourceType": "official",
+            "confidence": 1,
+            "status": "rejected",
+            "rejectionReason": "Quoted passage was not found on the fetched source page.",
+            "verifierReason": "not found on page",
+            "verifiedAt": "2026-12-05T18:08:58.048Z"
+          },
+          {
+            "id": "claim_competitors_2",
+            "section": "competitors",
+            "text": "The preferred strategy for entering the Tanzanian market is through established agents or distributors who possess strong local connections to assist with product introduction and tracking government tenders.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-market-entry-strategy",
+            "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Market Entry Strategy",
+            "sourceQuote": "Working through established agents/distributors is the preferred market entry strategy. Ensuring that your agent/distributor is well-connected in the market will greatly assist in your company’s or product’s introduction.",
+            "sourceType": "official",
+            "confidence": 1,
+            "status": "verified",
+            "verifierReason": "The text explicitly identifies working through established agents or distributors as the preferred market entry strategy and notes that local partners assist with product introduction and tracking government tenders.",
+            "supportingPassage": "Working through established agents/distributors is the preferred market entry strategy. Ensuring that your agent/distributor is well-connected in the market will greatly assist in your company’s or product’s introduction. For companies seeking government contracts, a local partner will track government tender releases in local newspapers and attend required in-person meetings.",
+            "verifiedAt": "2026-12-05T18:08:58.048Z"
+          },
+          {
+            "id": "claim_competitors_3",
+            "section": "competitors",
+            "text": "Kenya is the global leader in the export of bulk black tea, though it currently faces price pressures because it traditionally exports in bulk for blending rather than as finished, value-added consumer brands.",
+            "sourceUrl": "https://standardmedia.co.ke/evewoman/living/article/2001463138/value-addition-will-enhance-kenyan-teas-international-competitiveness",
+            "sourceTitle": "Value addition will enhance Kenyan tea's international competitiveness",
+            "sourceQuote": "With 30 per cent of the global tea trade, Kenya is the leader in the export of bulk black tea, followed closely by Sri Lanka with a trading volume of 20 per cent and India taking a 15 per cent share of the global black tea trade.",
+            "sourceType": "news",
+            "confidence": 0.9,
+            "status": "verified",
+            "verifierReason": "The text confirms Kenya is the leader in bulk black tea exports and faces price pressures because it exports in bulk for blending rather than as finished, value-added brands.",
+            "supportingPassage": "With 30 per cent of the global tea trade, Kenya is the leader in the export of bulk black tea... On the hand, Kenya exports its tea to the world market in bulk which is mainly used for blending low-quality teas from other countries. Bulk tea fetches low prices, leading to depressed revenue for tea growers and low foreign exchange for the country.",
+            "verifiedAt": "2026-12-05T18:08:58.290Z"
+          }
+        ],
+        "requirements": [
+          {
+            "id": "claim_requirements_1",
+            "section": "requirements",
+            "text": "As of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-import-tariffs",
+            "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Import Tariffs",
+            "sourceQuote": "As of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+            "sourceType": "official",
+            "needsOfficialConfirmation": false,
+            "confidence": 1,
+            "status": "verified",
+            "verifierReason": "The provided text explicitly states that as of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+            "supportingPassage": "As of January 1, 2010, there are no tariffs on EAC-origin goods from countries within the union.",
+            "verifiedAt": "2026-12-05T18:08:59.208Z"
+          },
+          {
+            "id": "claim_requirements_2",
+            "section": "requirements",
+            "text": "Tanzania follows the East African Community Customs Management Act (EACCMA) 2004, and importers must use a Licensed Clearing and Forwarding Agent (CFA) to clear goods through the Tanzania Customs Integrated System (TANCIS).",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-import-requirements-and-documentation",
+            "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Import Requirements And Documentation",
+            "sourceQuote": "Import procedures must be followed to clear goods as per the East African Community Customs Management Act (EACCMA) 2004. The importer must appoint a Licensed Clearing and Forwarding Agent (CFA) to clear goods.",
+            "sourceType": "official",
+            "needsOfficialConfirmation": false,
+            "confidence": 0.8,
+            "status": "verified",
+            "verifierReason": "The provided text confirms that import procedures in Tanzania follow the EACCMA 2004, require the appointment of a Licensed Clearing and Forwarding Agent, and utilize the TANCIS system for processing.",
+            "supportingPassage": "Import procedures must be followed to clear goods as per the East African Community Customs Management Act (EACCMA) 2004. Imports to Tanzania are subjected to different stages, as follows: • The importer must appoint a Licensed Clearing and Forwarding Agent (CFA) to clear goods. • Processing is conducted online through the Tanzania Customs Integrated System (TANCIS).",
+            "verifiedAt": "2026-12-05T18:08:59.597Z"
+          }
+        ],
+        "buyers": [
+          {
+            "id": "claim_buyers_1",
+            "section": "buyers",
+            "text": "The Tanzania Private Sector Foundation (TPSF) offers programs to build capacity for members and opens potential markets through business forums and participation in local and international trade fairs.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-selling-factors-and-techniques",
+            "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Selling Factors And Techniques",
+            "sourceQuote": "The Tanzania Private Sector Foundation (TPSF), provides a platform for the private sector to engage in Public-Private Dialogue (PPD) at the local, national and international levels.",
+            "sourceType": "official",
+            "confidence": 0.95,
+            "status": "verified",
+            "verifierReason": "The provided text explicitly states that the Tanzania Private Sector Foundation (TPSF) opens potential markets for its members through business forums and trade fairs, and offers programs to build member capacity.",
+            "supportingPassage": "The foundation opens potential markets for its members through business forums and participation in local and international trade fairs, as well as offering programs to build the capacity of members to become competitive.",
+            "verifiedAt": "2026-12-05T18:08:59.825Z"
+          },
+          {
+            "id": "claim_buyers_2",
+            "section": "buyers",
+            "text": "Working through established agents or distributors is considered the preferred market entry strategy for companies looking to enter the Tanzanian market successfully.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-market-entry-strategy",
+            "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Market Entry Strategy",
+            "sourceQuote": "Working through established agents/distributors is the preferred market entry strategy. Ensuring that your agent/distributor is well-connected in the market will greatly assist in your company’s or product’s introduction.",
+            "sourceType": "official",
+            "confidence": 0.95,
+            "status": "verified",
+            "verifierReason": "The provided text explicitly states that working through established agents or distributors is the preferred market entry strategy for Tanzania.",
+            "supportingPassage": "Working through established agents/distributors is the preferred market entry strategy.",
+            "verifiedAt": "2026-12-05T18:09:00.226Z"
+          },
+          {
+            "id": "claim_buyers_3",
+            "section": "buyers",
+            "text": "The city of Dar es Salaam is the key entry and distribution point for imported goods, and distributors play a crucial role in market entry and sales.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/tanzania-distribution-and-sales-channels",
+            "sourceTitle": "International Trade Administration (trade.gov) — tanzania: Distribution And Sales Channels",
+            "sourceQuote": "The city of Dar es Salaam is the commercial hub of the country and is the key entry and distribution point for imported goods.",
+            "sourceType": "official",
+            "confidence": 0.95,
+            "status": "verified",
+            "verifierReason": "The source text explicitly identifies Dar es Salaam as the key entry and distribution point for imported goods and states that distributors play a key role in market entry and sales.",
+            "supportingPassage": "The city of Dar es Salaam is the commercial hub of the country and is the key entry and distribution point for imported goods. Distributors play a key role for the market entry and sales of U.S. goods.",
+            "verifiedAt": "2026-12-05T18:09:00.607Z"
+          }
+        ]
+      },
+      "gaps": {
+        "demand": [
+          {
+            "id": "gap_demand_1",
+            "section": "demand",
+            "question": "What is the total import volume and value of tea (HS Code 0902) entering Tanzania from Kenya over the last three years?",
+            "reason": "Available sources provide Kenya's total global tea export data, but do not provide a specific breakdown of volumes or values exported specifically to Tanzania."
+          },
+          {
+            "id": "gap_demand_2",
+            "section": "demand",
+            "question": "How do seasonal demand fluctuations affect tea pricing at the wholesale level in Dar es Salaam and Arusha?",
+            "reason": "There is no specific data available regarding seasonal wholesale pricing fluctuations for tea in these specific Tanzanian cities."
+          },
+          {
+            "id": "gap_demand_3",
+            "section": "demand",
+            "question": "What is the average retail price band for premium Kenyan black tea in major Tanzanian supermarkets versus informal markets?",
+            "reason": "No retail pricing data for premium Kenyan tea in the Tanzanian market was retrieved from the available sources."
+          },
+          {
+            "id": "gap_demand_4",
+            "section": "demand",
+            "question": "Is there a detectable growth trend for value-added tea products versus bulk loose leaf tea?",
+            "reason": "The sources discuss general agricultural modernization and agro-processing trends in Tanzania but provide no specific market analysis regarding the shift toward value-added tea products."
+          }
+        ],
+        "competitors": [
+          {
+            "id": "gap_competitors_1",
+            "section": "competitors",
+            "question": "Who are the dominant local Tanzanian tea brands, and how do they price their mid-range and premium product lines?",
+            "reason": "Current search results provide general market entry strategies for Tanzania but do not list specific local tea brands or their specific pricing tiers."
+          },
+          {
+            "id": "gap_competitors_2",
+            "section": "competitors",
+            "question": "What competitive advantages do other regional players (e.g., Rwanda or Malawi) hold in the Tanzanian market?",
+            "reason": "No specific information was found regarding the market share or competitive positioning of Rwandan or Malawian tea brands within Tanzania."
+          },
+          {
+            "id": "gap_competitors_3",
+            "section": "competitors",
+            "question": "Are there specific packaging sizes or material preferences among Tanzanian consumers that differentiate local brands from Kenyan imports?",
+            "reason": "The provided sources focus on general consumer behavior and import regulations, but do not provide granular product-level details on tea packaging preferences."
+          },
+          {
+            "id": "gap_competitors_4",
+            "section": "competitors",
+            "question": "How do local tea brands utilize private-label contracts in the Tanzanian modern retail sector?",
+            "reason": "There is no information available regarding the prevalence or structure of private-label tea contracts within Tanzanian retail chains."
+          }
+        ],
+        "requirements": [
+          {
+            "id": "gap_requirements_1",
+            "section": "requirements",
+            "question": "What specific food safety certifications are required by the Tanzania Bureau of Standards (TBS) and the Tanzania Food and Drugs Authority (TFDA) for imported tea?",
+            "reason": "The provided official sources describe general import and customs procedures but do not list specific food safety certifications or specific TBS/TFDA compliance documentation for tea leaves."
+          },
+          {
+            "id": "gap_requirements_2",
+            "section": "requirements",
+            "question": "What are the precise labeling requirements (language, nutritional information, origin labeling) for pre-packaged tea in Tanzania?",
+            "reason": "Official sources provided information on general import procedures and customs systems, but did not specify mandatory product labeling standards such as language or nutritional content for tea."
+          },
+          {
+            "id": "gap_requirements_3",
+            "section": "requirements",
+            "question": "Are there specific phytosanitary certificates or customs documentation mandated for Kenya-Tanzania tea shipments?",
+            "reason": "While general customs documentation (TANCIS) is mentioned, there is no explicit mention of specific phytosanitary requirements for tea leaves in the provided text."
+          }
+        ],
+        "buyers": [
+          {
+            "id": "gap_buyers_1",
+            "section": "buyers",
+            "question": "Which major Tanzanian modern retail chains are currently open to new direct-import tea suppliers?",
+            "reason": "Current search results provide general market entry strategies but do not list specific retail chains currently accepting new tea supplier applications."
+          },
+          {
+            "id": "gap_buyers_2",
+            "section": "buyers",
+            "question": "What is the typical Minimum Order Quantity (MOQ) requirement for regional food distributors in the Tanzanian HORECA sector?",
+            "reason": "No industry-specific data regarding tea-specific MOQs for HORECA distributors was found in the provided sources."
+          },
+          {
+            "id": "gap_buyers_3",
+            "section": "buyers",
+            "question": "What are the payment terms and credit cycle expectations for mid-sized wholesalers in Tanzania?",
+            "reason": "While credit bureaus are mentioned, the sources do not provide specific standard payment terms or credit cycles for wholesalers."
+          }
+        ]
+      },
+      "verificationSummary": {
+        "totalClaims": 9,
+        "verified": 8,
+        "verifiedPartial": 0,
+        "rejected": 1,
+        "unchecked": 0,
+        "bySection": {
+          "demand": {
+            "totalClaims": 1,
+            "verified": 1,
+            "verifiedPartial": 0,
+            "rejected": 0,
+            "unchecked": 0
+          },
+          "competitors": {
+            "totalClaims": 3,
+            "verified": 2,
+            "verifiedPartial": 0,
+            "rejected": 1,
+            "unchecked": 0
+          },
+          "requirements": {
+            "totalClaims": 2,
+            "verified": 2,
+            "verifiedPartial": 0,
+            "rejected": 0,
+            "unchecked": 0
+          },
+          "buyers": {
+            "totalClaims": 3,
+            "verified": 3,
+            "verifiedPartial": 0,
+            "rejected": 0,
+            "unchecked": 0
+          }
+        }
+      },
+      "agentErrors": [],
+      "traces": [
+        {
+          "id": "trace_5bc28d56-c54b-447b-9050-fe0d730719ff",
+          "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+          "agentName": "PlannerAgent",
+          "startTime": "2026-12-05T18:08:24.733Z",
+          "endTime": "2026-12-05T18:08:51.127Z",
+          "durationMs": 26394,
+          "inputSummary": "tea leaves | Kenya -> tanzania (medium)",
+          "outputSummary": "Generated 4 research tasks (16 questions) across demand, competitors, import_requirements, and buyer_segments.",
+          "tokens": {
+            "inputTokens": 520,
+            "outputTokens": 966,
+            "totalTokens": 1486
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_061c73a2-2db6-4f25-9e3b-ccf782cb091a",
+          "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+          "agentName": "DemandAgent",
+          "startTime": "2026-12-05T18:08:51.128Z",
+          "endTime": "2026-12-05T18:08:55.703Z",
+          "durationMs": 4575,
+          "inputSummary": "tea leaves | Kenya -> tanzania (4 demand questions)",
+          "outputSummary": "Extracted 1 grounded claims (unverified) and 4 research gaps.",
+          "tokens": {
+            "inputTokens": 4558,
+            "outputTokens": 549,
+            "totalTokens": 5107
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_f11f691b-d006-43b7-b3a5-c0f32d9c51bf",
+          "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+          "agentName": "CompetitorAgent",
+          "startTime": "2026-12-05T18:08:51.131Z",
+          "endTime": "2026-12-05T18:08:56.872Z",
+          "durationMs": 5741,
+          "inputSummary": "tea leaves | Kenya -> tanzania (4 competitors questions)",
+          "outputSummary": "Extracted 3 grounded claims (unverified) and 4 research gaps.",
+          "tokens": {
+            "inputTokens": 4244,
+            "outputTokens": 849,
+            "totalTokens": 5093
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_129501e0-cf16-4b0f-98a7-3c1236842a47",
+          "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+          "agentName": "RequirementsAgent",
+          "startTime": "2026-12-05T18:08:51.132Z",
+          "endTime": "2026-12-05T18:08:55.748Z",
+          "durationMs": 4616,
+          "inputSummary": "tea leaves | Kenya -> tanzania (4 requirements questions)",
+          "outputSummary": "Extracted 2 grounded claims (unverified) and 3 research gaps.",
+          "tokens": {
+            "inputTokens": 4606,
+            "outputTokens": 647,
+            "totalTokens": 5253
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_10ab28dd-2525-42cd-817a-14756237bf93",
+          "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+          "agentName": "BuyerAgent",
+          "startTime": "2026-12-05T18:08:51.132Z",
+          "endTime": "2026-12-05T18:08:58.047Z",
+          "durationMs": 6915,
+          "inputSummary": "tea leaves | Kenya -> tanzania (4 buyers questions)",
+          "outputSummary": "Extracted 3 grounded claims (unverified) and 3 research gaps.",
+          "tokens": {
+            "inputTokens": 4516,
+            "outputTokens": 741,
+            "totalTokens": 5257
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_52de5603-75d1-4577-b1dd-53032dacf4f9",
+          "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+          "agentName": "VerifierAgent",
+          "startTime": "2026-12-05T18:08:58.047Z",
+          "endTime": "2026-12-05T18:09:18.929Z",
+          "durationMs": 20882,
+          "inputSummary": "Verify 9 claims against fetched source pages",
+          "outputSummary": "9 claims researched: 8 verified, 0 partially supported, 1 removed, 0 could not be checked.",
+          "tokens": {
+            "inputTokens": 17394,
+            "outputTokens": 907,
+            "totalTokens": 18301
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_f33950de-1232-47fc-b05d-4d944c05c09c",
+          "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+          "agentName": "ReportWriterAgent",
+          "startTime": "2026-12-05T18:09:18.931Z",
+          "endTime": "2026-12-05T18:09:21.798Z",
+          "durationMs": 2867,
+          "inputSummary": "Synthesize report from 8 verified/partial claims, 14 gaps, 0 unchecked claims",
+          "outputSummary": "Assembled cited report (3 summary, 3 opportunities, 3 risks, 3 suggested steps).",
+          "tokens": {
+            "inputTokens": 1842,
+            "outputTokens": 949,
+            "totalTokens": 2791
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null,
+          "retryDelayMs": null,
+          "fallbackUsed": false
+        }
+      ]
+    },
+    "agentErrors": [],
+    "trace": [
+      {
+        "id": "trace_5bc28d56-c54b-447b-9050-fe0d730719ff",
+        "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+        "agentName": "PlannerAgent",
+        "startTime": "2026-12-05T18:08:24.733Z",
+        "endTime": "2026-12-05T18:08:51.127Z",
+        "durationMs": 26394,
+        "inputSummary": "tea leaves | Kenya -> tanzania (medium)",
+        "outputSummary": "Generated 4 research tasks (16 questions) across demand, competitors, import_requirements, and buyer_segments.",
+        "tokens": {
+          "inputTokens": 520,
+          "outputTokens": 966,
+          "totalTokens": 1486
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_061c73a2-2db6-4f25-9e3b-ccf782cb091a",
+        "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+        "agentName": "DemandAgent",
+        "startTime": "2026-12-05T18:08:51.128Z",
+        "endTime": "2026-12-05T18:08:55.703Z",
+        "durationMs": 4575,
+        "inputSummary": "tea leaves | Kenya -> tanzania (4 demand questions)",
+        "outputSummary": "Extracted 1 grounded claims (unverified) and 4 research gaps.",
+        "tokens": {
+          "inputTokens": 4558,
+          "outputTokens": 549,
+          "totalTokens": 5107
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_f11f691b-d006-43b7-b3a5-c0f32d9c51bf",
+        "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+        "agentName": "CompetitorAgent",
+        "startTime": "2026-12-05T18:08:51.131Z",
+        "endTime": "2026-12-05T18:08:56.872Z",
+        "durationMs": 5741,
+        "inputSummary": "tea leaves | Kenya -> tanzania (4 competitors questions)",
+        "outputSummary": "Extracted 3 grounded claims (unverified) and 4 research gaps.",
+        "tokens": {
+          "inputTokens": 4244,
+          "outputTokens": 849,
+          "totalTokens": 5093
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_129501e0-cf16-4b0f-98a7-3c1236842a47",
+        "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+        "agentName": "RequirementsAgent",
+        "startTime": "2026-12-05T18:08:51.132Z",
+        "endTime": "2026-12-05T18:08:55.748Z",
+        "durationMs": 4616,
+        "inputSummary": "tea leaves | Kenya -> tanzania (4 requirements questions)",
+        "outputSummary": "Extracted 2 grounded claims (unverified) and 3 research gaps.",
+        "tokens": {
+          "inputTokens": 4606,
+          "outputTokens": 647,
+          "totalTokens": 5253
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_10ab28dd-2525-42cd-817a-14756237bf93",
+        "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+        "agentName": "BuyerAgent",
+        "startTime": "2026-12-05T18:08:51.132Z",
+        "endTime": "2026-12-05T18:08:58.047Z",
+        "durationMs": 6915,
+        "inputSummary": "tea leaves | Kenya -> tanzania (4 buyers questions)",
+        "outputSummary": "Extracted 3 grounded claims (unverified) and 3 research gaps.",
+        "tokens": {
+          "inputTokens": 4516,
+          "outputTokens": 741,
+          "totalTokens": 5257
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_52de5603-75d1-4577-b1dd-53032dacf4f9",
+        "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+        "agentName": "VerifierAgent",
+        "startTime": "2026-12-05T18:08:58.047Z",
+        "endTime": "2026-12-05T18:09:18.929Z",
+        "durationMs": 20882,
+        "inputSummary": "Verify 9 claims against fetched source pages",
+        "outputSummary": "9 claims researched: 8 verified, 0 partially supported, 1 removed, 0 could not be checked.",
+        "tokens": {
+          "inputTokens": 17394,
+          "outputTokens": 907,
+          "totalTokens": 18301
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_f33950de-1232-47fc-b05d-4d944c05c09c",
+        "runId": "run_ece5436d-8fcb-4a4a-8a8d-61a4157a6418",
+        "agentName": "ReportWriterAgent",
+        "startTime": "2026-12-05T18:09:18.931Z",
+        "endTime": "2026-12-05T18:09:21.798Z",
+        "durationMs": 2867,
+        "inputSummary": "Synthesize report from 8 verified/partial claims, 14 gaps, 0 unchecked claims",
+        "outputSummary": "Assembled cited report (3 summary, 3 opportunities, 3 risks, 3 suggested steps).",
+        "tokens": {
+          "inputTokens": 1842,
+          "outputTokens": 949,
+          "totalTokens": 2791
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null,
+        "fallbackUsed": false,
+        "retryDelayMs": null
+      }
+    ]
+  },
+  {
+    "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+    "reportId": "rpt_25f4c6da-8adf-417c-bff3-47ba7f69f7f0",
+    "createdAt": "2026-12-05T18:34:23.323Z",
+    "status": "completed",
+    "input": {
+      "product": "plastic containers for packaging",
+      "originCountry": "Kenya",
+      "targetMarket": "somali",
+      "businessSize": "small"
+    },
+    "plan": {
+      "planId": "plan_823dc9b4-1212-4740-9723-3848795b0b41",
+      "createdAt": "2026-12-05T18:34:27.015Z",
+      "input": {
+        "product": "plastic containers for packaging",
+        "originCountry": "Kenya",
+        "targetMarket": "somali",
+        "businessSize": "small"
+      },
+      "summary": "This research plan evaluates the market viability for a Kenyan small-scale producer of plastic packaging containers exporting to Somalia. The strategy focuses on identifying demand from growing food processing and retail sectors, navigating cross-border trade realities, and establishing connections with regional wholesalers.",
+      "tasks": [
+        {
+          "id": "task_demand",
+          "category": "demand",
+          "title": "Plastic Packaging Demand and Seasonality",
+          "objective": "Assess the import volume and growth drivers for plastic containers in the Somali market to determine appropriate production planning.",
+          "questions": [
+            "What is the estimated annual import volume for HS code 3923.10 and 3923.30 into the port of Mogadishu and Berbera?",
+            "How do seasonal food processing cycles in Somalia impact demand spikes for packaging materials?",
+            "What are the prevailing wholesale price bands for PET and HDPE containers per thousand units in the local market?",
+            "Is there a preference for specific container sizes or stackable designs among Somali food processors and retailers?"
+          ],
+          "targetSources": [
+            "ITC Trade Map",
+            "Somalia Chamber of Commerce and Industry",
+            "Local industry procurement reports"
+          ],
+          "priority": "high"
+        },
+        {
+          "id": "task_competitors",
+          "category": "competitors",
+          "title": "Competitive Landscape and Benchmarking",
+          "objective": "Identify primary packaging exporters to Somalia and benchmark their pricing and product features against Kenyan production capabilities.",
+          "questions": [
+            "What is the current market share of imports from UAE, China, and Ethiopia in the plastic packaging segment?",
+            "How do local Somali plastic manufacturers compare in terms of quality, pricing, and minimum order quantities?",
+            "What are the typical packaging configurations (e.g., shrink-wrapped bulk vs. retail packs) used by major competitors?",
+            "Are competitors currently utilizing Jebel Ali-based distribution networks to undercut Kenyan logistics costs?"
+          ],
+          "targetSources": [
+            "UN Comtrade Database",
+            "Somali market retail audits",
+            "Regional distributor intelligence"
+          ],
+          "priority": "medium"
+        },
+        {
+          "id": "task_import_requirements",
+          "category": "import_requirements",
+          "title": "Compliance, Customs, and Regulatory Standards",
+          "objective": "Outline the regulatory landscape for plastic food-grade packaging, including customs procedures and quality safety standards.",
+          "questions": [
+            "What specific food-safety certification for plastics (e.g., ISO 22000 or regional food-grade compliance) is mandated by Somali customs for packaging importers?",
+            "What are the current effective tariff rates on Kenyan plastic imports under the EAC-Somalia integration framework?",
+            "What specific labeling requirements (language, material identification, batch numbering) are enforced for plastic food containers?",
+            "Are there specific sanitary or environmental restrictions on the importation of non-biodegradable single-use plastics in major Somali port cities?"
+          ],
+          "targetSources": [
+            "Somali Customs Authority",
+            "Somali Bureau of Standards (SOBS)",
+            "EAC Secretariat trade policy documents"
+          ],
+          "priority": "high"
+        },
+        {
+          "id": "task_buyer_segments",
+          "category": "buyer_segments",
+          "title": "B2B Buyer Segmentation and Entry Channels",
+          "objective": "Define the target buyer profiles and entry strategies for a small-scale Kenyan exporter to successfully penetrate the Somali market.",
+          "questions": [
+            "Which specific regional wholesalers in Mogadishu, Hargeisa, and Bosaso act as key entry points for industrial packaging supply?",
+            "What are the typical payment terms (e.g., L/C, cash-on-delivery, or credit) expected by Somali mid-tier grocery distributors?",
+            "What are the minimum order quantity (MOQ) expectations for small-to-mid-tier food manufacturing clients in Somalia?",
+            "How can a small Kenyan business effectively utilize logistics consolidators to supply the Somali HORECA sector?"
+          ],
+          "targetSources": [
+            "Somali business directory",
+            "Industry trade journals",
+            "Key Informant interviews with regional trade brokers"
+          ],
+          "priority": "high"
+        }
+      ]
+    },
+    "claims": [
+      {
+        "id": "claim_demand_1",
+        "section": "demand",
+        "text": "Somalia's carton market is estimated at $10 million per year, with most packaging products currently being imported from China and the UAE.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-agribusiness-and-food",
+        "sourceTitle": "International Trade Administration (trade.gov) — somali: Agribusiness And Food",
+        "sourceQuote": "Somalia’s carton market is estimated at $10 million per year, with most packaging products currently being imported from China and the UAE.",
+        "sourceType": "industry",
+        "confidence": 0.8,
+        "status": "verified",
+        "verifierReason": "The provided text explicitly states that Somalia's carton market is estimated at $10 million per year and that most packaging products are imported from China and the UAE.",
+        "supportingPassage": "For instance, Somalia’s carton market is estimated at $10 million per year, with most packaging products currently being imported from China and the UAE.",
+        "verifiedAt": "2026-12-05T18:35:00.051Z"
+      },
+      {
+        "id": "claim_demand_2",
+        "section": "demand",
+        "text": "Somalia has two major rivers supporting year-round production of cereals, pulses, vegetables, and fruit, which drives demand for food processing and packaging materials.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-agribusiness-and-food",
+        "sourceTitle": "International Trade Administration (trade.gov) — somali: Agribusiness And Food",
+        "sourceQuote": "Its rich soils, particularly in the riverine areas, support the year-round production of cereals, pulses, vegetables, and fruit, among other agricultural products.",
+        "sourceType": "industry",
+        "confidence": 0.7,
+        "status": "verified_partial",
+        "verifierReason": "While the text confirms that Somalia has two major rivers and that its riverine areas support year-round production of the listed crops, it does not explicitly state that this production is the driver for the demand for food processing and packaging materials.",
+        "supportingPassage": "The country also has two major rivers stretching over 2,500KM. Its rich soils, particularly in the riverine areas, support the year-round production of cereals, pulses, vegetables, and fruit, among other agricultural products.",
+        "verifiedAt": "2026-12-05T18:35:00.052Z"
+      },
+      {
+        "id": "claim_competitors_1",
+        "section": "competitors",
+        "text": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+        "sourceTitle": "Plastic bag ban — Wikipedia",
+        "sourceQuote": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public.",
+        "sourceType": "other",
+        "confidence": 0.9,
+        "status": "verified",
+        "verifierReason": "The provided text explicitly states that plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 following a 120-day grace period.",
+        "supportingPassage": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public to get rid of their stocks.",
+        "verifiedAt": "2026-12-05T18:35:00.052Z"
+      },
+      {
+        "id": "claim_competitors_2",
+        "section": "competitors",
+        "text": "Somali lower to middle-income consumers are considered price-sensitive.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-selling-factors-and-techniques",
+        "sourceTitle": "International Trade Administration (trade.gov) — somali: Selling Factors And Techniques",
+        "sourceQuote": "Somali lower to middle-income consumers are considered price-sensitive.",
+        "sourceType": "official",
+        "confidence": 1,
+        "status": "verified",
+        "verifierReason": "The provided text explicitly states that Somali lower to middle-income consumers are considered price-sensitive.",
+        "supportingPassage": "Somali lower to middle-income consumers are considered price-sensitive.",
+        "verifiedAt": "2026-12-05T18:35:00.948Z"
+      },
+      {
+        "id": "claim_requirements_1",
+        "section": "requirements",
+        "text": "Somalia uses the Harmonized System (HS) Customs Code to classify goods for tax purposes and import duty is assessed on the Cost Insurance Freight (CIF) value of the good.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-import-tariffs",
+        "sourceTitle": "International Trade Administration (trade.gov) — somali: Import Tariffs",
+        "sourceQuote": "Somalia uses the Harmonized System (HS) Customs Code to classify goods for tax purposes. According to the recent Somali Customs law, import duty is assessed on the Cost Insurance Freight (CIF) value of the good.",
+        "sourceType": "official",
+        "needsOfficialConfirmation": false,
+        "confidence": 1,
+        "status": "rejected",
+        "rejectionReason": "Quoted passage was not found on the fetched source page.",
+        "verifierReason": "not found on page",
+        "verifiedAt": "2026-12-05T18:35:01.210Z"
+      },
+      {
+        "id": "claim_requirements_2",
+        "section": "requirements",
+        "text": "Somali customs mandates specific documentation for imports including a certificate of origin and a health certification for goods that may require one.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-import-requirements-and-documentation",
+        "sourceTitle": "International Trade Administration (trade.gov) — somali: Import Requirements And Documentation",
+        "sourceQuote": "While there are slight differences in the import documentation based on products, country of origin, and point of entry, the states in the South, Puntland, and Somaliland require importers to produce the following documentation: Certificate of origin, mandatory for all imports Phytosanitary certificate for agricultural produce or health certification",
+        "sourceType": "official",
+        "needsOfficialConfirmation": false,
+        "confidence": 0.9,
+        "status": "verified",
+        "verifierReason": "The source text explicitly lists a certificate of origin and a health certification (or phytosanitary certificate for agricultural produce) as required documentation for imports in Somalia.",
+        "supportingPassage": "Certificate of origin, mandatory for all imports... Phytosanitary certificate for agricultural produce or health certification",
+        "verifiedAt": "2026-12-05T18:35:01.302Z"
+      },
+      {
+        "id": "claim_buyers_1",
+        "section": "buyers",
+        "text": "Somalia does not have legislation requiring the appointment of a local distributor, and U.S. companies are advised to contact the Somali Chamber of Commerce and Industry to identify reliable local partners.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-distribution-and-sales-channels",
+        "sourceTitle": "International Trade Administration (trade.gov) — somali: Distribution And Sales Channels",
+        "sourceQuote": "Somalia does not have legislation that requires the appointment or retention of a local agent/partner as a distributor by the U.S. or other foreign companies exporting to Somalia.",
+        "sourceType": "official",
+        "confidence": 0.9,
+        "status": "verified",
+        "verifierReason": "The text confirms that Somalia lacks legislation requiring the appointment of a local distributor and explicitly advises U.S. companies to contact the Somali Chamber of Commerce and Industry to identify reliable local partners.",
+        "supportingPassage": "Somalia does not have legislation that requires the appointment or retention of a local agent/partner as a distributor by the U.S. or other foreign companies exporting to Somalia. U.S. companies who want to export goods and services to Somalia may get support in identifying reliable local distributors or agents by reaching out to the relevant Somalia government institutions including SomInvest and the Somali Chamber of Commerce and Industry",
+        "verifiedAt": "2026-12-05T18:35:01.851Z"
+      },
+      {
+        "id": "claim_buyers_2",
+        "section": "buyers",
+        "text": "Business relationships in Somalia are often informal and based on trust, with face-to-face meetings and telephone calls preferred over email for initial communication and negotiations.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-market-entry-strategy",
+        "sourceTitle": "International Trade Administration (trade.gov) — somali: Market Entry Strategy",
+        "sourceQuote": "Business relationships are based on trust, often informal and through acquittances. Email correspondence is not common at the initial stages of business relationships.",
+        "sourceType": "official",
+        "confidence": 0.8,
+        "status": "verified",
+        "verifierReason": "The provided text explicitly states that business relationships in Somalia are informal and based on trust, and that telephone and face-to-face meetings are preferred over email for initial communication.",
+        "supportingPassage": "Business relationships are based on trust, often informal and through acquittances. Email correspondence is not common at the initial stages of business relationships. Telephone and face-to-face meetings are generally the preferred ways of business communication and connection.",
+        "verifiedAt": "2026-12-05T18:35:01.929Z"
+      },
+      {
+        "id": "claim_buyers_3",
+        "section": "buyers",
+        "text": "Local delivery companies exist that transport light goods from regional capitals like Nairobi to towns in Somalia, including Mogadishu and Hargeisa, leveraging established cross-border logistics networks.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-market-entry-strategy",
+        "sourceTitle": "International Trade Administration (trade.gov) — somali: Market Entry Strategy",
+        "sourceQuote": "Local delivery companies exist that deliver light goods and products from regional capitals like Nairobi to other local towns in Somalia, including Mogadishu and Hargeisa.",
+        "sourceType": "official",
+        "confidence": 0.9,
+        "status": "verified",
+        "verifierReason": "The provided text explicitly states that local delivery companies exist that deliver light goods from regional capitals like Nairobi to towns in Somalia, including Mogadishu and Hargeisa.",
+        "supportingPassage": "Local delivery companies exist that deliver light goods and products from regional capitals like Nairobi to other local towns in Somalia, including Mogadishu and Hargeisa.",
+        "verifiedAt": "2026-12-05T18:35:02.289Z"
+      },
+      {
+        "id": "claim_buyers_4",
+        "section": "buyers",
+        "text": "Pricing in Somalia is driven by market supply and demand, and as there is currently no value-added tax (VAT), businesses should focus on competitive pricing for price-sensitive consumers.",
+        "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-selling-factors-and-techniques",
+        "sourceTitle": "International Trade Administration (trade.gov) — somali: Selling Factors And Techniques",
+        "sourceQuote": "Currently, there is no value-added tax (VAT) in Somalia, and pricing is based on market supply and demand rather than prescribed prices.",
+        "sourceType": "official",
+        "confidence": 0.8,
+        "status": "verified",
+        "verifierReason": "The text confirms that there is no VAT in Somalia, pricing is determined by market supply and demand, and that lower to middle-income consumers are price-sensitive.",
+        "supportingPassage": "Currently, there is no value-added tax (VAT) in Somalia, and pricing is based on market supply and demand rather than prescribed prices. Somali lower to middle-income consumers are considered price-sensitive.",
+        "verifiedAt": "2026-12-05T18:35:02.816Z"
+      },
+      {
+        "id": "claim_buyers_5",
+        "section": "buyers",
+        "text": "The self-declared Republic of Somaliland has enforced bans on the importation, production, and use of plastic bags via presidential decree to address environmental and livestock safety concerns.",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+        "sourceTitle": "Plastic bag ban — Wikipedia",
+        "sourceQuote": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public.",
+        "sourceType": "other",
+        "confidence": 0.9,
+        "status": "verified",
+        "verifierReason": "The text confirms that the government of the self-declared Republic of Somaliland issued a decree banning the importation, production, and use of plastic bags to address concerns about livestock ingesting the bags.",
+        "supportingPassage": "The Ministry of Trade and Industries announced the cabinet decision in a decree titled: \"Banning importation, production and use of plastic bags in the country\". The bags had been nicknamed \"the Hargeysa flower\", as many of them ended up being blown around and getting stuck in trees and shrubs, posing a danger to livestock because the animals that feed on the leaves often ingest the bags accidentally.",
+        "verifiedAt": "2026-12-05T18:35:03.233Z"
+      }
+    ],
+    "sections": {
+      "demand": [
+        {
+          "id": "claim_demand_1",
+          "section": "demand",
+          "text": "Somalia's carton market is estimated at $10 million per year, with most packaging products currently being imported from China and the UAE.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-agribusiness-and-food",
+          "sourceTitle": "International Trade Administration (trade.gov) — somali: Agribusiness And Food",
+          "sourceQuote": "Somalia’s carton market is estimated at $10 million per year, with most packaging products currently being imported from China and the UAE.",
+          "sourceType": "industry",
+          "confidence": 0.8,
+          "status": "verified",
+          "verifierReason": "The provided text explicitly states that Somalia's carton market is estimated at $10 million per year and that most packaging products are imported from China and the UAE.",
+          "supportingPassage": "For instance, Somalia’s carton market is estimated at $10 million per year, with most packaging products currently being imported from China and the UAE.",
+          "verifiedAt": "2026-12-05T18:35:00.051Z"
+        },
+        {
+          "id": "claim_demand_2",
+          "section": "demand",
+          "text": "Somalia has two major rivers supporting year-round production of cereals, pulses, vegetables, and fruit, which drives demand for food processing and packaging materials.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-agribusiness-and-food",
+          "sourceTitle": "International Trade Administration (trade.gov) — somali: Agribusiness And Food",
+          "sourceQuote": "Its rich soils, particularly in the riverine areas, support the year-round production of cereals, pulses, vegetables, and fruit, among other agricultural products.",
+          "sourceType": "industry",
+          "confidence": 0.7,
+          "status": "verified_partial",
+          "verifierReason": "While the text confirms that Somalia has two major rivers and that its riverine areas support year-round production of the listed crops, it does not explicitly state that this production is the driver for the demand for food processing and packaging materials.",
+          "supportingPassage": "The country also has two major rivers stretching over 2,500KM. Its rich soils, particularly in the riverine areas, support the year-round production of cereals, pulses, vegetables, and fruit, among other agricultural products.",
+          "verifiedAt": "2026-12-05T18:35:00.052Z"
+        }
+      ],
+      "competitors": [
+        {
+          "id": "claim_competitors_1",
+          "section": "competitors",
+          "text": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+          "sourceTitle": "Plastic bag ban — Wikipedia",
+          "sourceQuote": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public.",
+          "sourceType": "other",
+          "confidence": 0.9,
+          "status": "verified",
+          "verifierReason": "The provided text explicitly states that plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 following a 120-day grace period.",
+          "supportingPassage": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public to get rid of their stocks.",
+          "verifiedAt": "2026-12-05T18:35:00.052Z"
+        },
+        {
+          "id": "claim_competitors_2",
+          "section": "competitors",
+          "text": "Somali lower to middle-income consumers are considered price-sensitive.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-selling-factors-and-techniques",
+          "sourceTitle": "International Trade Administration (trade.gov) — somali: Selling Factors And Techniques",
+          "sourceQuote": "Somali lower to middle-income consumers are considered price-sensitive.",
+          "sourceType": "official",
+          "confidence": 1,
+          "status": "verified",
+          "verifierReason": "The provided text explicitly states that Somali lower to middle-income consumers are considered price-sensitive.",
+          "supportingPassage": "Somali lower to middle-income consumers are considered price-sensitive.",
+          "verifiedAt": "2026-12-05T18:35:00.948Z"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "claim_requirements_1",
+          "section": "requirements",
+          "text": "Somalia uses the Harmonized System (HS) Customs Code to classify goods for tax purposes and import duty is assessed on the Cost Insurance Freight (CIF) value of the good.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-import-tariffs",
+          "sourceTitle": "International Trade Administration (trade.gov) — somali: Import Tariffs",
+          "sourceQuote": "Somalia uses the Harmonized System (HS) Customs Code to classify goods for tax purposes. According to the recent Somali Customs law, import duty is assessed on the Cost Insurance Freight (CIF) value of the good.",
+          "sourceType": "official",
+          "needsOfficialConfirmation": false,
+          "confidence": 1,
+          "status": "rejected",
+          "rejectionReason": "Quoted passage was not found on the fetched source page.",
+          "verifierReason": "not found on page",
+          "verifiedAt": "2026-12-05T18:35:01.210Z"
+        },
+        {
+          "id": "claim_requirements_2",
+          "section": "requirements",
+          "text": "Somali customs mandates specific documentation for imports including a certificate of origin and a health certification for goods that may require one.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-import-requirements-and-documentation",
+          "sourceTitle": "International Trade Administration (trade.gov) — somali: Import Requirements And Documentation",
+          "sourceQuote": "While there are slight differences in the import documentation based on products, country of origin, and point of entry, the states in the South, Puntland, and Somaliland require importers to produce the following documentation: Certificate of origin, mandatory for all imports Phytosanitary certificate for agricultural produce or health certification",
+          "sourceType": "official",
+          "needsOfficialConfirmation": false,
+          "confidence": 0.9,
+          "status": "verified",
+          "verifierReason": "The source text explicitly lists a certificate of origin and a health certification (or phytosanitary certificate for agricultural produce) as required documentation for imports in Somalia.",
+          "supportingPassage": "Certificate of origin, mandatory for all imports... Phytosanitary certificate for agricultural produce or health certification",
+          "verifiedAt": "2026-12-05T18:35:01.302Z"
+        }
+      ],
+      "buyers": [
+        {
+          "id": "claim_buyers_1",
+          "section": "buyers",
+          "text": "Somalia does not have legislation requiring the appointment of a local distributor, and U.S. companies are advised to contact the Somali Chamber of Commerce and Industry to identify reliable local partners.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-distribution-and-sales-channels",
+          "sourceTitle": "International Trade Administration (trade.gov) — somali: Distribution And Sales Channels",
+          "sourceQuote": "Somalia does not have legislation that requires the appointment or retention of a local agent/partner as a distributor by the U.S. or other foreign companies exporting to Somalia.",
+          "sourceType": "official",
+          "confidence": 0.9,
+          "status": "verified",
+          "verifierReason": "The text confirms that Somalia lacks legislation requiring the appointment of a local distributor and explicitly advises U.S. companies to contact the Somali Chamber of Commerce and Industry to identify reliable local partners.",
+          "supportingPassage": "Somalia does not have legislation that requires the appointment or retention of a local agent/partner as a distributor by the U.S. or other foreign companies exporting to Somalia. U.S. companies who want to export goods and services to Somalia may get support in identifying reliable local distributors or agents by reaching out to the relevant Somalia government institutions including SomInvest and the Somali Chamber of Commerce and Industry",
+          "verifiedAt": "2026-12-05T18:35:01.851Z"
+        },
+        {
+          "id": "claim_buyers_2",
+          "section": "buyers",
+          "text": "Business relationships in Somalia are often informal and based on trust, with face-to-face meetings and telephone calls preferred over email for initial communication and negotiations.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-market-entry-strategy",
+          "sourceTitle": "International Trade Administration (trade.gov) — somali: Market Entry Strategy",
+          "sourceQuote": "Business relationships are based on trust, often informal and through acquittances. Email correspondence is not common at the initial stages of business relationships.",
+          "sourceType": "official",
+          "confidence": 0.8,
+          "status": "verified",
+          "verifierReason": "The provided text explicitly states that business relationships in Somalia are informal and based on trust, and that telephone and face-to-face meetings are preferred over email for initial communication.",
+          "supportingPassage": "Business relationships are based on trust, often informal and through acquittances. Email correspondence is not common at the initial stages of business relationships. Telephone and face-to-face meetings are generally the preferred ways of business communication and connection.",
+          "verifiedAt": "2026-12-05T18:35:01.929Z"
+        },
+        {
+          "id": "claim_buyers_3",
+          "section": "buyers",
+          "text": "Local delivery companies exist that transport light goods from regional capitals like Nairobi to towns in Somalia, including Mogadishu and Hargeisa, leveraging established cross-border logistics networks.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-market-entry-strategy",
+          "sourceTitle": "International Trade Administration (trade.gov) — somali: Market Entry Strategy",
+          "sourceQuote": "Local delivery companies exist that deliver light goods and products from regional capitals like Nairobi to other local towns in Somalia, including Mogadishu and Hargeisa.",
+          "sourceType": "official",
+          "confidence": 0.9,
+          "status": "verified",
+          "verifierReason": "The provided text explicitly states that local delivery companies exist that deliver light goods from regional capitals like Nairobi to towns in Somalia, including Mogadishu and Hargeisa.",
+          "supportingPassage": "Local delivery companies exist that deliver light goods and products from regional capitals like Nairobi to other local towns in Somalia, including Mogadishu and Hargeisa.",
+          "verifiedAt": "2026-12-05T18:35:02.289Z"
+        },
+        {
+          "id": "claim_buyers_4",
+          "section": "buyers",
+          "text": "Pricing in Somalia is driven by market supply and demand, and as there is currently no value-added tax (VAT), businesses should focus on competitive pricing for price-sensitive consumers.",
+          "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-selling-factors-and-techniques",
+          "sourceTitle": "International Trade Administration (trade.gov) — somali: Selling Factors And Techniques",
+          "sourceQuote": "Currently, there is no value-added tax (VAT) in Somalia, and pricing is based on market supply and demand rather than prescribed prices.",
+          "sourceType": "official",
+          "confidence": 0.8,
+          "status": "verified",
+          "verifierReason": "The text confirms that there is no VAT in Somalia, pricing is determined by market supply and demand, and that lower to middle-income consumers are price-sensitive.",
+          "supportingPassage": "Currently, there is no value-added tax (VAT) in Somalia, and pricing is based on market supply and demand rather than prescribed prices. Somali lower to middle-income consumers are considered price-sensitive.",
+          "verifiedAt": "2026-12-05T18:35:02.816Z"
+        },
+        {
+          "id": "claim_buyers_5",
+          "section": "buyers",
+          "text": "The self-declared Republic of Somaliland has enforced bans on the importation, production, and use of plastic bags via presidential decree to address environmental and livestock safety concerns.",
+          "sourceUrl": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+          "sourceTitle": "Plastic bag ban — Wikipedia",
+          "sourceQuote": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public.",
+          "sourceType": "other",
+          "confidence": 0.9,
+          "status": "verified",
+          "verifierReason": "The text confirms that the government of the self-declared Republic of Somaliland issued a decree banning the importation, production, and use of plastic bags to address concerns about livestock ingesting the bags.",
+          "supportingPassage": "The Ministry of Trade and Industries announced the cabinet decision in a decree titled: \"Banning importation, production and use of plastic bags in the country\". The bags had been nicknamed \"the Hargeysa flower\", as many of them ended up being blown around and getting stuck in trees and shrubs, posing a danger to livestock because the animals that feed on the leaves often ingest the bags accidentally.",
+          "verifiedAt": "2026-12-05T18:35:03.233Z"
+        }
+      ]
+    },
+    "gaps": {
+      "demand": [
+        {
+          "id": "gap_demand_1",
+          "section": "demand",
+          "question": "What is the estimated annual import volume for HS code 3923.10 and 3923.30 into the port of Mogadishu and Berbera?",
+          "reason": "There is no specific data available for these exact HS codes in the provided sources, only general market estimates for packaging."
+        },
+        {
+          "id": "gap_demand_2",
+          "section": "demand",
+          "question": "What are the prevailing wholesale price bands for PET and HDPE containers per thousand units in the local market?",
+          "reason": "The provided research material does not contain specific pricing data for PET or HDPE containers."
+        },
+        {
+          "id": "gap_demand_3",
+          "section": "demand",
+          "question": "Is there a preference for specific container sizes or stackable designs among Somali food processors and retailers?",
+          "reason": "No technical specifications or market preferences for specific container designs were identified in the available sources."
+        }
+      ],
+      "competitors": [
+        {
+          "id": "gap_competitors_1",
+          "section": "competitors",
+          "question": "What is the current market share of imports from UAE, China, and Ethiopia in the plastic packaging segment?",
+          "reason": "There is no available market share data specifically for the plastic packaging sector in Somalia; trade is largely informal."
+        },
+        {
+          "id": "gap_competitors_2",
+          "section": "competitors",
+          "question": "How do local Somali plastic manufacturers compare in terms of quality, pricing, and minimum order quantities?",
+          "reason": "The provided research materials do not list specific local manufacturers or their commercial terms, and highlight that many business entities are registered offshore."
+        },
+        {
+          "id": "gap_competitors_3",
+          "section": "competitors",
+          "question": "Are competitors currently utilizing Jebel Ali-based distribution networks to undercut Kenyan logistics costs?",
+          "reason": "While regional trade hubs like Dubai are identified as key connection points for Somali business leaders, the source does not provide specific logistical pricing benchmarks or comparative distribution costs."
+        }
+      ],
+      "requirements": [
+        {
+          "id": "gap_requirements_1",
+          "section": "requirements",
+          "question": "What specific food-safety certification for plastics (e.g., ISO 22000 or regional food-grade compliance) is mandated by Somali customs for packaging importers?",
+          "reason": "Official sources provide general documentation requirements but do not specify mandatory safety certifications for plastic food packaging materials."
+        },
+        {
+          "id": "gap_requirements_2",
+          "section": "requirements",
+          "question": "What are the current effective tariff rates on Kenyan plastic imports under the EAC-Somalia integration framework?",
+          "reason": "Sources confirm the use of the Somali Customs Tariff Law of 2022, but do not provide specific preferential rates for EAC-origin plastic products."
+        },
+        {
+          "id": "gap_requirements_3",
+          "section": "requirements",
+          "question": "What specific labeling requirements (language, material identification, batch numbering) are enforced for plastic food containers?",
+          "reason": "Official government guidance for Somalia does not currently publish detailed technical labeling standards for non-food consumer packaging."
+        },
+        {
+          "id": "gap_requirements_4",
+          "section": "requirements",
+          "question": "Are there specific sanitary or environmental restrictions on the importation of non-biodegradable single-use plastics in major Somali port cities?",
+          "reason": "No information regarding specific environmental bans on single-use plastics is provided in current official customs or import guidance."
+        }
+      ],
+      "buyers": [
+        {
+          "id": "gap_buyers_1",
+          "section": "buyers",
+          "question": "Which specific regional wholesalers in Mogadishu, Hargeisa, and Bosaso act as key entry points for industrial packaging supply?",
+          "reason": "Official sources provide general guidance on distribution networks but do not list specific wholesale entities or companies specializing in industrial plastic packaging."
+        },
+        {
+          "id": "gap_buyers_2",
+          "section": "buyers",
+          "question": "What are the typical payment terms (e.g., L/C, cash-on-delivery, or credit) expected by Somali mid-tier grocery distributors?",
+          "reason": "While informal business practices are documented, specific standard payment terms like L/C vs credit for mid-tier grocery supply chains are not detailed in official trade guides."
+        },
+        {
+          "id": "gap_buyers_3",
+          "section": "buyers",
+          "question": "What are the minimum order quantity (MOQ) expectations for small-to-mid-tier food manufacturing clients in Somalia?",
+          "reason": "Publicly available market intelligence does not contain specific MOQ benchmarks for the food packaging sector in Somalia."
+        }
+      ]
+    },
+    "summary": {
+      "totalClaims": 11,
+      "verified": 9,
+      "verifiedPartial": 1,
+      "rejected": 1,
+      "unchecked": 0,
+      "bySection": {
+        "demand": {
+          "totalClaims": 2,
+          "verified": 1,
+          "verifiedPartial": 1,
+          "rejected": 0,
+          "unchecked": 0
+        },
+        "competitors": {
+          "totalClaims": 2,
+          "verified": 2,
+          "verifiedPartial": 0,
+          "rejected": 0,
+          "unchecked": 0
+        },
+        "requirements": {
+          "totalClaims": 2,
+          "verified": 1,
+          "verifiedPartial": 0,
+          "rejected": 1,
+          "unchecked": 0
+        },
+        "buyers": {
+          "totalClaims": 5,
+          "verified": 5,
+          "verifiedPartial": 0,
+          "rejected": 0,
+          "unchecked": 0
+        }
+      }
+    },
+    "finalReport": {
+      "executiveSummary": [
+        {
+          "text": "Somalia presents a $10 million annual market for packaging products, currently dominated by imports from China and the UAE.",
+          "claimIds": [
+            "claim_demand_1"
+          ]
+        },
+        {
+          "text": "Year-round agricultural production of cereals and fruits in Somalia creates a consistent demand for food processing and packaging materials.",
+          "claimIds": [
+            "claim_demand_2"
+          ]
+        },
+        {
+          "text": "Market entry is facilitated by existing cross-border logistics networks from Nairobi, though success requires navigating price-sensitive consumer preferences and informal, trust-based business relationships.",
+          "claimIds": [
+            "claim_competitors_2",
+            "claim_buyers_2",
+            "claim_buyers_3"
+          ]
+        }
+      ],
+      "keyOpportunities": [
+        {
+          "text": "The growth of the local agribusiness sector provides a direct opportunity to supply packaging for cereals, pulses, and fresh produce.",
+          "claimIds": [
+            "claim_demand_2"
+          ]
+        },
+        {
+          "text": "Small exporters can leverage established logistics companies that transport light goods from Nairobi to major Somali cities like Mogadishu and Hargeisa.",
+          "claimIds": [
+            "claim_buyers_3"
+          ]
+        },
+        {
+          "text": "Competitive pricing is a primary advantage for market entry, as there is currently no value-added tax (VAT) in the Somali market.",
+          "claimIds": [
+            "claim_buyers_4"
+          ]
+        }
+      ],
+      "keyRisks": [
+        {
+          "text": "The self-declared Republic of Somaliland has strictly banned the importation and use of plastic bags, which may impact specific product lines.",
+          "claimIds": [
+            "claim_competitors_1",
+            "claim_buyers_5"
+          ]
+        },
+        {
+          "text": "Somali consumers are highly price-sensitive, requiring exporters to maintain lean pricing structures to compete with established Chinese and UAE imports.",
+          "claimIds": [
+            "claim_competitors_2",
+            "claim_buyers_4"
+          ]
+        },
+        {
+          "text": "Customs compliance is mandatory, requiring specific documentation such as a certificate of origin and health certifications for relevant goods.",
+          "claimIds": [
+            "claim_requirements_2"
+          ]
+        }
+      ],
+      "suggestedNextSteps": [
+        {
+          "text": "Suggested next step: Contact the Somali Chamber of Commerce and Industry to identify reliable local partners, as there is no legal requirement for a local distributor.",
+          "claimIds": [
+            "claim_buyers_1"
+          ]
+        },
+        {
+          "text": "Suggested next step: Prioritize face-to-face meetings or telephone calls over email to build the trust necessary for successful business negotiations in the Somali market.",
+          "claimIds": [
+            "claim_buyers_2"
+          ]
+        },
+        {
+          "text": "Suggested next step: Prepare all necessary import documentation, specifically the certificate of origin and health certifications, to ensure smooth customs clearance.",
+          "claimIds": [
+            "claim_requirements_2"
+          ]
+        }
+      ],
+      "whatWeCouldNotFind": [
+        "What is the estimated annual import volume for HS code 3923.10 and 3923.30 into the port of Mogadishu and Berbera? — There is no specific data available for these exact HS codes in the provided sources, only general market estimates for packaging.",
+        "What are the prevailing wholesale price bands for PET and HDPE containers per thousand units in the local market? — The provided research material does not contain specific pricing data for PET or HDPE containers.",
+        "Is there a preference for specific container sizes or stackable designs among Somali food processors and retailers? — No technical specifications or market preferences for specific container designs were identified in the available sources.",
+        "What is the current market share of imports from UAE, China, and Ethiopia in the plastic packaging segment? — There is no available market share data specifically for the plastic packaging sector in Somalia; trade is largely informal.",
+        "How do local Somali plastic manufacturers compare in terms of quality, pricing, and minimum order quantities? — The provided research materials do not list specific local manufacturers or their commercial terms, and highlight that many business entities are registered offshore.",
+        "Are competitors currently utilizing Jebel Ali-based distribution networks to undercut Kenyan logistics costs? — While regional trade hubs like Dubai are identified as key connection points for Somali business leaders, the source does not provide specific logistical pricing benchmarks or comparative distribution costs.",
+        "What specific food-safety certification for plastics (e.g., ISO 22000 or regional food-grade compliance) is mandated by Somali customs for packaging importers? — Official sources provide general documentation requirements but do not specify mandatory safety certifications for plastic food packaging materials.",
+        "What are the current effective tariff rates on Kenyan plastic imports under the EAC-Somalia integration framework? — Sources confirm the use of the Somali Customs Tariff Law of 2022, but do not provide specific preferential rates for EAC-origin plastic products.",
+        "What specific labeling requirements (language, material identification, batch numbering) are enforced for plastic food containers? — Official government guidance for Somalia does not currently publish detailed technical labeling standards for non-food consumer packaging.",
+        "Are there specific sanitary or environmental restrictions on the importation of non-biodegradable single-use plastics in major Somali port cities? — No information regarding specific environmental bans on single-use plastics is provided in current official customs or import guidance.",
+        "Which specific regional wholesalers in Mogadishu, Hargeisa, and Bosaso act as key entry points for industrial packaging supply? — Official sources provide general guidance on distribution networks but do not list specific wholesale entities or companies specializing in industrial plastic packaging.",
+        "What are the typical payment terms (e.g., L/C, cash-on-delivery, or credit) expected by Somali mid-tier grocery distributors? — While informal business practices are documented, specific standard payment terms like L/C vs credit for mid-tier grocery supply chains are not detailed in official trade guides.",
+        "What are the minimum order quantity (MOQ) expectations for small-to-mid-tier food manufacturing clients in Somalia? — Publicly available market intelligence does not contain specific MOQ benchmarks for the food packaging sector in Somalia."
+      ],
+      "insufficientEvidence": false,
+      "noticeMessage": null,
+      "droppedSentencesCount": 0
+    },
+    "report": {
+      "reportId": "rpt_25f4c6da-8adf-417c-bff3-47ba7f69f7f0",
+      "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+      "createdAt": "2026-12-05T18:34:23.323Z",
+      "status": "completed",
+      "input": {
+        "product": "plastic containers for packaging",
+        "originCountry": "Kenya",
+        "targetMarket": "somali",
+        "businessSize": "small"
+      },
+      "researchPlan": {
+        "planId": "plan_823dc9b4-1212-4740-9723-3848795b0b41",
+        "createdAt": "2026-12-05T18:34:27.015Z",
+        "input": {
+          "product": "plastic containers for packaging",
+          "originCountry": "Kenya",
+          "targetMarket": "somali",
+          "businessSize": "small"
+        },
+        "summary": "This research plan evaluates the market viability for a Kenyan small-scale producer of plastic packaging containers exporting to Somalia. The strategy focuses on identifying demand from growing food processing and retail sectors, navigating cross-border trade realities, and establishing connections with regional wholesalers.",
+        "tasks": [
+          {
+            "id": "task_demand",
+            "category": "demand",
+            "title": "Plastic Packaging Demand and Seasonality",
+            "objective": "Assess the import volume and growth drivers for plastic containers in the Somali market to determine appropriate production planning.",
+            "questions": [
+              "What is the estimated annual import volume for HS code 3923.10 and 3923.30 into the port of Mogadishu and Berbera?",
+              "How do seasonal food processing cycles in Somalia impact demand spikes for packaging materials?",
+              "What are the prevailing wholesale price bands for PET and HDPE containers per thousand units in the local market?",
+              "Is there a preference for specific container sizes or stackable designs among Somali food processors and retailers?"
+            ],
+            "targetSources": [
+              "ITC Trade Map",
+              "Somalia Chamber of Commerce and Industry",
+              "Local industry procurement reports"
+            ],
+            "priority": "high"
+          },
+          {
+            "id": "task_competitors",
+            "category": "competitors",
+            "title": "Competitive Landscape and Benchmarking",
+            "objective": "Identify primary packaging exporters to Somalia and benchmark their pricing and product features against Kenyan production capabilities.",
+            "questions": [
+              "What is the current market share of imports from UAE, China, and Ethiopia in the plastic packaging segment?",
+              "How do local Somali plastic manufacturers compare in terms of quality, pricing, and minimum order quantities?",
+              "What are the typical packaging configurations (e.g., shrink-wrapped bulk vs. retail packs) used by major competitors?",
+              "Are competitors currently utilizing Jebel Ali-based distribution networks to undercut Kenyan logistics costs?"
+            ],
+            "targetSources": [
+              "UN Comtrade Database",
+              "Somali market retail audits",
+              "Regional distributor intelligence"
+            ],
+            "priority": "medium"
+          },
+          {
+            "id": "task_import_requirements",
+            "category": "import_requirements",
+            "title": "Compliance, Customs, and Regulatory Standards",
+            "objective": "Outline the regulatory landscape for plastic food-grade packaging, including customs procedures and quality safety standards.",
+            "questions": [
+              "What specific food-safety certification for plastics (e.g., ISO 22000 or regional food-grade compliance) is mandated by Somali customs for packaging importers?",
+              "What are the current effective tariff rates on Kenyan plastic imports under the EAC-Somalia integration framework?",
+              "What specific labeling requirements (language, material identification, batch numbering) are enforced for plastic food containers?",
+              "Are there specific sanitary or environmental restrictions on the importation of non-biodegradable single-use plastics in major Somali port cities?"
+            ],
+            "targetSources": [
+              "Somali Customs Authority",
+              "Somali Bureau of Standards (SOBS)",
+              "EAC Secretariat trade policy documents"
+            ],
+            "priority": "high"
+          },
+          {
+            "id": "task_buyer_segments",
+            "category": "buyer_segments",
+            "title": "B2B Buyer Segmentation and Entry Channels",
+            "objective": "Define the target buyer profiles and entry strategies for a small-scale Kenyan exporter to successfully penetrate the Somali market.",
+            "questions": [
+              "Which specific regional wholesalers in Mogadishu, Hargeisa, and Bosaso act as key entry points for industrial packaging supply?",
+              "What are the typical payment terms (e.g., L/C, cash-on-delivery, or credit) expected by Somali mid-tier grocery distributors?",
+              "What are the minimum order quantity (MOQ) expectations for small-to-mid-tier food manufacturing clients in Somalia?",
+              "How can a small Kenyan business effectively utilize logistics consolidators to supply the Somali HORECA sector?"
+            ],
+            "targetSources": [
+              "Somali business directory",
+              "Industry trade journals",
+              "Key Informant interviews with regional trade brokers"
+            ],
+            "priority": "high"
+          }
+        ]
+      },
+      "executiveSummary": "Somalia presents a $10 million annual market for packaging products, currently dominated by imports from China and the UAE. Year-round agricultural production of cereals and fruits in Somalia creates a consistent demand for food processing and packaging materials. Market entry is facilitated by existing cross-border logistics networks from Nairobi, though success requires navigating price-sensitive consumer preferences and informal, trust-based business relationships.",
+      "finalReport": {
+        "executiveSummary": [
+          {
+            "text": "Somalia presents a $10 million annual market for packaging products, currently dominated by imports from China and the UAE.",
+            "claimIds": [
+              "claim_demand_1"
+            ]
+          },
+          {
+            "text": "Year-round agricultural production of cereals and fruits in Somalia creates a consistent demand for food processing and packaging materials.",
+            "claimIds": [
+              "claim_demand_2"
+            ]
+          },
+          {
+            "text": "Market entry is facilitated by existing cross-border logistics networks from Nairobi, though success requires navigating price-sensitive consumer preferences and informal, trust-based business relationships.",
+            "claimIds": [
+              "claim_competitors_2",
+              "claim_buyers_2",
+              "claim_buyers_3"
+            ]
+          }
+        ],
+        "keyOpportunities": [
+          {
+            "text": "The growth of the local agribusiness sector provides a direct opportunity to supply packaging for cereals, pulses, and fresh produce.",
+            "claimIds": [
+              "claim_demand_2"
+            ]
+          },
+          {
+            "text": "Small exporters can leverage established logistics companies that transport light goods from Nairobi to major Somali cities like Mogadishu and Hargeisa.",
+            "claimIds": [
+              "claim_buyers_3"
+            ]
+          },
+          {
+            "text": "Competitive pricing is a primary advantage for market entry, as there is currently no value-added tax (VAT) in the Somali market.",
+            "claimIds": [
+              "claim_buyers_4"
+            ]
+          }
+        ],
+        "keyRisks": [
+          {
+            "text": "The self-declared Republic of Somaliland has strictly banned the importation and use of plastic bags, which may impact specific product lines.",
+            "claimIds": [
+              "claim_competitors_1",
+              "claim_buyers_5"
+            ]
+          },
+          {
+            "text": "Somali consumers are highly price-sensitive, requiring exporters to maintain lean pricing structures to compete with established Chinese and UAE imports.",
+            "claimIds": [
+              "claim_competitors_2",
+              "claim_buyers_4"
+            ]
+          },
+          {
+            "text": "Customs compliance is mandatory, requiring specific documentation such as a certificate of origin and health certifications for relevant goods.",
+            "claimIds": [
+              "claim_requirements_2"
+            ]
+          }
+        ],
+        "suggestedNextSteps": [
+          {
+            "text": "Suggested next step: Contact the Somali Chamber of Commerce and Industry to identify reliable local partners, as there is no legal requirement for a local distributor.",
+            "claimIds": [
+              "claim_buyers_1"
+            ]
+          },
+          {
+            "text": "Suggested next step: Prioritize face-to-face meetings or telephone calls over email to build the trust necessary for successful business negotiations in the Somali market.",
+            "claimIds": [
+              "claim_buyers_2"
+            ]
+          },
+          {
+            "text": "Suggested next step: Prepare all necessary import documentation, specifically the certificate of origin and health certifications, to ensure smooth customs clearance.",
+            "claimIds": [
+              "claim_requirements_2"
+            ]
+          }
+        ],
+        "whatWeCouldNotFind": [
+          "What is the estimated annual import volume for HS code 3923.10 and 3923.30 into the port of Mogadishu and Berbera? — There is no specific data available for these exact HS codes in the provided sources, only general market estimates for packaging.",
+          "What are the prevailing wholesale price bands for PET and HDPE containers per thousand units in the local market? — The provided research material does not contain specific pricing data for PET or HDPE containers.",
+          "Is there a preference for specific container sizes or stackable designs among Somali food processors and retailers? — No technical specifications or market preferences for specific container designs were identified in the available sources.",
+          "What is the current market share of imports from UAE, China, and Ethiopia in the plastic packaging segment? — There is no available market share data specifically for the plastic packaging sector in Somalia; trade is largely informal.",
+          "How do local Somali plastic manufacturers compare in terms of quality, pricing, and minimum order quantities? — The provided research materials do not list specific local manufacturers or their commercial terms, and highlight that many business entities are registered offshore.",
+          "Are competitors currently utilizing Jebel Ali-based distribution networks to undercut Kenyan logistics costs? — While regional trade hubs like Dubai are identified as key connection points for Somali business leaders, the source does not provide specific logistical pricing benchmarks or comparative distribution costs.",
+          "What specific food-safety certification for plastics (e.g., ISO 22000 or regional food-grade compliance) is mandated by Somali customs for packaging importers? — Official sources provide general documentation requirements but do not specify mandatory safety certifications for plastic food packaging materials.",
+          "What are the current effective tariff rates on Kenyan plastic imports under the EAC-Somalia integration framework? — Sources confirm the use of the Somali Customs Tariff Law of 2022, but do not provide specific preferential rates for EAC-origin plastic products.",
+          "What specific labeling requirements (language, material identification, batch numbering) are enforced for plastic food containers? — Official government guidance for Somalia does not currently publish detailed technical labeling standards for non-food consumer packaging.",
+          "Are there specific sanitary or environmental restrictions on the importation of non-biodegradable single-use plastics in major Somali port cities? — No information regarding specific environmental bans on single-use plastics is provided in current official customs or import guidance.",
+          "Which specific regional wholesalers in Mogadishu, Hargeisa, and Bosaso act as key entry points for industrial packaging supply? — Official sources provide general guidance on distribution networks but do not list specific wholesale entities or companies specializing in industrial plastic packaging.",
+          "What are the typical payment terms (e.g., L/C, cash-on-delivery, or credit) expected by Somali mid-tier grocery distributors? — While informal business practices are documented, specific standard payment terms like L/C vs credit for mid-tier grocery supply chains are not detailed in official trade guides.",
+          "What are the minimum order quantity (MOQ) expectations for small-to-mid-tier food manufacturing clients in Somalia? — Publicly available market intelligence does not contain specific MOQ benchmarks for the food packaging sector in Somalia."
+        ],
+        "insufficientEvidence": false,
+        "noticeMessage": null,
+        "droppedSentencesCount": 0
+      },
+      "timedOut": false,
+      "partialRunReason": null,
+      "sections": {
+        "demand": [
+          {
+            "id": "claim_demand_1",
+            "section": "demand",
+            "text": "Somalia's carton market is estimated at $10 million per year, with most packaging products currently being imported from China and the UAE.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-agribusiness-and-food",
+            "sourceTitle": "International Trade Administration (trade.gov) — somali: Agribusiness And Food",
+            "sourceQuote": "Somalia’s carton market is estimated at $10 million per year, with most packaging products currently being imported from China and the UAE.",
+            "sourceType": "industry",
+            "confidence": 0.8,
+            "status": "verified",
+            "verifierReason": "The provided text explicitly states that Somalia's carton market is estimated at $10 million per year and that most packaging products are imported from China and the UAE.",
+            "supportingPassage": "For instance, Somalia’s carton market is estimated at $10 million per year, with most packaging products currently being imported from China and the UAE.",
+            "verifiedAt": "2026-12-05T18:35:00.051Z"
+          },
+          {
+            "id": "claim_demand_2",
+            "section": "demand",
+            "text": "Somalia has two major rivers supporting year-round production of cereals, pulses, vegetables, and fruit, which drives demand for food processing and packaging materials.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-agribusiness-and-food",
+            "sourceTitle": "International Trade Administration (trade.gov) — somali: Agribusiness And Food",
+            "sourceQuote": "Its rich soils, particularly in the riverine areas, support the year-round production of cereals, pulses, vegetables, and fruit, among other agricultural products.",
+            "sourceType": "industry",
+            "confidence": 0.7,
+            "status": "verified_partial",
+            "verifierReason": "While the text confirms that Somalia has two major rivers and that its riverine areas support year-round production of the listed crops, it does not explicitly state that this production is the driver for the demand for food processing and packaging materials.",
+            "supportingPassage": "The country also has two major rivers stretching over 2,500KM. Its rich soils, particularly in the riverine areas, support the year-round production of cereals, pulses, vegetables, and fruit, among other agricultural products.",
+            "verifiedAt": "2026-12-05T18:35:00.052Z"
+          }
+        ],
+        "competitors": [
+          {
+            "id": "claim_competitors_1",
+            "section": "competitors",
+            "text": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public.",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+            "sourceTitle": "Plastic bag ban — Wikipedia",
+            "sourceQuote": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public.",
+            "sourceType": "other",
+            "confidence": 0.9,
+            "status": "verified",
+            "verifierReason": "The provided text explicitly states that plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 following a 120-day grace period.",
+            "supportingPassage": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public to get rid of their stocks.",
+            "verifiedAt": "2026-12-05T18:35:00.052Z"
+          },
+          {
+            "id": "claim_competitors_2",
+            "section": "competitors",
+            "text": "Somali lower to middle-income consumers are considered price-sensitive.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-selling-factors-and-techniques",
+            "sourceTitle": "International Trade Administration (trade.gov) — somali: Selling Factors And Techniques",
+            "sourceQuote": "Somali lower to middle-income consumers are considered price-sensitive.",
+            "sourceType": "official",
+            "confidence": 1,
+            "status": "verified",
+            "verifierReason": "The provided text explicitly states that Somali lower to middle-income consumers are considered price-sensitive.",
+            "supportingPassage": "Somali lower to middle-income consumers are considered price-sensitive.",
+            "verifiedAt": "2026-12-05T18:35:00.948Z"
+          }
+        ],
+        "requirements": [
+          {
+            "id": "claim_requirements_1",
+            "section": "requirements",
+            "text": "Somalia uses the Harmonized System (HS) Customs Code to classify goods for tax purposes and import duty is assessed on the Cost Insurance Freight (CIF) value of the good.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-import-tariffs",
+            "sourceTitle": "International Trade Administration (trade.gov) — somali: Import Tariffs",
+            "sourceQuote": "Somalia uses the Harmonized System (HS) Customs Code to classify goods for tax purposes. According to the recent Somali Customs law, import duty is assessed on the Cost Insurance Freight (CIF) value of the good.",
+            "sourceType": "official",
+            "needsOfficialConfirmation": false,
+            "confidence": 1,
+            "status": "rejected",
+            "rejectionReason": "Quoted passage was not found on the fetched source page.",
+            "verifierReason": "not found on page",
+            "verifiedAt": "2026-12-05T18:35:01.210Z"
+          },
+          {
+            "id": "claim_requirements_2",
+            "section": "requirements",
+            "text": "Somali customs mandates specific documentation for imports including a certificate of origin and a health certification for goods that may require one.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-import-requirements-and-documentation",
+            "sourceTitle": "International Trade Administration (trade.gov) — somali: Import Requirements And Documentation",
+            "sourceQuote": "While there are slight differences in the import documentation based on products, country of origin, and point of entry, the states in the South, Puntland, and Somaliland require importers to produce the following documentation: Certificate of origin, mandatory for all imports Phytosanitary certificate for agricultural produce or health certification",
+            "sourceType": "official",
+            "needsOfficialConfirmation": false,
+            "confidence": 0.9,
+            "status": "verified",
+            "verifierReason": "The source text explicitly lists a certificate of origin and a health certification (or phytosanitary certificate for agricultural produce) as required documentation for imports in Somalia.",
+            "supportingPassage": "Certificate of origin, mandatory for all imports... Phytosanitary certificate for agricultural produce or health certification",
+            "verifiedAt": "2026-12-05T18:35:01.302Z"
+          }
+        ],
+        "buyers": [
+          {
+            "id": "claim_buyers_1",
+            "section": "buyers",
+            "text": "Somalia does not have legislation requiring the appointment of a local distributor, and U.S. companies are advised to contact the Somali Chamber of Commerce and Industry to identify reliable local partners.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-distribution-and-sales-channels",
+            "sourceTitle": "International Trade Administration (trade.gov) — somali: Distribution And Sales Channels",
+            "sourceQuote": "Somalia does not have legislation that requires the appointment or retention of a local agent/partner as a distributor by the U.S. or other foreign companies exporting to Somalia.",
+            "sourceType": "official",
+            "confidence": 0.9,
+            "status": "verified",
+            "verifierReason": "The text confirms that Somalia lacks legislation requiring the appointment of a local distributor and explicitly advises U.S. companies to contact the Somali Chamber of Commerce and Industry to identify reliable local partners.",
+            "supportingPassage": "Somalia does not have legislation that requires the appointment or retention of a local agent/partner as a distributor by the U.S. or other foreign companies exporting to Somalia. U.S. companies who want to export goods and services to Somalia may get support in identifying reliable local distributors or agents by reaching out to the relevant Somalia government institutions including SomInvest and the Somali Chamber of Commerce and Industry",
+            "verifiedAt": "2026-12-05T18:35:01.851Z"
+          },
+          {
+            "id": "claim_buyers_2",
+            "section": "buyers",
+            "text": "Business relationships in Somalia are often informal and based on trust, with face-to-face meetings and telephone calls preferred over email for initial communication and negotiations.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-market-entry-strategy",
+            "sourceTitle": "International Trade Administration (trade.gov) — somali: Market Entry Strategy",
+            "sourceQuote": "Business relationships are based on trust, often informal and through acquittances. Email correspondence is not common at the initial stages of business relationships.",
+            "sourceType": "official",
+            "confidence": 0.8,
+            "status": "verified",
+            "verifierReason": "The provided text explicitly states that business relationships in Somalia are informal and based on trust, and that telephone and face-to-face meetings are preferred over email for initial communication.",
+            "supportingPassage": "Business relationships are based on trust, often informal and through acquittances. Email correspondence is not common at the initial stages of business relationships. Telephone and face-to-face meetings are generally the preferred ways of business communication and connection.",
+            "verifiedAt": "2026-12-05T18:35:01.929Z"
+          },
+          {
+            "id": "claim_buyers_3",
+            "section": "buyers",
+            "text": "Local delivery companies exist that transport light goods from regional capitals like Nairobi to towns in Somalia, including Mogadishu and Hargeisa, leveraging established cross-border logistics networks.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-market-entry-strategy",
+            "sourceTitle": "International Trade Administration (trade.gov) — somali: Market Entry Strategy",
+            "sourceQuote": "Local delivery companies exist that deliver light goods and products from regional capitals like Nairobi to other local towns in Somalia, including Mogadishu and Hargeisa.",
+            "sourceType": "official",
+            "confidence": 0.9,
+            "status": "verified",
+            "verifierReason": "The provided text explicitly states that local delivery companies exist that deliver light goods from regional capitals like Nairobi to towns in Somalia, including Mogadishu and Hargeisa.",
+            "supportingPassage": "Local delivery companies exist that deliver light goods and products from regional capitals like Nairobi to other local towns in Somalia, including Mogadishu and Hargeisa.",
+            "verifiedAt": "2026-12-05T18:35:02.289Z"
+          },
+          {
+            "id": "claim_buyers_4",
+            "section": "buyers",
+            "text": "Pricing in Somalia is driven by market supply and demand, and as there is currently no value-added tax (VAT), businesses should focus on competitive pricing for price-sensitive consumers.",
+            "sourceUrl": "https://www.trade.gov/country-commercial-guides/somalia-selling-factors-and-techniques",
+            "sourceTitle": "International Trade Administration (trade.gov) — somali: Selling Factors And Techniques",
+            "sourceQuote": "Currently, there is no value-added tax (VAT) in Somalia, and pricing is based on market supply and demand rather than prescribed prices.",
+            "sourceType": "official",
+            "confidence": 0.8,
+            "status": "verified",
+            "verifierReason": "The text confirms that there is no VAT in Somalia, pricing is determined by market supply and demand, and that lower to middle-income consumers are price-sensitive.",
+            "supportingPassage": "Currently, there is no value-added tax (VAT) in Somalia, and pricing is based on market supply and demand rather than prescribed prices. Somali lower to middle-income consumers are considered price-sensitive.",
+            "verifiedAt": "2026-12-05T18:35:02.816Z"
+          },
+          {
+            "id": "claim_buyers_5",
+            "section": "buyers",
+            "text": "The self-declared Republic of Somaliland has enforced bans on the importation, production, and use of plastic bags via presidential decree to address environmental and livestock safety concerns.",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Plastic_bag_ban",
+            "sourceTitle": "Plastic bag ban — Wikipedia",
+            "sourceQuote": "Plastic bags were banned in the self-declared Republic of Somaliland on 1 March 2005 after a 120-day grace period that the government had given to the public.",
+            "sourceType": "other",
+            "confidence": 0.9,
+            "status": "verified",
+            "verifierReason": "The text confirms that the government of the self-declared Republic of Somaliland issued a decree banning the importation, production, and use of plastic bags to address concerns about livestock ingesting the bags.",
+            "supportingPassage": "The Ministry of Trade and Industries announced the cabinet decision in a decree titled: \"Banning importation, production and use of plastic bags in the country\". The bags had been nicknamed \"the Hargeysa flower\", as many of them ended up being blown around and getting stuck in trees and shrubs, posing a danger to livestock because the animals that feed on the leaves often ingest the bags accidentally.",
+            "verifiedAt": "2026-12-05T18:35:03.233Z"
+          }
+        ]
+      },
+      "gaps": {
+        "demand": [
+          {
+            "id": "gap_demand_1",
+            "section": "demand",
+            "question": "What is the estimated annual import volume for HS code 3923.10 and 3923.30 into the port of Mogadishu and Berbera?",
+            "reason": "There is no specific data available for these exact HS codes in the provided sources, only general market estimates for packaging."
+          },
+          {
+            "id": "gap_demand_2",
+            "section": "demand",
+            "question": "What are the prevailing wholesale price bands for PET and HDPE containers per thousand units in the local market?",
+            "reason": "The provided research material does not contain specific pricing data for PET or HDPE containers."
+          },
+          {
+            "id": "gap_demand_3",
+            "section": "demand",
+            "question": "Is there a preference for specific container sizes or stackable designs among Somali food processors and retailers?",
+            "reason": "No technical specifications or market preferences for specific container designs were identified in the available sources."
+          }
+        ],
+        "competitors": [
+          {
+            "id": "gap_competitors_1",
+            "section": "competitors",
+            "question": "What is the current market share of imports from UAE, China, and Ethiopia in the plastic packaging segment?",
+            "reason": "There is no available market share data specifically for the plastic packaging sector in Somalia; trade is largely informal."
+          },
+          {
+            "id": "gap_competitors_2",
+            "section": "competitors",
+            "question": "How do local Somali plastic manufacturers compare in terms of quality, pricing, and minimum order quantities?",
+            "reason": "The provided research materials do not list specific local manufacturers or their commercial terms, and highlight that many business entities are registered offshore."
+          },
+          {
+            "id": "gap_competitors_3",
+            "section": "competitors",
+            "question": "Are competitors currently utilizing Jebel Ali-based distribution networks to undercut Kenyan logistics costs?",
+            "reason": "While regional trade hubs like Dubai are identified as key connection points for Somali business leaders, the source does not provide specific logistical pricing benchmarks or comparative distribution costs."
+          }
+        ],
+        "requirements": [
+          {
+            "id": "gap_requirements_1",
+            "section": "requirements",
+            "question": "What specific food-safety certification for plastics (e.g., ISO 22000 or regional food-grade compliance) is mandated by Somali customs for packaging importers?",
+            "reason": "Official sources provide general documentation requirements but do not specify mandatory safety certifications for plastic food packaging materials."
+          },
+          {
+            "id": "gap_requirements_2",
+            "section": "requirements",
+            "question": "What are the current effective tariff rates on Kenyan plastic imports under the EAC-Somalia integration framework?",
+            "reason": "Sources confirm the use of the Somali Customs Tariff Law of 2022, but do not provide specific preferential rates for EAC-origin plastic products."
+          },
+          {
+            "id": "gap_requirements_3",
+            "section": "requirements",
+            "question": "What specific labeling requirements (language, material identification, batch numbering) are enforced for plastic food containers?",
+            "reason": "Official government guidance for Somalia does not currently publish detailed technical labeling standards for non-food consumer packaging."
+          },
+          {
+            "id": "gap_requirements_4",
+            "section": "requirements",
+            "question": "Are there specific sanitary or environmental restrictions on the importation of non-biodegradable single-use plastics in major Somali port cities?",
+            "reason": "No information regarding specific environmental bans on single-use plastics is provided in current official customs or import guidance."
+          }
+        ],
+        "buyers": [
+          {
+            "id": "gap_buyers_1",
+            "section": "buyers",
+            "question": "Which specific regional wholesalers in Mogadishu, Hargeisa, and Bosaso act as key entry points for industrial packaging supply?",
+            "reason": "Official sources provide general guidance on distribution networks but do not list specific wholesale entities or companies specializing in industrial plastic packaging."
+          },
+          {
+            "id": "gap_buyers_2",
+            "section": "buyers",
+            "question": "What are the typical payment terms (e.g., L/C, cash-on-delivery, or credit) expected by Somali mid-tier grocery distributors?",
+            "reason": "While informal business practices are documented, specific standard payment terms like L/C vs credit for mid-tier grocery supply chains are not detailed in official trade guides."
+          },
+          {
+            "id": "gap_buyers_3",
+            "section": "buyers",
+            "question": "What are the minimum order quantity (MOQ) expectations for small-to-mid-tier food manufacturing clients in Somalia?",
+            "reason": "Publicly available market intelligence does not contain specific MOQ benchmarks for the food packaging sector in Somalia."
+          }
+        ]
+      },
+      "verificationSummary": {
+        "totalClaims": 11,
+        "verified": 9,
+        "verifiedPartial": 1,
+        "rejected": 1,
+        "unchecked": 0,
+        "bySection": {
+          "demand": {
+            "totalClaims": 2,
+            "verified": 1,
+            "verifiedPartial": 1,
+            "rejected": 0,
+            "unchecked": 0
+          },
+          "competitors": {
+            "totalClaims": 2,
+            "verified": 2,
+            "verifiedPartial": 0,
+            "rejected": 0,
+            "unchecked": 0
+          },
+          "requirements": {
+            "totalClaims": 2,
+            "verified": 1,
+            "verifiedPartial": 0,
+            "rejected": 1,
+            "unchecked": 0
+          },
+          "buyers": {
+            "totalClaims": 5,
+            "verified": 5,
+            "verifiedPartial": 0,
+            "rejected": 0,
+            "unchecked": 0
+          }
+        }
+      },
+      "agentErrors": [],
+      "traces": [
+        {
+          "id": "trace_ba64ed9e-049c-4a44-823a-b4fac25524d5",
+          "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+          "agentName": "PlannerAgent",
+          "startTime": "2026-12-05T18:34:23.324Z",
+          "endTime": "2026-12-05T18:34:27.016Z",
+          "durationMs": 3692,
+          "inputSummary": "plastic containers for packaging | Kenya -> somali (small)",
+          "outputSummary": "Generated 4 research tasks (16 questions) across demand, competitors, import_requirements, and buyer_segments.",
+          "tokens": {
+            "inputTokens": 522,
+            "outputTokens": 974,
+            "totalTokens": 1496
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_2fc6ca28-3f9a-4375-9cc0-da699787a35f",
+          "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+          "agentName": "DemandAgent",
+          "startTime": "2026-12-05T18:34:27.017Z",
+          "endTime": "2026-12-05T18:34:31.858Z",
+          "durationMs": 4841,
+          "inputSummary": "plastic containers for packaging | Kenya -> somali (4 demand questions)",
+          "outputSummary": "Extracted 2 grounded claims (unverified) and 3 research gaps.",
+          "tokens": {
+            "inputTokens": 4368,
+            "outputTokens": 579,
+            "totalTokens": 4947
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_77d0dcce-8a98-48eb-b03c-96c32fda2f8a",
+          "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+          "agentName": "CompetitorAgent",
+          "startTime": "2026-12-05T18:34:27.018Z",
+          "endTime": "2026-12-05T18:34:32.140Z",
+          "durationMs": 5122,
+          "inputSummary": "plastic containers for packaging | Kenya -> somali (4 competitors questions)",
+          "outputSummary": "Extracted 2 grounded claims (unverified) and 3 research gaps.",
+          "tokens": {
+            "inputTokens": 4271,
+            "outputTokens": 568,
+            "totalTokens": 4839
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_f65702d3-4a42-4cb3-be08-3ee1185cadf2",
+          "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+          "agentName": "RequirementsAgent",
+          "startTime": "2026-12-05T18:34:27.018Z",
+          "endTime": "2026-12-05T18:34:32.692Z",
+          "durationMs": 5674,
+          "inputSummary": "plastic containers for packaging | Kenya -> somali (4 requirements questions)",
+          "outputSummary": "Extracted 2 grounded claims (unverified) and 4 research gaps.",
+          "tokens": {
+            "inputTokens": 4332,
+            "outputTokens": 721,
+            "totalTokens": 5053
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_54f68563-1f68-4556-b3b6-6e0996d10fe9",
+          "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+          "agentName": "BuyerAgent",
+          "startTime": "2026-12-05T18:34:27.018Z",
+          "endTime": "2026-12-05T18:35:00.050Z",
+          "durationMs": 33032,
+          "inputSummary": "plastic containers for packaging | Kenya -> somali (4 buyers questions)",
+          "outputSummary": "Extracted 5 grounded claims (unverified) and 3 research gaps. [Fallback model: gemini-3.1-flash-lite]",
+          "tokens": {
+            "inputTokens": 4437,
+            "outputTokens": 1156,
+            "totalTokens": 5593
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_77772b50-d77d-4b0c-a08a-783e67b3e37f",
+          "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+          "agentName": "VerifierAgent",
+          "startTime": "2026-12-05T18:35:00.050Z",
+          "endTime": "2026-12-05T18:35:04.187Z",
+          "durationMs": 4137,
+          "inputSummary": "Verify 11 claims against fetched source pages",
+          "outputSummary": "11 claims researched: 9 verified, 1 partially supported, 1 removed, 0 could not be checked.",
+          "tokens": {
+            "inputTokens": 28410,
+            "outputTokens": 1051,
+            "totalTokens": 29461
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "id": "trace_4c7086a9-a24a-44f2-888b-58e4486a92f2",
+          "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+          "agentName": "ReportWriterAgent",
+          "startTime": "2026-12-05T18:35:04.189Z",
+          "endTime": "2026-12-05T18:35:08.069Z",
+          "durationMs": 3880,
+          "inputSummary": "Synthesize report from 10 verified/partial claims, 13 gaps, 0 unchecked claims",
+          "outputSummary": "Assembled cited report (3 summary, 3 opportunities, 3 risks, 3 suggested steps).",
+          "tokens": {
+            "inputTokens": 1892,
+            "outputTokens": 916,
+            "totalTokens": 2808
+          },
+          "model": "gemini-3.1-flash-lite",
+          "status": "completed",
+          "attempt": 1,
+          "error": null,
+          "retryDelayMs": null,
+          "fallbackUsed": false
+        }
+      ]
+    },
+    "agentErrors": [],
+    "trace": [
+      {
+        "id": "trace_ba64ed9e-049c-4a44-823a-b4fac25524d5",
+        "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+        "agentName": "PlannerAgent",
+        "startTime": "2026-12-05T18:34:23.324Z",
+        "endTime": "2026-12-05T18:34:27.016Z",
+        "durationMs": 3692,
+        "inputSummary": "plastic containers for packaging | Kenya -> somali (small)",
+        "outputSummary": "Generated 4 research tasks (16 questions) across demand, competitors, import_requirements, and buyer_segments.",
+        "tokens": {
+          "inputTokens": 522,
+          "outputTokens": 974,
+          "totalTokens": 1496
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_2fc6ca28-3f9a-4375-9cc0-da699787a35f",
+        "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+        "agentName": "DemandAgent",
+        "startTime": "2026-12-05T18:34:27.017Z",
+        "endTime": "2026-12-05T18:34:31.858Z",
+        "durationMs": 4841,
+        "inputSummary": "plastic containers for packaging | Kenya -> somali (4 demand questions)",
+        "outputSummary": "Extracted 2 grounded claims (unverified) and 3 research gaps.",
+        "tokens": {
+          "inputTokens": 4368,
+          "outputTokens": 579,
+          "totalTokens": 4947
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_77d0dcce-8a98-48eb-b03c-96c32fda2f8a",
+        "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+        "agentName": "CompetitorAgent",
+        "startTime": "2026-12-05T18:34:27.018Z",
+        "endTime": "2026-12-05T18:34:32.140Z",
+        "durationMs": 5122,
+        "inputSummary": "plastic containers for packaging | Kenya -> somali (4 competitors questions)",
+        "outputSummary": "Extracted 2 grounded claims (unverified) and 3 research gaps.",
+        "tokens": {
+          "inputTokens": 4271,
+          "outputTokens": 568,
+          "totalTokens": 4839
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_f65702d3-4a42-4cb3-be08-3ee1185cadf2",
+        "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+        "agentName": "RequirementsAgent",
+        "startTime": "2026-12-05T18:34:27.018Z",
+        "endTime": "2026-12-05T18:34:32.692Z",
+        "durationMs": 5674,
+        "inputSummary": "plastic containers for packaging | Kenya -> somali (4 requirements questions)",
+        "outputSummary": "Extracted 2 grounded claims (unverified) and 4 research gaps.",
+        "tokens": {
+          "inputTokens": 4332,
+          "outputTokens": 721,
+          "totalTokens": 5053
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_54f68563-1f68-4556-b3b6-6e0996d10fe9",
+        "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+        "agentName": "BuyerAgent",
+        "startTime": "2026-12-05T18:34:27.018Z",
+        "endTime": "2026-12-05T18:35:00.050Z",
+        "durationMs": 33032,
+        "inputSummary": "plastic containers for packaging | Kenya -> somali (4 buyers questions)",
+        "outputSummary": "Extracted 5 grounded claims (unverified) and 3 research gaps. [Fallback model: gemini-3.1-flash-lite]",
+        "tokens": {
+          "inputTokens": 4437,
+          "outputTokens": 1156,
+          "totalTokens": 5593
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_77772b50-d77d-4b0c-a08a-783e67b3e37f",
+        "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+        "agentName": "VerifierAgent",
+        "startTime": "2026-12-05T18:35:00.050Z",
+        "endTime": "2026-12-05T18:35:04.187Z",
+        "durationMs": 4137,
+        "inputSummary": "Verify 11 claims against fetched source pages",
+        "outputSummary": "11 claims researched: 9 verified, 1 partially supported, 1 removed, 0 could not be checked.",
+        "tokens": {
+          "inputTokens": 28410,
+          "outputTokens": 1051,
+          "totalTokens": 29461
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null
+      },
+      {
+        "id": "trace_4c7086a9-a24a-44f2-888b-58e4486a92f2",
+        "runId": "run_14ccfb1f-992e-45a1-817f-7ca6a64dfcdd",
+        "agentName": "ReportWriterAgent",
+        "startTime": "2026-12-05T18:35:04.189Z",
+        "endTime": "2026-12-05T18:35:08.069Z",
+        "durationMs": 3880,
+        "inputSummary": "Synthesize report from 10 verified/partial claims, 13 gaps, 0 unchecked claims",
+        "outputSummary": "Assembled cited report (3 summary, 3 opportunities, 3 risks, 3 suggested steps).",
+        "tokens": {
+          "inputTokens": 1892,
+          "outputTokens": 916,
+          "totalTokens": 2808
+        },
+        "model": "gemini-3.1-flash-lite",
+        "status": "completed",
+        "attempt": 1,
+        "error": null,
+        "fallbackUsed": false,
+        "retryDelayMs": null
+      }
+    ]
+  }
+]

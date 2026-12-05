@@ -17,8 +17,10 @@ import type {
 } from "../schemas/index.ts";
 
 const DATA_DIR = path.resolve(
-  process.cwd(),
-  process.env.DATA_DIR?.trim() || "data"
+  process.env.DATA_DIR?.trim() ||
+    (process.env.VERCEL
+      ? "/tmp/marketlens-data"
+      : path.resolve(process.cwd(), "data"))
 );
 const EVAL_LATEST_PATH = path.join(DATA_DIR, "eval-latest.json");
 const PAIRS_PATH = path.resolve(process.cwd(), "server", "eval", "pairs.json");

@@ -31,8 +31,10 @@ export interface StoredRunRecord {
 
 const MAX_STORED_RUNS = 100;
 const DATA_DIR = path.resolve(
-  process.cwd(),
-  process.env.DATA_DIR?.trim() || "data"
+  process.env.DATA_DIR?.trim() ||
+    (process.env.VERCEL
+      ? "/tmp/marketlens-data"
+      : path.resolve(process.cwd(), "data"))
 );
 const RUNS_FILE_PATH = path.join(DATA_DIR, "runs.json");
 const FIRESTORE_PROJECT_ID = process.env.FIRESTORE_PROJECT_ID?.trim() || "";

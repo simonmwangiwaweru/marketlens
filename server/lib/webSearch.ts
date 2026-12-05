@@ -42,6 +42,7 @@ const COUNTRY_CCG_ALIASES: Record<string, string> = {
   "czech republic": "czech-republic",
   czechia: "czech-republic",
   "ivory coast": "cote-divoire",
+  somali: "somalia",
 };
 
 const ccgChapterCache = new Map<string, Promise<string[]>>();
