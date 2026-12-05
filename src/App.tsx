@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Clock, FileSearch, FileText, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { AnalysisBriefForm } from "./components/AnalysisBriefForm";
-import { DisplayControlsPopover } from "./components/DisplayControlsPopover";
+import { BrandMark } from "./components/BrandMark";
 import { EvalView } from "./components/EvalView";
 import {
   InspectorDrawer,
@@ -287,12 +287,9 @@ export default function App() {
               e.preventDefault();
               navigateTo("workspace");
             }}
-            className="text-xl font-extrabold tracking-tight text-[var(--text)] whitespace-nowrap shrink-0 flex items-center gap-2"
+            className="text-xl font-extrabold tracking-tight text-[var(--text)] whitespace-nowrap shrink-0 flex items-center gap-2.5"
           >
-            <span
-              className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--vermilion)]"
-              aria-hidden="true"
-            />
+            <BrandMark size={28} />
             <span>MarketLens</span>
           </a>
 
@@ -356,10 +353,8 @@ export default function App() {
               className="hidden sm:inline-flex ml-btn-secondary items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               <FileSearch className="w-4 h-4" aria-hidden="true" />
-              <span>Inspect Verification &amp; JSON</span>
+              <span>Research Audit</span>
             </button>
-
-            <DisplayControlsPopover />
 
             <button
               type="button"
@@ -415,7 +410,7 @@ export default function App() {
               onClick={() => openInspector("trace")}
               className="w-full text-left px-3 py-3 rounded-[12px] text-sm font-semibold text-[var(--vermilion-deep)] hover:bg-[var(--surface)] cursor-pointer"
             >
-              Inspect Verification &amp; JSON
+              Research Audit
             </button>
           </motion.div>
         )}
@@ -700,11 +695,8 @@ export default function App() {
         <StarfieldOverlay density="minimal" seed={71} />
         <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1.5">
-            <div className="text-base font-extrabold text-[var(--text)] flex items-center gap-2">
-              <span
-                className="inline-block w-2 h-2 rounded-full bg-[var(--vermilion)]"
-                aria-hidden="true"
-              />
+            <div className="text-base font-extrabold text-[var(--text)] flex items-center gap-2.5">
+              <BrandMark size={24} />
               <span>MarketLens</span>
             </div>
             <p className="text-xs sm:text-sm text-[var(--text-muted)]">
@@ -737,10 +729,10 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => openInspector("json")}
+              onClick={() => openInspector("trace")}
               className="hover:text-[var(--text)] transition-colors cursor-pointer"
             >
-              Inspect Verification &amp; JSON
+              Research Audit
             </button>
           </div>
         </div>

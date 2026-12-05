@@ -1642,7 +1642,7 @@ export function ResearchResultsView({
                 className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <FileSearch className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Inspect Verification &amp; JSON</span>
+                <span>Research Audit</span>
               </button>
 
               <motion.button
@@ -1653,7 +1653,7 @@ export function ResearchResultsView({
                 className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Markdown</span>
+                <span>Summary (.md)</span>
               </motion.button>
               <motion.button
                 type="button"
@@ -1663,7 +1663,7 @@ export function ResearchResultsView({
                 className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>JSON</span>
+                <span>Data File</span>
               </motion.button>
               <motion.button
                 type="button"

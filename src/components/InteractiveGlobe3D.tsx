@@ -40,17 +40,6 @@ function detectSoftwareWebGL(): boolean {
   }
 }
 
-function resolveDocumentDarkMode(): boolean {
-  if (typeof document === "undefined") return false;
-  const theme = document.documentElement.getAttribute("data-theme");
-  if (theme === "dark") return true;
-  if (theme === "light") return false;
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-  );
-}
-
 function buildGraticulePositions(radius: number): Float32Array {
   const pts: number[] = [];
 
@@ -137,39 +126,14 @@ export function InteractiveGlobe3D({
   originCountry,
   targetMarket,
   isRunning = false,
-  surface = "canvas",
   className = "",
   cropOffsetX = -0.35,
   cropOffsetY = 0.25,
 }: InteractiveGlobe3DProps) {
   const prefersReduced = usePrefersReducedMotion();
   const mountRef = useRef<HTMLDivElement | null>(null);
-
-  const [isDarkDoc, setIsDarkDoc] = useState<boolean>(() =>
-    resolveDocumentDarkMode()
-  );
   const [webglReady, setWebglReady] = useState(true);
-
-  const isDarkTheme = surface === "ink" ? true : isDarkDoc;
-
-  useEffect(() => {
-    if (surface === "ink") return;
-    const update = () => setIsDarkDoc(resolveDocumentDarkMode());
-    update();
-
-    const observer = new MutationObserver(update);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    mq.addEventListener("change", update);
-    return () => {
-      observer.disconnect();
-      mq.removeEventListener("change", update);
-    };
-  }, [surface]);
+  const isDarkTheme = true;
 
   const origin = useMemo(
     () => resolveCountryCoords(originCountry, 0),

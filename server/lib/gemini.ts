@@ -11,7 +11,7 @@ import {
 } from "./retry.ts";
 
 export const PRIMARY_MODEL =
-  process.env.GEMINI_PRIMARY_MODEL?.trim() || "gemini-4-hydrogen";
+  process.env.GEMINI_PRIMARY_MODEL?.trim() || "gemini-3.1-flash-lite";
 export const FALLBACK_MODEL =
   process.env.GEMINI_FALLBACK_MODEL?.trim() || "gemini-3.1-flash-lite";
 
@@ -19,12 +19,17 @@ const parsedConcurrency = Number(process.env.GEMINI_QUEUE_CONCURRENCY);
 const QUEUE_CONCURRENCY =
   Number.isFinite(parsedConcurrency) && parsedConcurrency >= 1
     ? Math.min(4, Math.floor(parsedConcurrency))
-    : 2;
+    : 3;
 
 const geminiQueue = new RequestQueue(QUEUE_CONCURRENCY);
 
 let cachedClient: GoogleGenAI | null = null;
 let cachedApiKey: string | undefined;
+let searchGroundingBlockedUntil = 0;
+
+export function isSearchGroundingTemporarilyBlocked(): boolean {
+  return Date.now() < searchGroundingBlockedUntil;
+}
 
 export class GeminiClientError extends Error {
   readonly code: string;
@@ -201,7 +206,7 @@ async function invokeModel(
   isFallback: boolean
 ): Promise<GeminiStructuredResponse> {
   const isGemini4 = model.startsWith("gemini-4-");
-  const timeoutMs = req.timeoutMs ?? (req.useSearchGrounding ? 40000 : 25000);
+  const timeoutMs = req.timeoutMs ?? (req.useSearchGrounding ? 55000 : 45000);
   const thinkingLevel = req.thinkingLevel ?? ThinkingLevel.LOW;
 
   const callGenerate = async (includeSchemaConfig: boolean) => {
@@ -245,6 +250,14 @@ async function invokeModel(
       try {
         response = await callGenerate(true);
       } catch (err) {
+        if (req.useSearchGrounding && isRateLimitError(err)) {
+          searchGroundingBlockedUntil = Date.now() + 90_000;
+          throw new GeminiClientError(
+            "SEARCH_GROUNDING_RATE_LIMITED",
+            "Google Search grounding quota reached; using live server web search instead.",
+            false
+          );
+        }
         if (req.useSearchGrounding && isUnsupportedStructuredWithToolsError(err)) {
           logger.warn("gemini", "Model rejected structured schema with search tool; retrying without responseSchema", {
             model,
@@ -300,10 +313,24 @@ export async function generateStructuredJson(
   const primaryModel = req.primaryModel ?? PRIMARY_MODEL;
   const fallbackModel = req.fallbackModel ?? FALLBACK_MODEL;
 
+  if (req.useSearchGrounding && isSearchGroundingTemporarilyBlocked()) {
+    throw new GeminiClientError(
+      "SEARCH_GROUNDING_RATE_LIMITED",
+      "Google Search grounding is in cooldown; using live server web search instead.",
+      false
+    );
+  }
+
   return geminiQueue.enqueue(async () => {
     try {
       return await invokeModel(client, primaryModel, req, false);
     } catch (primaryError) {
+      if (
+        primaryError instanceof GeminiClientError &&
+        primaryError.code === "SEARCH_GROUNDING_RATE_LIMITED"
+      ) {
+        throw primaryError;
+      }
       if (isNonRetryableAuthOrConfigError(primaryError) && !isRateLimitError(primaryError)) {
         const msg =
           primaryError instanceof Error ? primaryError.message.toLowerCase() : "";

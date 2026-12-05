@@ -438,7 +438,35 @@ async function performFetch(rawUrl: string): Promise<FetchPageResult> {
       contentType === ""
     ) {
       text = extractReadableTextFromHtml(buffer.toString("utf8"));
-    } else if (contentType.includes("text/") || contentType.includes("application/json")) {
+    } else if (contentType.includes("application/json")) {
+      const rawJsonText = buffer.toString("utf8");
+      try {
+        const parsed = JSON.parse(rawJsonText) as {
+          title?: unknown;
+          abstract?: unknown;
+          body?: unknown;
+          description?: unknown;
+        };
+        const parts: string[] = [];
+        if (typeof parsed.title === "string" && parsed.title.trim()) {
+          parts.push(parsed.title.trim());
+        }
+        if (typeof parsed.abstract === "string" && parsed.abstract.trim()) {
+          parts.push(parsed.abstract.trim());
+        } else if (typeof parsed.description === "string" && parsed.description.trim()) {
+          parts.push(parsed.description.trim());
+        }
+        if (typeof parsed.body === "string" && parsed.body.trim()) {
+          parts.push(extractReadableTextFromHtml(parsed.body));
+        }
+        text =
+          parts.length >= 2
+            ? parts.join("\n\n").slice(0, MAX_EXTRACTED_CHARS)
+            : rawJsonText.replace(/[ \t]+/g, " ").trim().slice(0, MAX_EXTRACTED_CHARS);
+      } catch {
+        text = rawJsonText.replace(/[ \t]+/g, " ").trim().slice(0, MAX_EXTRACTED_CHARS);
+      }
+    } else if (contentType.includes("text/")) {
       text = buffer
         .toString("utf8")
         .replace(/[ \t]+/g, " ")

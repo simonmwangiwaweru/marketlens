@@ -73,10 +73,10 @@ export function StarfieldOverlay({
               ? 0.8
               : 0.38 + rand() * 0.36
           : isFourPoint
-            ? 0.46
+            ? 0.78
             : tier > 0.72
-              ? 0.42
-              : 0.22 + rand() * 0.16;
+              ? 0.68
+              : 0.32 + rand() * 0.3;
 
       const tintRoll = rand();
       const tint: StarSpec["tint"] =
@@ -110,13 +110,11 @@ export function StarfieldOverlay({
       <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
         {stars.map((star) => {
           const fill =
-            tone === "dark"
-              ? star.tint === "cool"
-                ? "#DCE8FF"
-                : star.tint === "warm"
-                  ? "#F3FAD2"
-                  : "#FFFFFF"
-              : "var(--star-accent-color)";
+            star.tint === "cool"
+              ? "#DCE8FF"
+              : star.tint === "warm"
+                ? "#F3FAD2"
+                : "#FFFFFF";
 
           const animStyle = star.twinkle
             ? ({

@@ -1,29 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="#121218" stroke="#2C2C3A" stroke-width="2" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128">
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#121218" />
 
-  <!-- Subtle celestial stars matching site starfield -->
-  <circle cx="14" cy="14" r="1.5" fill="#FFFFFF" opacity="0.85" />
-  <circle cx="51" cy="49" r="1.4" fill="#DCE8FF" opacity="0.8" />
-  <circle cx="13" cy="48" r="1.1" fill="#DCE8FF" opacity="0.6" />
-  <path d="M50 10 Q50 14.5 54.5 14.5 Q50 14.5 50 19 Q50 14.5 45.5 14.5 Q50 14.5 50 10 Z" fill="#C8F23A" />
+  <!-- Subtle celestial stars scaled for small tab visibility -->
+  <circle cx="11" cy="12" r="2.2" fill="#FFFFFF" opacity="0.92" />
+  <circle cx="53" cy="52" r="2.0" fill="#DCE8FF" opacity="0.86" />
+  <circle cx="10" cy="51" r="1.7" fill="#DCE8FF" opacity="0.7" />
+  <path d="M52 7 Q52 13 58 13 Q52 13 52 19 Q52 13 46 13 Q52 13 52 7 Z" fill="#C8F23A" />
 
-  <!-- Minimalist wireframe globe -->
+  <!-- Large, bold wireframe globe filling the icon -->
   <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
-    <circle cx="31" cy="33" r="18" stroke-width="2.6" opacity="0.92" />
-    <ellipse cx="31" cy="33" rx="9" ry="18" stroke-width="2" opacity="0.52" />
-    <path d="M13.5 33 H48.5" stroke-width="2" opacity="0.52" />
-    <path d="M16.5 23.5 Q31 27.5 45.5 23.5" stroke-width="1.6" opacity="0.38" />
-    <path d="M16.5 42.5 Q31 38.5 45.5 42.5" stroke-width="1.6" opacity="0.38" />
+    <circle cx="31" cy="33" r="23.5" stroke-width="3.6" opacity="0.96" />
+    <ellipse cx="31" cy="33" rx="11.5" ry="23.5" stroke-width="2.6" opacity="0.58" />
+    <path d="M8 33 H54" stroke-width="2.6" opacity="0.58" />
+    <path d="M12 20.5 Q31 26 50 20.5" stroke-width="2.2" opacity="0.45" />
+    <path d="M12 45.5 Q31 40 50 45.5" stroke-width="2.2" opacity="0.45" />
   </g>
 
   <!-- Active trade-corridor arc & verified destination beacon -->
   <path
-    d="M21 38 Q31 19 42 26"
+    d="M17 40 Q31 15 46 24"
     fill="none"
     stroke="#E5432A"
-    stroke-width="3.2"
+    stroke-width="4.4"
     stroke-linecap="round"
   />
-  <circle cx="21" cy="38" r="2.6" fill="#FFFFFF" />
-  <circle cx="42" cy="26" r="3.2" fill="#C8F23A" />
+  <circle cx="17" cy="40" r="3.6" fill="#FFFFFF" />
+  <circle cx="46" cy="24" r="4.4" fill="#C8F23A" />
 </svg>

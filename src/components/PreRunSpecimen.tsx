@@ -174,7 +174,7 @@ export function PreRunSpecimen({
                 className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[14px] border border-white/25 bg-[#080B13]/40 text-white hover:bg-[#1B2033]/70 hover:border-white/45 transition-colors text-sm font-medium cursor-pointer"
               >
                 <FileSearch className="w-4 h-4" aria-hidden="true" />
-                <span>Inspect Pipeline &amp; JSON</span>
+                <span>How Sources Are Checked</span>
               </button>
 
               <motion.button

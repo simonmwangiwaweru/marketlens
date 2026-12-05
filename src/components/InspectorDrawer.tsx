@@ -29,9 +29,9 @@ interface InspectorDrawerProps {
 }
 
 const INSPECTOR_TABS: { id: InspectorTab; label: string }[] = [
-  { id: "trace", label: "Execution Trace" },
-  { id: "plan", label: "Research Plan" },
-  { id: "json", label: "JSON & Schemas" },
+  { id: "trace", label: "Research Progress" },
+  { id: "plan", label: "Research Questions" },
+  { id: "json", label: "Raw Data" },
 ];
 
 export function InspectorDrawer({
@@ -98,17 +98,16 @@ export function InspectorDrawer({
                   id="inspector-drawer-title"
                   className="text-base font-bold text-[var(--text)]"
                 >
-                  Inspect Verification &amp; JSON
+                  Research Audit &amp; Sources
                 </h2>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  Pipeline telemetry, research task plan, and validated JSON
-                  outputs
+                  Step-by-step research progress, questions asked, and downloadable report data
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close verification inspector"
+                aria-label="Close research audit"
                 className="ml-btn-secondary px-3 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />

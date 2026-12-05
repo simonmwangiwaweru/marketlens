@@ -3,10 +3,12 @@ import { Type } from "@google/genai";
 import type { Schema } from "@google/genai";
 import {
   extractJsonFromText,
+  FALLBACK_MODEL,
   GeminiClientError,
   generateStructuredJson,
 } from "./gemini.ts";
 import { logger } from "./logger.ts";
+import { searchAndFetchLiveSources } from "./webSearch.ts";
 import {
   RawResearchModelOutputSchema,
   ResearchAgentInputSchema,
@@ -242,6 +244,37 @@ function normalizeSourceType(
   return inferSourceTypeFromUrl(sourceUrl);
 }
 
+function buildFallbackSearchQueries(input: ResearchAgentInput, section: ClaimSection): string[] {
+  const { product, originCountry, targetMarket } = input;
+  const shortProduct = product.split(/\s+/).slice(0, 3).join(" ");
+  switch (section) {
+    case "demand":
+      return [
+        `${originCountry} ${shortProduct} exports ${targetMarket}`,
+        `${targetMarket} ${shortProduct} market demand imports`,
+        `${originCountry} ${targetMarket} trade exports`,
+      ];
+    case "competitors":
+      return [
+        `${shortProduct} exporters suppliers ${targetMarket}`,
+        `${originCountry} ${shortProduct} exporters`,
+        `${targetMarket} ${shortProduct} trade market`,
+      ];
+    case "requirements":
+      return [
+        `${targetMarket} food import customs requirements`,
+        `${originCountry} ${targetMarket} trade export rules`,
+        `${targetMarket} import regulations customs labeling`,
+      ];
+    case "buyers":
+      return [
+        `${targetMarket} ${shortProduct} distributors importers retail`,
+        `${targetMarket} ${shortProduct} wholesalers supermarkets`,
+        `${originCountry} exporters buyers ${targetMarket}`,
+      ];
+  }
+}
+
 export async function runGroundedResearchAgent(
   config: GroundedResearchAgentConfig,
   rawInput: ResearchAgentInput,
@@ -312,29 +345,110 @@ export async function runGroundedResearchAgent(
     }
 
     try {
-      const geminiRes = await generateStructuredJson({
-        systemInstruction: config.systemInstruction,
-        prompt: config.buildPrompt(input, validationFeedback),
-        responseSchema: RESEARCH_RESPONSE_SCHEMA,
-        useSearchGrounding: true,
-        onAttempt: ({ model, attempt, isFallback }) => {
-          lastModel = model;
-          emitTrace({
-            model,
-            status:
-              attempt > 1 || isFallback || validationAttempt > 1
-                ? "retrying"
-                : "running",
-          });
-        },
-        onRetry: ({ model, attempt, delayMs }) => {
-          emitTrace({
-            model,
-            status: "retrying",
-            error: `Transient error on ${model} (call ${attempt}); backing off ${delayMs}ms.`,
-          });
-        },
-      });
+      const basePrompt = config.buildPrompt(input, validationFeedback);
+      let geminiRes;
+
+      try {
+        geminiRes = await generateStructuredJson({
+          systemInstruction: config.systemInstruction,
+          prompt: basePrompt,
+          responseSchema: RESEARCH_RESPONSE_SCHEMA,
+          useSearchGrounding: true,
+          onAttempt: ({ model, attempt, isFallback }) => {
+            lastModel = model;
+            emitTrace({
+              model,
+              status:
+                attempt > 1 || isFallback || validationAttempt > 1
+                  ? "retrying"
+                  : "running",
+            });
+          },
+          onRetry: ({ model, attempt, delayMs }) => {
+            emitTrace({
+              model,
+              status: "retrying",
+              error: `Transient error on ${model} (call ${attempt}); backing off ${delayMs}ms.`,
+            });
+          },
+        });
+      } catch (groundingErr) {
+        if (
+          !(groundingErr instanceof GeminiClientError) ||
+          groundingErr.code !== "SEARCH_GROUNDING_RATE_LIMITED"
+        ) {
+          throw groundingErr;
+        }
+
+        emitTrace({
+          status: "running",
+          error: null,
+        });
+
+        const fallbackQueries = buildFallbackSearchQueries(input, section);
+        const liveSources = await searchAndFetchLiveSources(fallbackQueries, {
+          maxPages: 4,
+          keywords: [input.product, input.originCountry, input.targetMarket, section],
+          targetMarket: input.targetMarket,
+          originCountry: input.originCountry,
+          product: input.product,
+          section,
+        });
+
+        if (liveSources.length === 0) {
+          throw new GeminiClientError(
+            "NO_LIVE_SOURCES",
+            `Live web search could not retrieve readable public pages for ${section}.`,
+            true
+          );
+        }
+
+        const sourceBundle = liveSources
+          .map(
+            (s, idx) =>
+              `[SOURCE ${idx + 1}]\nURL: ${s.url}\nTITLE: ${s.title}\nFETCHED_PAGE_TEXT:\n${s.excerpt}`
+          )
+          .join("\n\n---\n\n");
+
+        const fetchedPrompt = `${basePrompt}
+
+CRITICAL SOURCE GROUNDING RULES (LIVE SERVER-FETCHED WEB PAGES):
+Extract useful, concrete, source-backed export intelligence from the LIVE FETCHED WEB SOURCES below to help an exporter entering ${input.targetMarket}.
+1. Every claim's "sourceUrl" MUST be copied EXACTLY from a "URL:" line below.
+2. Every claim's "sourceTitle" MUST match that source's "TITLE:".
+3. Every claim's "sourceQuote" MUST be an EXACT, verbatim substring copied word-for-word from that source's "FETCHED_PAGE_TEXT:" (8 to 26 words, preserving exact punctuation and capitalization) so automated verification matches it 100%.
+4. Include verified country-level or sector-level facts from these sources (such as official tariff rates, required customs documents, labeling rules, distribution channels, retail/wholesale structure, bilateral trade trends, or product characteristics) — clearly stating the exact scope from the source without exaggerating or inventing product figures.
+5. For any specific sub-question in the plan not answered by these sources, record it in "gaps".
+
+${sourceBundle}`;
+
+        geminiRes = await generateStructuredJson({
+          systemInstruction: config.systemInstruction,
+          prompt: fetchedPrompt,
+          responseSchema: RESEARCH_RESPONSE_SCHEMA,
+          primaryModel: FALLBACK_MODEL,
+          fallbackModel: FALLBACK_MODEL,
+          timeoutMs: 25000,
+          useSearchGrounding: false,
+          onAttempt: ({ model, attempt, isFallback }) => {
+            lastModel = model;
+            emitTrace({
+              model,
+              status:
+                attempt > 1 || isFallback || validationAttempt > 1
+                  ? "retrying"
+                  : "running",
+            });
+          },
+          onRetry: ({ model, attempt, delayMs }) => {
+            emitTrace({
+              model,
+              status: "retrying",
+              error: `Transient error on ${model} (call ${attempt}); backing off ${delayMs}ms.`,
+            });
+          },
+        });
+      }
 
       totalTokens = mergeTokens(totalTokens, geminiRes.tokens);
       lastModel = geminiRes.modelUsed;

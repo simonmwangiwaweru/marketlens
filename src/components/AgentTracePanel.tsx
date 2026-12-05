@@ -344,10 +344,10 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
             id="trace-heading"
             className="text-base font-extrabold text-[var(--text)] tracking-tight"
           >
-            Agent Execution Trace
+            Research Progress
           </h3>
           <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            Grouped by agent · duration, tokens, and retries
+            Step-by-step timing and status for each research pass
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -360,7 +360,7 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
               className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Export trace (JSON)</span>
+              <span>Export Progress Log</span>
             </motion.button>
           )}
         </div>
@@ -369,11 +369,10 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
       {groupedAgents.length === 0 ? (
         <div className="mt-4 rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] py-8 px-4 text-center">
           <p className="text-sm text-[var(--text)] font-semibold">
-            No execution trace yet.
+            No research progress yet.
           </p>
           <p className="text-xs text-[var(--text-muted)] mt-1">
-            Run an export brief to inspect live agent timings, token usage, and
-            retry steps.
+            Run an export brief to follow live research steps and source verification checks.
           </p>
         </div>
       ) : (

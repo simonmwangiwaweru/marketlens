@@ -145,14 +145,14 @@ export function AnalysisBriefForm({
             disabled={isRunning}
             whileHover={prefersReduced ? undefined : { y: -1 }}
             whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-            title="Shuffle sample trade corridor"
+            title="Load a different sample export product and target country"
             className="group inline-flex items-center gap-1.5 rounded-[12px] border border-[var(--line-strong)] bg-[var(--surface-elevated)] px-3 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface)] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
             <Shuffle
               className="w-3.5 h-3.5 text-[var(--vermilion)] transition-transform duration-300 group-hover:rotate-180"
               aria-hidden="true"
             />
-            <span>Shuffle</span>
+            <span>Try Example</span>
           </motion.button>
 
           {!isDemoValues && (
