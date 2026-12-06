@@ -14,16 +14,11 @@ import {
   HelpCircle,
   Loader2,
   Newspaper,
-  Printer,
   ShieldCheck,
   XCircle,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  buildReportMarkdown,
-  downloadTextFile,
-  slugifyFilename,
-} from "../lib/exportReport";
+import { downloadReportPdf } from "../lib/exportReport";
 import type {
   AgentError,
   AgentTrace,
@@ -57,6 +52,7 @@ interface ResearchResultsViewProps {
   onCancelCountdown: () => void;
   onRunAnalysis: () => void;
   onOpenInspector: (tab?: InspectorTab) => void;
+  onEditBrief?: () => void;
 }
 
 function SourceAuthorityBadge({ sourceType }: { sourceType: SourceType }) {
@@ -209,6 +205,7 @@ function LiveStagesCard({
   traces: AgentTrace[];
   onOpenInspector: (tab?: InspectorTab) => void;
 }) {
+  const inputCheckTrace = traces.find((t) => t.agentName === "InputCheckAgent");
   const plannerTrace = traces.find((t) => t.agentName === "PlannerAgent");
   const researchTraces = traces.filter((t) =>
     ["DemandAgent", "CompetitorAgent", "RequirementsAgent", "BuyerAgent"].includes(
@@ -245,12 +242,14 @@ function LiveStagesCard({
   const stages = [
     {
       num: "01",
-      title: "Planning research questions",
+      title: "Checking product & preparing questions",
       detail: stage1Done
-        ? "4 export pillars scoped"
-        : plannerTrace?.status === "retrying"
-          ? "Retrying scope generation..."
-          : "Defining demand, competitor, rule, and buyer queries...",
+        ? "4 export areas ready to search"
+        : inputCheckTrace?.status === "running"
+          ? "Checking product & country eligibility..."
+          : plannerTrace?.status === "retrying"
+            ? "Retrying question setup..."
+            : "Preparing demand, competitor, rule, and buyer questions...",
       done: stage1Done,
       active: !stage1Done,
     },
@@ -311,7 +310,7 @@ function LiveStagesCard({
           className="ml-btn-secondary inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold cursor-pointer shrink-0"
         >
           <FileSearch className="w-4 h-4" aria-hidden="true" />
-          <span>Inspect live pipeline trace</span>
+          <span>View live research steps</span>
         </button>
       </div>
 
@@ -1366,6 +1365,7 @@ export function ResearchResultsView({
   onCancelCountdown,
   onRunAnalysis,
   onOpenInspector,
+  onEditBrief,
 }: ResearchResultsViewProps) {
   const prefersReduced = usePrefersReducedMotion();
   const [highlightedClaimId, setHighlightedClaimId] = useState<string | null>(
@@ -1407,11 +1407,6 @@ export function ResearchResultsView({
   const isVerifying =
     isRunning && Boolean(verifierTrace && verifierTrace.status === "running");
 
-  const anyFallbackUsed = traces.some(
-    (t) =>
-      t.fallbackUsed || Boolean(t.outputSummary?.includes("Fallback model"))
-  );
-
   const demandError = report?.agentErrors.find(
     (e) => e.agentName === "DemandAgent"
   );
@@ -1428,32 +1423,74 @@ export function ResearchResultsView({
   if (!isRunning && !plan && !report && error) {
     const errorMessage = typeof error === "string" ? error : error.message;
     const errorCode = typeof error === "string" ? null : error.code;
+    const errorDetails =
+      typeof error !== "string" &&
+      error.details &&
+      typeof error.details === "object"
+        ? (error.details as {
+            headline?: string;
+            explanation?: string;
+            suggestion?: string;
+          })
+        : null;
+
+    const isInputRejection =
+      errorCode === "PROHIBITED_OR_NONVIABLE_PRODUCT" ||
+      errorCode === "INVALID_PRODUCT_OR_MARKET";
+
     const isRateLimited =
-      errorCode === "RATE_LIMITED" ||
-      errorMessage.toLowerCase().includes("429") ||
-      errorMessage.toLowerCase().includes("rate limit");
+      !isInputRejection &&
+      (errorCode === "RATE_LIMITED" ||
+        errorMessage.toLowerCase().includes("429") ||
+        errorMessage.toLowerCase().includes("rate limit"));
+
+    const displayTitle = isInputRejection
+      ? errorDetails?.headline || "Cannot Research This Product"
+      : isRateLimited
+        ? "Service Busy — Please Wait"
+        : "Research Could Not Be Completed";
+
+    const displayExplanation = isInputRejection
+      ? errorDetails?.explanation || errorMessage
+      : errorMessage;
+
+    const displaySuggestion = isInputRejection
+      ? errorDetails?.suggestion
+      : undefined;
 
     return (
       <div
         className="ml-surface p-6 sm:p-8"
-        style={{ borderColor: "var(--danger-border)" }}
+        style={{
+          borderColor: isInputRejection
+            ? "var(--warning-border)"
+            : "var(--danger-border)",
+        }}
       >
         <div className="flex items-start gap-3">
-          <AlertCircle
-            className="w-5 h-5 shrink-0 mt-0.5"
-            style={{ color: "var(--danger)" }}
-            aria-hidden="true"
-          />
+          {isInputRejection ? (
+            <AlertTriangle
+              className="w-5 h-5 shrink-0 mt-0.5"
+              style={{ color: "var(--warning)" }}
+              aria-hidden="true"
+            />
+          ) : (
+            <AlertCircle
+              className="w-5 h-5 shrink-0 mt-0.5"
+              style={{ color: "var(--danger)" }}
+              aria-hidden="true"
+            />
+          )}
           <div className="min-w-0 flex-1">
             <h3 className="text-lg font-bold text-[var(--text)]">
-              {isRateLimited ? "Rate Limit Reached" : "Analysis Failed"}
+              {displayTitle}
             </h3>
-            <p className="text-sm text-[var(--text-muted)] mt-1">
-              {errorMessage}
+            <p className="text-sm text-[var(--text)] leading-relaxed mt-2">
+              {displayExplanation}
             </p>
-            {errorCode && (
-              <p className="text-xs text-[var(--text-muted)] mt-2">
-                Error code: {errorCode}
+            {displaySuggestion && (
+              <p className="text-sm text-[var(--text-muted)] leading-relaxed mt-2">
+                {displaySuggestion}
               </p>
             )}
 
@@ -1468,7 +1505,7 @@ export function ResearchResultsView({
               >
                 <span className="inline-flex items-center gap-2 font-semibold">
                   <Clock className="w-4 h-4" aria-hidden="true" />
-                  Rate limit reached — automatic retry in{" "}
+                  Temporary rate limit — automatic retry in{" "}
                   <span className="font-extrabold tabular-nums">
                     {rateLimitCountdown}s
                   </span>
@@ -1486,17 +1523,27 @@ export function ResearchResultsView({
             {autoRetriedOnce && rateLimitCountdown === null && isRateLimited && (
               <p className="mt-2 text-xs text-[var(--text-muted)]">
                 Automatic retry already attempted; please wait a moment and
-                retry manually.
+                try again.
               </p>
             )}
 
-            <button
-              type="button"
-              onClick={onRunAnalysis}
-              className="ml-btn-vermilion mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold cursor-pointer"
-            >
-              Retry Market Analysis
-            </button>
+            {isInputRejection && onEditBrief ? (
+              <button
+                type="button"
+                onClick={onEditBrief}
+                className="ml-btn-vermilion mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold cursor-pointer"
+              >
+                Edit Product or Country
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onRunAnalysis}
+                className="ml-btn-vermilion mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold cursor-pointer"
+              >
+                Try Again
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -1525,29 +1572,9 @@ export function ResearchResultsView({
   const uncheckedClaims = allClaims.filter((c) => c.status === "unchecked");
   const fr = report?.finalReport;
 
-  const handleDownloadMarkdown = () => {
+  const handleDownloadPdf = () => {
     if (!report) return;
-    const md = buildReportMarkdown(report);
-    const slug = slugifyFilename(
-      `${report.input.product}-${report.input.targetMarket}`
-    );
-    downloadTextFile(
-      `marketlens-report-${slug}.md`,
-      md,
-      "text/markdown;charset=utf-8"
-    );
-  };
-
-  const handleDownloadJson = () => {
-    if (!report) return;
-    const slug = slugifyFilename(
-      `${report.input.product}-${report.input.targetMarket}`
-    );
-    downloadTextFile(
-      `marketlens-report-${slug}.json`,
-      JSON.stringify(report, null, 2),
-      "application/json;charset=utf-8"
-    );
+    downloadReportPdf(report);
   };
 
   const anchorPills = [
@@ -1642,38 +1669,18 @@ export function ResearchResultsView({
                 className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <FileSearch className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Research Audit</span>
+                <span>How Sources Are Checked</span>
               </button>
 
               <motion.button
                 type="button"
                 whileHover={prefersReduced ? undefined : { y: -1 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                onClick={handleDownloadMarkdown}
-                className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Summary (.md)</span>
-              </motion.button>
-              <motion.button
-                type="button"
-                whileHover={prefersReduced ? undefined : { y: -1 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                onClick={handleDownloadJson}
-                className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Data File</span>
-              </motion.button>
-              <motion.button
-                type="button"
-                whileHover={prefersReduced ? undefined : { y: -1 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                onClick={() => window.print()}
+                onClick={handleDownloadPdf}
                 className="ml-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Print / Save as PDF</span>
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Download PDF</span>
               </motion.button>
             </div>
           </div>
@@ -1728,16 +1735,6 @@ export function ResearchResultsView({
                     "Run reached the timeout limit and returned partial verified results."}
                 </span>
               </div>
-            </div>
-          )}
-
-          {anyFallbackUsed && (
-            <div className="rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-xs sm:text-sm text-[var(--text-muted)]">
-              <span className="font-bold text-[var(--text)]">
-                Fallback model notice:{" "}
-              </span>
-              One or more research steps automatically switched to the backup
-              model after repeated primary retries.
             </div>
           )}
 

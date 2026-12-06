@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Download, Loader2, Play, RefreshCw } from "lucide-react";
+import { ArrowLeft, Loader2, Play, RefreshCw } from "lucide-react";
 import { motion } from "motion/react";
-import { downloadTextFile } from "../lib/exportReport";
 import type { EvalRunResult } from "../types/marketlens";
 import { ScrollReveal, usePrefersReducedMotion } from "./MotionPrimitives";
 
@@ -78,15 +77,6 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
     }
   };
 
-  const handleDownloadJson = () => {
-    if (!evalData) return;
-    downloadTextFile(
-      `marketlens-eval-${evalData.evalId.slice(0, 12)}.json`,
-      JSON.stringify(evalData, null, 2),
-      "application/json;charset=utf-8"
-    );
-  };
-
   const canResume =
     !isRunning &&
     Boolean(evalData) &&
@@ -112,34 +102,23 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-muted)]">
               <span className="text-[var(--vermilion-deep)]">
-                Evaluation Harness
+                Accuracy Self-Test
               </span>
               <span aria-hidden="true">·</span>
-              <span>10 Sequential Kenyan Export Pairs</span>
+              <span>10 Sample Kenyan Export Routes</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight mt-1 text-balance">
-              Pipeline Reliability &amp; Planted-Error Verification Suite
+              Fact-Check Quality &amp; Accuracy Test
             </h1>
             <p className="text-sm text-[var(--text-muted)] mt-1.5 max-w-2xl leading-relaxed">
-              Runs all 10 corridors sequentially (concurrency 1), injects a
-              deliberately false numeric claim per pair before verification, and
-              persists resumable metrics.
+              An automated quality check for testing MarketLens itself: it runs 10
+              sample export routes and deliberately slips one wrong number into each
+              test to prove our fact-checker catches and removes mistakes before they
+              reach your report.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {evalData && (
-              <motion.button
-                type="button"
-                whileHover={prefersReduced ? undefined : { y: -1 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                onClick={handleDownloadJson}
-                className="ml-btn-secondary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Download className="w-4 h-4" aria-hidden="true" />
-                <span>Download JSON</span>
-              </motion.button>
-            )}
 
             {canResume && (
               <motion.button
@@ -180,7 +159,7 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
               ) : (
                 <>
                   <Play className="w-4 h-4" aria-hidden="true" />
-                  <span>Run Evaluation (10 pairs)</span>
+                  <span>Run 10-Route Quality Test</span>
                 </>
               )}
             </motion.button>
@@ -209,11 +188,11 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
         {!isLoading && !evalData && (
           <div className="mt-5 rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] p-8 text-center">
             <p className="text-base font-bold text-[var(--text)]">
-              No evaluation runs recorded yet.
+              No quality test runs recorded yet.
             </p>
             <p className="text-sm text-[var(--text-muted)] mt-1">
-              Click &ldquo;Run Evaluation (10 pairs)&rdquo; above to execute the
-              full sequential benchmark and planted-error check.
+              Optional: click &ldquo;Run 10-Route Quality Test&rdquo; above if you want
+              to verify how accurately MarketLens checks sources and catches wrong numbers.
             </p>
           </div>
         )}
@@ -222,12 +201,12 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
             {[
               {
-                label: "Pairs Finished",
+                label: "Routes Tested",
                 value: `${evalData.completedPairs}/${evalData.totalPairs}`,
                 color: "var(--text)",
               },
               {
-                label: "Claims Researched",
+                label: "Claims Checked",
                 value: String(evalData.totals.claimsResearched),
                 color: "var(--text)",
               },
@@ -237,7 +216,7 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
                 color: "var(--success)",
               },
               {
-                label: "% Rejected",
+                label: "% Removed",
                 value: `${evalData.totals.pctRejected}%`,
                 color: "var(--danger)",
               },
@@ -271,7 +250,7 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
               className="rounded-[var(--radius-s)] border border-[var(--line)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--line-strong)]"
             >
               <div className="text-xs font-semibold text-[var(--text-muted)]">
-                Planted Catch Rate
+                Fake Numbers Caught
               </div>
               <div className="mt-1.5 text-xl font-extrabold text-[var(--vermilion-deep)] tabular-nums">
                 {evalData.totals.plantedCaught}/{evalData.totals.plantedInjected}{" "}
@@ -289,10 +268,10 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
           <div className="ml-surface overflow-hidden">
             <div className="px-6 py-4 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-extrabold text-[var(--text)]">
-                Per-Pair Results
+                Results by Export Route
               </h2>
               <span className="text-xs text-[var(--text-muted)] tabular-nums">
-                Eval {evalData.evalId.slice(0, 14)} · Updated{" "}
+                Test {evalData.evalId.slice(0, 14)} · Updated{" "}
                 {new Date(evalData.updatedAt).toLocaleTimeString()}
               </span>
             </div>
@@ -301,7 +280,7 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
               <table className="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr className="bg-[var(--surface)] border-b border-[var(--line)] text-[var(--text-muted)]">
-                    <th className="py-3 px-4 font-bold">Corridor</th>
+                    <th className="py-3 px-4 font-bold">Export Route</th>
                     <th className="py-3 px-3 font-bold">Status</th>
                     <th className="py-3 px-3 font-bold text-right">Total</th>
                     <th className="py-3 px-3 font-bold text-right">Ver</th>
@@ -310,7 +289,7 @@ export function EvalView({ onOpenRun, onBackToWorkspace }: EvalViewProps) {
                     <th className="py-3 px-3 font-bold text-right">Unchk</th>
                     <th className="py-3 px-3 font-bold text-right">Gaps</th>
                     <th className="py-3 px-3 font-bold">Sources (O/I/N/X)</th>
-                    <th className="py-3 px-3 font-bold">Planted Test</th>
+                    <th className="py-3 px-3 font-bold">Fake-Number Test</th>
                     <th className="py-3 px-3 font-bold text-right">Time</th>
                     <th className="py-3 px-3 font-bold text-right">
                       Err/Ret/FB

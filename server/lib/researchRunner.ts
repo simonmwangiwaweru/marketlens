@@ -417,8 +417,9 @@ Extract useful, concrete, source-backed export intelligence from the LIVE FETCHE
 1. Every claim's "sourceUrl" MUST be copied EXACTLY from a "URL:" line below.
 2. Every claim's "sourceTitle" MUST match that source's "TITLE:".
 3. Every claim's "sourceQuote" MUST be an EXACT, verbatim substring copied word-for-word from that source's "FETCHED_PAGE_TEXT:" (8 to 26 words, preserving exact punctuation and capitalization) so automated verification matches it 100%.
-4. Include verified country-level or sector-level facts from these sources (such as official tariff rates, required customs documents, labeling rules, distribution channels, retail/wholesale structure, bilateral trade trends, or product characteristics) — clearly stating the exact scope from the source without exaggerating or inventing product figures.
-5. For any specific sub-question in the plan not answered by these sources, record it in "gaps".
+4. Include ONLY verified facts from these sources that are genuinely accurate for "${input.product}" or explicitly labeled as general ${input.targetMarket} commercial/customs rules (for example, "General ${input.targetMarket} customs rules state..." rather than pretending a general rule is specific to "${input.product}"). NEVER invent, exaggerate, or imply market demand for "${input.product}" if the sources do not mention "${input.product}".
+5. If none of the fetched sources contain product-specific facts for "${input.product}", return fewer or zero claims and clearly record the unanswered questions in "gaps".
+6. For any specific sub-question in the plan not answered by these sources, record it in "gaps".
 
 ${sourceBundle}`;
 

@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { runBuyerAgent } from "./agents/buyerAgent.ts";
 import { runCompetitorAgent } from "./agents/competitorAgent.ts";
 import { runDemandAgent } from "./agents/demandAgent.ts";
+import { runInputGuard } from "./agents/inputGuard.ts";
 import { runPlannerAgent } from "./agents/planner.ts";
 import { runReportWriterAgent } from "./agents/reportWriterAgent.ts";
 import { runRequirementsAgent } from "./agents/requirementsAgent.ts";
@@ -235,6 +236,43 @@ export async function runMarketAnalysis(
     traceMap.set(trace.id, trace);
     options.onTrace?.(trace);
   };
+
+  // Stage 0: Honest Product & Corridor Eligibility Guard
+  const guardResult = await runInputGuard(input, {
+    runId,
+    onTrace: handleTrace,
+  });
+
+  if (!guardResult.ok && guardResult.error) {
+    agentErrors.push(guardResult.error);
+    const traces = Array.from(traceMap.values());
+    const report: ReportSkeleton = ReportSkeletonSchema.parse({
+      reportId,
+      runId,
+      createdAt,
+      status: "failed",
+      input,
+      researchPlan: null,
+      executiveSummary: null,
+      finalReport: null,
+      timedOut: false,
+      partialRunReason: null,
+      sections: { demand: [], competitors: [], requirements: [], buyers: [] },
+      gaps: { demand: [], competitors: [], requirements: [], buyers: [] },
+      verificationSummary: null,
+      agentErrors,
+      traces,
+    });
+
+    return {
+      runId,
+      ok: false,
+      report,
+      researchPlan: null,
+      traces,
+      error: guardResult.error,
+    };
+  }
 
   // Stage 1: Planner Agent
   const plannerRace = await raceWithDeadline(

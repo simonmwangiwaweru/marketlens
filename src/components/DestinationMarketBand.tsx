@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowRight, BarChart3 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import type { MarketAnalysisInput } from "../types/marketlens";
 import { ScrollReveal, usePrefersReducedMotion } from "./MotionPrimitives";
@@ -11,13 +11,11 @@ const NIGHT_SKYLINE_VIDEO_SRC =
 interface DestinationMarketBandProps {
   input: MarketAnalysisInput;
   onScopeMarket: () => void;
-  onOpenEval: () => void;
 }
 
 export function DestinationMarketBand({
   input,
   onScopeMarket,
-  onOpenEval,
 }: DestinationMarketBandProps) {
   const prefersReduced = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -145,15 +143,6 @@ export function DestinationMarketBand({
                 <span>Scope Target Market</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </motion.button>
-
-              <button
-                type="button"
-                onClick={onOpenEval}
-                className="inline-flex items-center gap-2 px-4 py-3 min-h-[46px] rounded-[14px] border border-[#2C2C3A] bg-[#1C1C26]/70 text-white hover:bg-[#252533] hover:border-[#424256] transition-colors text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <BarChart3 className="w-4 h-4" aria-hidden="true" />
-                <span>View Verification Benchmark</span>
-              </button>
             </div>
           </div>
         </ScrollReveal>

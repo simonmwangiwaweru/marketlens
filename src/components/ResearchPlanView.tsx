@@ -30,7 +30,7 @@ export function ResearchPlanView({
       <div
         className="space-y-6"
         aria-busy="true"
-        aria-label="Generating research plan"
+        aria-label="Preparing research questions"
       >
         <div className="ml-surface p-6 animate-pulse">
           <div className="h-4 w-48 bg-[var(--line)] rounded" />
@@ -43,7 +43,6 @@ export function ResearchPlanView({
 
   const errorMessage =
     typeof error === "string" ? error : (error?.message ?? null);
-  const errorCode = typeof error === "string" ? null : (error?.code ?? null);
 
   if (errorMessage && !plan) {
     return (
@@ -59,22 +58,17 @@ export function ResearchPlanView({
           />
           <div className="min-w-0">
             <h3 className="text-base font-bold text-[var(--text)]">
-              Planning Step Failed
+              Could Not Prepare Questions
             </h3>
-            <p className="text-sm text-[var(--text-muted)] mt-1">
+            <p className="text-sm text-[var(--text-muted)] mt-1 leading-relaxed">
               {errorMessage}
             </p>
-            {errorCode && (
-              <p className="text-xs text-[var(--text-muted)] mt-2">
-                Error code: {errorCode}
-              </p>
-            )}
             <button
               type="button"
               onClick={onRunPlan}
               className="ml-btn-vermilion mt-4 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Retry Research Plan
+              Try Again
             </button>
           </div>
         </div>
@@ -88,19 +82,17 @@ export function ResearchPlanView({
         <div className="max-w-xl">
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--vermilion-deep)]">
             <Compass className="w-4 h-4" aria-hidden="true" />
-            <span>Stage 1 · Research Planner</span>
+            <span>How Your Brief Is Researched</span>
           </div>
           <h3 className="text-xl font-extrabold text-[var(--text)] tracking-tight mt-2 text-balance">
-            Ready to scope your export research corridor
+            Questions tailored to your export product
           </h3>
           <p className="text-sm text-[var(--text-muted)] leading-relaxed mt-2">
-            The Planner converts your brief into a validated 4-pillar
-            ResearchPlan covering market demand, competitive landscape, import
-            requirements, and target buyer segments tailored to your{" "}
+            When you start an analysis, MarketLens creates specific questions for your{" "}
             <span className="font-bold text-[var(--text)]">
               {input.businessSize}
             </span>{" "}
-            business scale.
+            business covering four practical export areas: buyer demand, competing suppliers, customs &amp; import rules, and potential buyers.
           </p>
 
           <div className="mt-6 pt-5 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-4">
@@ -113,7 +105,7 @@ export function ResearchPlanView({
                 {input.originCountry} to {input.targetMarket}
               </span>
               <span aria-hidden="true">·</span>
-              <span className="capitalize">{input.businessSize} enterprise</span>
+              <span className="capitalize">{input.businessSize} business</span>
             </div>
 
             <motion.button
@@ -143,7 +135,7 @@ export function ResearchPlanView({
         <section className="ml-surface p-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
             <span className="font-bold text-[var(--vermilion-deep)]">
-              ResearchPlan Validated
+              Questions Checked
             </span>
             <span aria-hidden="true">·</span>
             <span>
@@ -155,7 +147,7 @@ export function ResearchPlanView({
             </span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">
-              {plan.tasks.length} tasks · {totalQuestions} questions
+              {totalQuestions} questions across {plan.tasks.length} areas
             </span>
           </div>
 
@@ -166,12 +158,8 @@ export function ResearchPlanView({
             {plan.summary}
           </p>
 
-          <div className="mt-4 pt-3 border-t border-[var(--line)] flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-muted)] tabular-nums">
-            <span>Plan ID: {plan.planId}</span>
-            <span aria-hidden="true">·</span>
-            <span>
-              Generated {new Date(plan.createdAt).toLocaleTimeString()}
-            </span>
+          <div className="mt-4 pt-3 border-t border-[var(--line)] text-xs text-[var(--text-muted)] tabular-nums">
+            Prepared at {new Date(plan.createdAt).toLocaleTimeString()}
           </div>
         </section>
       </ScrollReveal>
@@ -202,7 +190,7 @@ export function ResearchPlanView({
 
                 <div className="mt-4 pt-3.5 border-t border-[var(--line)]">
                   <h5 className="text-xs font-bold text-[var(--text-muted)] mb-2.5">
-                    Research Questions ({task.questions.length})
+                    Questions Investigated ({task.questions.length})
                   </h5>
                   <ol className="rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] p-4 space-y-2.5">
                     {task.questions.map((question, qIdx) => (
@@ -222,7 +210,7 @@ export function ResearchPlanView({
 
               <div className="mt-5 pt-3 border-t border-[var(--line)] text-xs text-[var(--text-muted)]">
                 <span className="font-bold text-[var(--text)]">
-                  Target sources:{" "}
+                  Sources checked:{" "}
                 </span>
                 <span>{task.targetSources.join(" · ")}</span>
               </div>

@@ -5,12 +5,10 @@ import {
   ChevronDown,
   ChevronRight,
   Clock,
-  Download,
   Loader2,
   RotateCw,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { downloadTextFile } from "../lib/exportReport";
 import type { AgentTrace, TraceStatus } from "../types/marketlens";
 import { usePrefersReducedMotion } from "./MotionPrimitives";
 
@@ -21,61 +19,59 @@ interface AgentTracePanelProps {
 
 interface AgentGroup {
   agentName: string;
+  label: string;
   events: AgentTrace[];
   latest: AgentTrace;
   totalDurationMs: number;
-  totalTokens: number;
-  retries: number;
-  fallbackUsed: boolean;
+}
+
+const STEP_LABELS: Record<string, string> = {
+  InputCheckAgent: "Checking product & market eligibility",
+  PlannerAgent: "Preparing research questions",
+  DemandAgent: "Checking buyer demand",
+  CompetitorAgent: "Checking competing suppliers",
+  RequirementsAgent: "Checking import & customs rules",
+  BuyerAgent: "Checking target buyers",
+  VerifierAgent: "Checking every source page",
+  ReportWriterAgent: "Writing your export brief",
+};
+
+function getFriendlyStepLabel(agentName: string): string {
+  return STEP_LABELS[agentName] ?? "Research step";
 }
 
 function formatDuration(ms: number): string {
   if (ms < 1000) return `${ms}ms`;
-  return `${(ms / 1000).toFixed(2)}s`;
+  return `${(ms / 1000).toFixed(1)}s`;
 }
 
 function getActiveStatusPhrase(agentName: string, status: TraceStatus): string {
   if (status === "completed") return "Done";
-  if (status === "failed") return "Failed";
-  if (status === "queued") return "Queued";
+  if (status === "failed") return "Stopped";
+  if (status === "queued") return "Waiting";
   if (status === "retrying") {
-    switch (agentName) {
-      case "PlannerAgent":
-        return "Retrying planner";
-      case "DemandAgent":
-        return "Retrying demand";
-      case "CompetitorAgent":
-        return "Retrying competitors";
-      case "RequirementsAgent":
-        return "Retrying requirements";
-      case "BuyerAgent":
-        return "Retrying buyers";
-      case "VerifierAgent":
-        return "Retrying verifier";
-      case "ReportWriterAgent":
-        return "Retrying writer";
-      default:
-        return "Retrying step";
-    }
+    return "Retrying";
   }
 
   switch (agentName) {
+    case "InputCheckAgent":
+      return "Checking brief";
     case "PlannerAgent":
-      return "Planning research";
+      return "Preparing questions";
     case "DemandAgent":
-      return "Researching demand";
+      return "Checking demand";
     case "CompetitorAgent":
-      return "Researching competitors";
+      return "Checking competitors";
     case "RequirementsAgent":
-      return "Researching requirements";
+      return "Checking rules";
     case "BuyerAgent":
-      return "Researching buyers";
+      return "Checking buyers";
     case "VerifierAgent":
-      return "Verifying claims";
+      return "Auditing sources";
     case "ReportWriterAgent":
-      return "Assembling report";
+      return "Writing brief";
     default:
-      return "Running step";
+      return "Working";
   }
 }
 
@@ -281,9 +277,6 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
     for (const [agentName, events] of map.entries()) {
       const latest = events[events.length - 1];
       let totalDurationMs = 0;
-      let totalTokens = 0;
-      let retries = 0;
-      let fallbackUsed = false;
 
       for (const ev of events) {
         const dur =
@@ -291,46 +284,19 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
             ? ev.durationMs
             : Math.max(0, now - new Date(ev.startTime).getTime());
         totalDurationMs += dur;
-        totalTokens += ev.tokens?.totalTokens ?? 0;
-        retries += Math.max(0, ev.attempt - 1);
-        if (ev.status === "retrying" && ev.attempt === 1) {
-          retries += 1;
-        }
-        if (
-          ev.fallbackUsed ||
-          Boolean(ev.outputSummary?.includes("Fallback model"))
-        ) {
-          fallbackUsed = true;
-        }
       }
 
       groups.push({
         agentName,
+        label: getFriendlyStepLabel(agentName),
         events,
         latest,
         totalDurationMs,
-        totalTokens,
-        retries,
-        fallbackUsed,
       });
     }
 
     return groups;
   }, [traces, now]);
-
-  const handleExportTrace = () => {
-    if (traces.length === 0) return;
-    const runId = traces[0]?.runId ?? "trace";
-    downloadTextFile(
-      `marketlens-trace-${runId.slice(0, 14)}.json`,
-      JSON.stringify(
-        { runId, exportedAt: new Date().toISOString(), traces },
-        null,
-        2
-      ),
-      "application/json;charset=utf-8"
-    );
-  };
 
   return (
     <section
@@ -338,41 +304,25 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
       className="ml-surface p-6"
       aria-labelledby="trace-heading"
     >
-      <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-[var(--line)]">
-        <div>
-          <h3
-            id="trace-heading"
-            className="text-base font-extrabold text-[var(--text)] tracking-tight"
-          >
-            Research Progress
-          </h3>
-          <p className="text-xs text-[var(--text-muted)] mt-0.5">
-            Step-by-step timing and status for each research pass
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          {traces.length > 0 && (
-            <motion.button
-              type="button"
-              onClick={handleExportTrace}
-              whileHover={prefersReduced ? undefined : { y: -1 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-              className="ml-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Export Progress Log</span>
-            </motion.button>
-          )}
-        </div>
+      <div className="pb-3.5 border-b border-[var(--line)]">
+        <h3
+          id="trace-heading"
+          className="text-base font-extrabold text-[var(--text)] tracking-tight"
+        >
+          Research Steps
+        </h3>
+        <p className="text-xs text-[var(--text-muted)] mt-0.5">
+          Live progress showing how MarketLens checks your product, searches public trade pages, and audits every fact
+        </p>
       </div>
 
       {groupedAgents.length === 0 ? (
         <div className="mt-4 rounded-[var(--radius-s)] bg-[var(--surface)] border border-[var(--line)] py-8 px-4 text-center">
           <p className="text-sm text-[var(--text)] font-semibold">
-            No research progress yet.
+            No research run started yet.
           </p>
           <p className="text-xs text-[var(--text-muted)] mt-1">
-            Run an export brief to follow live research steps and source verification checks.
+            Enter your product and countries on the workspace, then run an analysis to watch each step live.
           </p>
         </div>
       ) : (
@@ -412,7 +362,7 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
                   >
                     <StatusIcon status={trace.status} />
                     <span className="text-sm font-bold text-[var(--text)] group-hover:text-[var(--vermilion-deep)] truncate transition-colors">
-                      {group.agentName}
+                      {group.label}
                     </span>
                     {isExpanded ? (
                       <ChevronDown
@@ -432,7 +382,7 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
                       agentName={group.agentName}
                       status={trace.status}
                     />
-                    <span className="text-xs font-semibold text-[var(--text-muted)] tabular-nums w-14 text-right">
+                    <span className="text-xs font-semibold text-[var(--text-muted)] tabular-nums w-12 text-right">
                       {formatDuration(group.totalDurationMs)}
                     </span>
                   </div>
@@ -452,39 +402,6 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
                       }}
                     />
                   </div>
-                </div>
-
-                <div className="mt-2 pl-6 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-muted)]">
-                  {trace.model && (
-                    <>
-                      <span className="text-[var(--text)] font-semibold">
-                        {trace.model}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                    </>
-                  )}
-                  <span className="tabular-nums">
-                    {group.retries} {group.retries === 1 ? "retry" : "retries"}
-                  </span>
-                  {group.totalTokens > 0 && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">
-                        {group.totalTokens.toLocaleString()} tok
-                      </span>
-                    </>
-                  )}
-                  {group.fallbackUsed && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span
-                        className="font-semibold"
-                        style={{ color: "var(--warning)" }}
-                      >
-                        fallback used
-                      </span>
-                    </>
-                  )}
                 </div>
 
                 {!isExpanded && isActive && trace.outputSummary && (
@@ -511,7 +428,7 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
                           <div key={ev.id} className="space-y-1.5">
                             <div>
                               <span className="font-bold text-[var(--text)]">
-                                Input:{" "}
+                                Checked:{" "}
                               </span>
                               <span className="text-[var(--text-muted)]">
                                 {ev.inputSummary}
@@ -520,18 +437,11 @@ export function AgentTracePanel({ traces, isRunning }: AgentTracePanelProps) {
                             {ev.outputSummary && (
                               <div>
                                 <span className="font-bold text-[var(--text)]">
-                                  Output:{" "}
+                                  Result:{" "}
                                 </span>
                                 <span className="text-[var(--text-muted)]">
-                                  {ev.outputSummary}
+                                  {ev.outputSummary.replace(/\s*\[Fallback model:[^\]]+\]/gi, "")}
                                 </span>
-                              </div>
-                            )}
-                            {ev.tokens && (
-                              <div className="text-xs text-[var(--text-muted)] tabular-nums">
-                                Tokens:{" "}
-                                {ev.tokens.inputTokens.toLocaleString()} in /{" "}
-                                {ev.tokens.outputTokens.toLocaleString()} out
                               </div>
                             )}
                             {ev.error && (

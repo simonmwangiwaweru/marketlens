@@ -326,24 +326,6 @@ export default function App() {
                 className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[var(--vermilion)] transition-transform duration-200 ease-out group-hover:scale-x-100"
               />
             </button>
-
-            <button
-              type="button"
-              onClick={() => navigateTo("eval")}
-              className={`group relative py-1 hover:text-[var(--text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                route === "eval" ? "text-[var(--text)]" : ""
-              }`}
-            >
-              <span>Evaluation</span>
-              <span
-                aria-hidden="true"
-                className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[var(--vermilion)] transition-transform duration-200 ease-out ${
-                  route === "eval"
-                    ? "scale-x-100"
-                    : "scale-x-0 group-hover:scale-x-100"
-                }`}
-              />
-            </button>
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
@@ -353,7 +335,7 @@ export default function App() {
               className="hidden sm:inline-flex ml-btn-secondary items-center gap-1.5 px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               <FileSearch className="w-4 h-4" aria-hidden="true" />
-              <span>Research Audit</span>
+              <span>How Sources Are Checked</span>
             </button>
 
             <button
@@ -400,17 +382,10 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => navigateTo("eval")}
-              className="w-full text-left px-3 py-3 rounded-[12px] text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface)] cursor-pointer"
-            >
-              Evaluation Suite
-            </button>
-            <button
-              type="button"
               onClick={() => openInspector("trace")}
               className="w-full text-left px-3 py-3 rounded-[12px] text-sm font-semibold text-[var(--vermilion-deep)] hover:bg-[var(--surface)] cursor-pointer"
             >
-              Research Audit
+              How Sources Are Checked
             </button>
           </motion.div>
         )}
@@ -599,6 +574,17 @@ export default function App() {
                       onCancelCountdown={() => setRateLimitCountdown(null)}
                       onRunAnalysis={() => void executeAnalysis(false)}
                       onOpenInspector={openInspector}
+                      onEditBrief={() => {
+                        setError(null);
+                        const el = document.getElementById(
+                          "product-input"
+                        ) as HTMLInputElement | null;
+                        el?.focus();
+                        el?.scrollIntoView({
+                          behavior: prefersReduced ? "auto" : "smooth",
+                          block: "center",
+                        });
+                      }}
                     />
                   </div>
                 </div>
@@ -684,7 +670,6 @@ export default function App() {
             <DestinationMarketBand
               input={input}
               onScopeMarket={() => scrollToSection("workspace-section")}
-              onOpenEval={() => navigateTo("eval")}
             />
           </>
         )}
@@ -722,23 +707,16 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => navigateTo("eval")}
-              className="hover:text-[var(--text)] transition-colors cursor-pointer"
-            >
-              Evaluation
-            </button>
-            <button
-              type="button"
               onClick={() => openInspector("trace")}
               className="hover:text-[var(--text)] transition-colors cursor-pointer"
             >
-              Research Audit
+              How Sources Are Checked
             </button>
           </div>
         </div>
       </footer>
 
-      {/* Secondary Slide-Over Drawer for Pipeline Trace, Plan & Raw JSON */}
+      {/* Slide-Over Drawer for Research Steps & Questions */}
       <InspectorDrawer
         open={inspectorOpen}
         initialTab={inspectorTab}
@@ -746,7 +724,6 @@ export default function App() {
         traces={traces}
         isRunning={isRunning}
         plan={plan}
-        report={report}
         input={input}
         error={error}
         onRunPlan={() => void executeAnalysis(false)}

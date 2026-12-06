@@ -5,15 +5,13 @@ import type {
   AgentError,
   AgentTrace,
   MarketAnalysisInput,
-  ReportSkeleton,
   ResearchPlan,
 } from "../types/marketlens";
 import { AgentTracePanel } from "./AgentTracePanel";
 import { usePrefersReducedMotion } from "./MotionPrimitives";
 import { ResearchPlanView } from "./ResearchPlanView";
-import { SchemaInspectorView } from "./SchemaInspectorView";
 
-export type InspectorTab = "trace" | "plan" | "json";
+export type InspectorTab = "trace" | "plan";
 
 interface InspectorDrawerProps {
   open: boolean;
@@ -22,16 +20,14 @@ interface InspectorDrawerProps {
   traces: AgentTrace[];
   isRunning: boolean;
   plan: ResearchPlan | null;
-  report: ReportSkeleton | null;
   input: MarketAnalysisInput;
   error: AgentError | string | null;
   onRunPlan: () => void;
 }
 
 const INSPECTOR_TABS: { id: InspectorTab; label: string }[] = [
-  { id: "trace", label: "Research Progress" },
-  { id: "plan", label: "Research Questions" },
-  { id: "json", label: "Raw Data" },
+  { id: "trace", label: "Research Steps" },
+  { id: "plan", label: "Questions Checked" },
 ];
 
 export function InspectorDrawer({
@@ -41,7 +37,6 @@ export function InspectorDrawer({
   traces,
   isRunning,
   plan,
-  report,
   input,
   error,
   onRunPlan,
@@ -98,16 +93,16 @@ export function InspectorDrawer({
                   id="inspector-drawer-title"
                   className="text-base font-bold text-[var(--text)]"
                 >
-                  Research Audit &amp; Sources
+                  How Sources Are Checked
                 </h2>
                 <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  Step-by-step research progress, questions asked, and downloadable report data
+                  Follow each research step and see the questions checked for your product
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close research audit"
+                aria-label="Close research steps"
                 className="ml-btn-secondary px-3 py-2 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -118,7 +113,7 @@ export function InspectorDrawer({
             <div className="band-surface px-6 py-3 border-b border-[var(--line)]">
               <div
                 role="tablist"
-                aria-label="Inspector views"
+                aria-label="Research views"
                 className="inline-flex flex-wrap items-center gap-1 p-1 rounded-[12px] bg-[var(--canvas)] border border-[var(--line)]"
               >
                 {INSPECTOR_TABS.map((tab) => {
@@ -158,14 +153,6 @@ export function InspectorDrawer({
                     onClose();
                     onRunPlan();
                   }}
-                />
-              )}
-
-              {activeTab === "json" && (
-                <SchemaInspectorView
-                  report={report}
-                  plan={plan}
-                  traces={traces}
                 />
               )}
             </div>
